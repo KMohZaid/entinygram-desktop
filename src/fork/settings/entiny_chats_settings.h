@@ -19,5 +19,6 @@ namespace Settings {
 [[nodiscard]] Type EntinyAntiDeletionId();
 [[nodiscard]] Type EntinyAppearanceId();
 [[nodiscard]] Type EntinySystemId();
+[[nodiscard]] Type EntinyPluginsId();
 
 } // namespace Settings

@@ -4,6 +4,19 @@ open **settings → entinyGram** to find the fork’s controls. see the [readme]
 
 ## entinyGram additions
 
+- remove location, camera and date tags from outgoing jpeg, png, webp, mp4 and mov copies, including documents, off by default
+- merge consecutive text messages within two minutes or choose send separately from the send menu, off by default
+- review offline scan findings before saving local script packages and explicitly accept high risks. Desktop plugins are off by default and scripts never run in the app
+- load custom TTF, OTF and TTC files for the app font and separately for the monospace font, including variable fonts with automatic `wght`, `wdth`, `opsz`, `ital` and `slnt` axis mapping, off by default
+- show the percentage and amount transferred on ordinary photos, videos and GIFs when the full transfer is active and the label fits; off by default
+- show the sender’s avatar next to visible previews from other people in ordinary groups, off by default
+- evaluate explicit formulas in plain new messages and captions on-device, e.g. `=2+2*3` becomes `2+2*3 = 8`; invalid or formatted input stays unchanged, off by default
+- show the country under a visible phone number when Telegram’s numbering data identifies it, with a separate anonymous label for +888; unknown and hidden numbers keep the stock label, off by default
+- add available forward, reply and sender boost counts, media order and processing flags to details for ordinary messages, off by default
+
+- stop automatic playback separately for music and for voice and round video messages, both off by default; explicit music repeat still works
+- keep the display awake while recording a voice or round video message, off by default
+
 - keep cached attachments with archived chats that the account lost access to
 - record observed presence updates for selected contacts and show them in an encrypted local log
 - send one unedited photo as a WebP sticker from the attachment menu
@@ -58,10 +71,15 @@ open **settings → entinyGram** to find the fork’s controls. see the [readme]
 - grouped settings navigation, search scoped to entinyGram and an in-app What’s New page for desktop release notes when available
 
 - bundled Overused Grotesk and settings sections ordered like entinyGram for Android
+- settings rows styled like entinyGram for Android: a short description under each switch, section rows with icon, description and arrow, and Ghost mode as an expandable row with a count of enabled options
 
 - translate the draft or selected text from the input menu and apply it after previewing, off by default
 
 - translate outgoing text into a separate target language before sending, off by default
+- choose and reset the outgoing translation language per chat, off by default and separate from incoming translation
+- use an optional personal glossary for ordinary outgoing translations, with a preview before sending matches, off by default
+- preview, import and remove a local JSON glossary plugin for the current account; personal terms take priority and scripts are not supported
+- review, save, select and remove local inuGram Desktop packages per account without running scripts
 
 - cut regex matches and strip stacked combining marks in displayed messages and captions, off by default
 
@@ -120,7 +138,7 @@ open **settings → entinyGram** to find the fork’s controls. see the [readme]
 - allow up to 16 accounts without a Premium requirement, off by default
 - remove the message selection cap in shared media and global media search, off by default
 - compact edit indicator that shows a pencil beside the send time on edited messages, off by default
-- show file sizes on chat photos, including during upload, off by default
+- show file sizes on chat photos, including during upload, and beside the duration on ordinary downloaded voice messages when there is room, off by default
 - show the wallet when the app configuration marks it unavailable, off by default
 
 - entinyGram name, logo, icons and a minimal intro screen
@@ -186,6 +204,8 @@ open **settings → entinyGram** to find the fork’s controls. see the [readme]
 - show sensitive media without the cover, off by default; reopen the chat to apply
 - message details in the message menu, off by default: message, chat, sender, dates, views, album and file information, copyable
 - hide reaction animations, off by default: a reaction added to a message appears at once, without the flying emoji or the burst effect; story and group call reactions and message effects still animate
+- switch chat date labels to the Persian or Islamic civil calendar after restarting; the Telegram calendar is the default
+- change the size of the time and counters on plain text messages after restarting; the stock size is the default
 - show the edit time instead of the send time on edited messages, off by default; the send time moves to the message menu, and forwarded messages that show their forward date keep it
 - show when the original message was sent in the "Forwarded from" header, off by default; not shown in Saved Messages, on forwarded stories or on public service announcements, and a very long sender name can cut it off
 - hide the article editor button shown in the message field for long messages, off by default; the keyboard shortcut, the attach menu entry, the paste offer and saved article drafts still open the editor
@@ -206,3 +226,5 @@ open **settings → entinyGram** to find the fork’s controls. see the [readme]
 - edit the text of any message locally, visible only to you and kept after a restart, with a reset in the message menu, off by default
 - remember the last seen time of people who later hide it, from what was visible to you, saved encrypted on this computer, off by default
 - a report window after a crash with the log to copy or open, and an optional automatic restart, both off by default; nothing is sent anywhere
+- shadow ban: hide messages from selected users, bots and channels across groups, comments and notifications without blocking them on Telegram, stored encrypted per account, off by default
+- hidden forum topics: hide selected topics locally in the forum topic list, tabs and side panel and restore one or all from Hidden topics, stored encrypted per account and forum, off by default

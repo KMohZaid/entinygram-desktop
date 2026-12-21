@@ -3,6 +3,7 @@
 #include "base/basic_types.h"
 #include "ui/text/text_entity.h"
 
+#include <QtCore/QDate>
 #include <QtCore/QString>
 #include <QtCore/QTime>
 
@@ -14,7 +15,19 @@ namespace Ui::Text {
 class CustomEmojiHelper;
 }
 
+namespace HistoryView {
+enum class Context : char;
+} // namespace HistoryView
+
+namespace Entiny::Config {
+enum class ChatCalendar;
+} // namespace Entiny::Config
+
 namespace Entiny::Chats {
+
+[[nodiscard]] bool UsesChatCalendar(HistoryView::Context context);
+[[nodiscard]] QString FormatChatDate(QDate date);
+[[nodiscard]] QString CalendarDate(QDate date, Config::ChatCalendar mode);
 
 [[nodiscard]] QString FormatTime(QTime time);
 [[nodiscard]] QString FormatCount(int64 count);

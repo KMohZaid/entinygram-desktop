@@ -1,0 +1,57 @@
+{
+	"entiny/instant-notifications": {
+		"en": "Show incoming message notifications immediately without Telegram's built-in delay.",
+		"uk": "Показує сповіщення про нові повідомлення одразу, без вбудованої затримки Telegram.",
+		"ru": "Показывает уведомления о новых сообщениях сразу, без встроенной задержки Telegram."
+	},
+	"entiny/proxy-aggressive-rotation": {
+		"en": "Try the next proxy server before availability checks finish.",
+		"uk": "Переходить до наступного проксі-сервера, не чекаючи завершення перевірки доступності.",
+		"ru": "Переходит к следующему прокси-серверу, не дожидаясь окончания проверки доступности."
+	},
+	"entiny/proxy-connect-choice": {
+		"en": "Ask whether to connect or just save when adding a proxy from a link.",
+		"uk": "Питає, чи підключатися, чи лише зберегти проксі під час відкриття посилання.",
+		"ru": "Спрашивает, подключиться или только сохранить прокси при открытии ссылки."
+	},
+	"entiny/proxy-cleanup": {
+		"en": "Adds a menu item in proxy settings to delete unavailable proxies except the active one.",
+		"uk": "Додає в меню налаштувань проксі пункт для видалення недоступних серверів, крім активного.",
+		"ru": "Добавляет в меню настроек прокси пункт для удаления недоступных серверов, кроме активного."
+	},
+	"entiny/match-composer-text-size": {
+		"en": "Apply the custom message font size to the input field in new chat views.",
+		"uk": "Застосовує налаштований розмір шрифту повідомлень до поля вводу в нових вікнах чату.",
+		"ru": "Применяет настроенный размер шрифта сообщений к полю ввода в новых окнах чата."
+	},
+	"entiny/disable-chat-themes": {
+		"en": "Ignore custom per-chat themes and wallpapers set by other users.",
+		"uk": "Ігнорує індивідуальні теми та шпалери чатів, встановлені співрозмовниками.",
+		"ru": "Игнорирует индивидуальные темы и обои чатов, установленные собеседниками."
+	},
+	"entiny/menu-clear-cache-enabled": {
+		"en": "Adds a shortcut to clear the current account's media cache from the main menu.",
+		"uk": "Додає до головного меню швидку дію для очищення медіакешу поточного акаунта.",
+		"ru": "Добавляет в главное меню быстрое действие для очистки медиакэша текущего аккаунта."
+	},
+	"entiny/device-info-enabled": {
+		"en": "Send custom device model, system version and app version to Telegram on startup.",
+		"uk": "Надсилає Telegram власні модель пристрою, версію системи та версію додатка під час запуску.",
+		"ru": "Отправляет Telegram заданные модель устройства, версию системы и версию приложения при запуске."
+	},
+	"entiny/menu-restart-shortcut": {
+		"en": "Adds a quick Restart item to the main menu.",
+		"uk": "Додає пункт швидкого перезапуску до головного меню.",
+		"ru": "Добавляет пункт быстрого перезапуска в главное меню."
+	},
+	"entiny/crash-report": {
+		"en": "Show a window with the crash log to copy or open after an unexpected exit.",
+		"uk": "Показує вікно зі звітом про збій для копіювання чи відкриття після аварійного завершення.",
+		"ru": "Показывает окно с логом сбоя для копирования или открытия после аварийного завершения."
+	},
+	"entiny/crash-restart": {
+		"en": "Automatically restart the app if it closes unexpectedly.",
+		"uk": "Автоматично перезапускає додаток після аварійного завершення.",
+		"ru": "Автоматически перезапускает приложение после аварийного завершения."
+	}
+}

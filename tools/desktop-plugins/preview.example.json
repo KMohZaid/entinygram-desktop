@@ -1,0 +1,9 @@
+[
+  "entinygram.desktop.script.v1",
+  "windows-x64",
+  "inugram-quickjs",
+  "example.upper",
+  "1.0.0",
+  "text.preview",
+  "function preview(text) { return text.toUpperCase(); }"
+]

@@ -1,0 +1,73 @@
+diff --git a/ui/style/style_core_font.cpp b/ui/style/style_core_font.cpp
+index 0000000..0000000 100644
+--- a/ui/style/style_core_font.cpp
++++ b/ui/style/style_core_font.cpp
+@@ -46,6 +46,8 @@ namespace {
+ constexpr auto kSubSuperMultiplier = 0.75;
+ 
+ QString Custom;
++QString CustomMonospace;
++FontResolveHook ResolveHook = nullptr;
+ 
+ } // namespace
+ 
+@@ -58,6 +60,14 @@ void SetCustomFont(const QString &font) {
+ 	Custom = font;
+ }
+ 
++void SetCustomMonospaceFont(const QString &font) {
++	CustomMonospace = font;
++}
++
++void SetFontResolveHook(FontResolveHook hook) {
++	ResolveHook = hook;
++}
++
+ namespace internal {
+ 
+ struct ResolvedFont {
+@@ -141,6 +151,9 @@ bool LoadCustomFont(const QString &filePath) {
+ }
+ 
+ [[nodiscard]] QString MonospaceFont() {
++	if (!CustomMonospace.isEmpty()) {
++		return CustomMonospace;
++	}
+ 	static const auto family = [&]() -> QString {
+ 		const auto manual = ManualMonospaceFont();
+ 		const auto system = SystemMonospaceFont();
+@@ -348,6 +361,9 @@ struct Metrics {
+ 		font.setUnderline(flags & FontFlag::Underline);
+ 		font.setStrikeOut(flags & FontFlag::StrikeOut);
+ 	}
++	if (ResolveHook) {
++		ResolveHook(font, flags, font.pixelSize());
++	}
+ 
+ 	const auto index = (family == Custom) ? 0 : RegisterFontFamily(family);
+ 	return {
+diff --git a/ui/style/style_core_font.h b/ui/style/style_core_font.h
+index 0000000..0000000 100644
+--- a/ui/style/style_core_font.h
++++ b/ui/style/style_core_font.h
+@@ -21,6 +21,7 @@ namespace style {
+ 
+ [[nodiscard]] const QString &SystemFontTag();
+ void SetCustomFont(const QString &font);
++void SetCustomMonospaceFont(const QString &font);
+ 
+ enum class FontFlag : uchar {
+ 	Bold       = 0x01,
+@@ -34,6 +35,12 @@ enum class FontFlag : uchar {
+ inline constexpr bool is_flag_type(FontFlag) { return true; }
+ using FontFlags = base::flags<FontFlag>;
+ 
++using FontResolveHook = void(*)(
++	QFont &font,
++	FontFlags flags,
++	int pixelSize);
++void SetFontResolveHook(FontResolveHook hook);
++
+ struct FontResolveResult {
+ 	QFont font;
+ 	float64 ascent = 0.;

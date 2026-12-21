@@ -97,6 +97,31 @@ try {
 		exported.push({ entry, staged, content });
 	}
 
+	const libUiDir = path.join(worktree, 'Telegram', 'lib_ui');
+	const libUiEntry = 'lib_ui/lib_ui.patch';
+	const libUiRaw = execFileSync('git', [
+		'diff', '--binary', '--full-index', '--no-ext-diff', '--no-textconv',
+		'--src-prefix=a/', '--dst-prefix=b/', 'HEAD',
+	], { cwd: libUiDir, encoding: 'utf8', maxBuffer: 1 << 28 });
+	let libUiContent = null;
+	if (libUiRaw) {
+		const pinned = git('ls-files', '-s', 'Telegram/lib_ui').split(/\s+/)[1];
+		const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: libUiDir, encoding: 'utf8' }).trim();
+		if (pinned !== head) {
+			throw new Error('lib_ui is not on the commit pinned by the stack, its patch would not apply');
+		}
+		libUiContent = Buffer.from(clean(libUiRaw));
+		const libUiStaged = path.join(temp, 'lib_ui.patch');
+		fs.writeFileSync(libUiStaged, libUiContent);
+		const libUiEnv = { ...process.env, GIT_INDEX_FILE: path.join(temp, 'lib_ui_index') };
+		const inLibUi = (args) => execFileSync('git', args, { cwd: libUiDir, env: libUiEnv, encoding: 'utf8', maxBuffer: 1 << 28 });
+		inLibUi(['read-tree', 'HEAD']);
+		inLibUi(['apply', '--cached', '--whitespace=nowarn', libUiStaged]);
+		if (inLibUi(['diff', '--cached', '--binary', '--full-index', '--no-ext-diff', '--no-textconv', '--src-prefix=a/', '--dst-prefix=b/', 'HEAD']) !== libUiRaw) {
+			throw new Error('the lib_ui patch does not reproduce the lib_ui changes');
+		}
+	}
+
 	if (fs.existsSync(path.join(root, 'STG-LOCK'))) {
 		throw new Error('the repository is locked');
 	}
@@ -111,7 +136,17 @@ try {
 		written++;
 	}
 
+	const libUiTarget = path.join(patches, libUiEntry);
+	if (libUiContent) {
+		fs.mkdirSync(path.dirname(libUiTarget), { recursive: true });
+		if (!fs.existsSync(libUiTarget) || !fs.readFileSync(libUiTarget).equals(libUiContent)) {
+			fs.writeFileSync(libUiTarget, libUiContent);
+			written++;
+		}
+	}
+
 	const keep = new Set(exported.map(({ entry }) => path.join(patches, entry)));
+	keep.add(libUiTarget);
 	let removed = 0;
 	for (const file of fs.readdirSync(patches, { recursive: true })) {
 		const target = path.join(patches, file);

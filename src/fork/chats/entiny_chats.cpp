@@ -3,6 +3,9 @@
 #include "base/unixtime.h"
 #include "data/data_photo.h"
 #include "entiny/config/entiny_config.h"
+#include "history/view/history_view_element.h"
+#include "lang/lang_instance.h"
+#include "lang/lang_keys.h"
 #include "lang/lang_tag.h"
 #include "ui/painter.h"
 #include "ui/text/custom_emoji_helper.h"
@@ -11,10 +14,41 @@
 #include "styles/style_chat.h"
 #include "styles/style_menu_icons.h"
 
+#include <QtCore/QCalendar>
 #include <QtCore/QDateTime>
 #include <QtCore/QLocale>
 
 namespace Entiny::Chats {
+
+bool UsesChatCalendar(HistoryView::Context context) {
+	using Context = HistoryView::Context;
+	return (Config::StartupChatCalendar() != Config::ChatCalendar::Telegram)
+		&& (context == Context::History
+			|| context == Context::Replies
+			|| context == Context::Monoforum
+			|| context == Context::ScheduledTopic);
+}
+
+QString CalendarDate(QDate date, Config::ChatCalendar mode) {
+	using Mode = Config::ChatCalendar;
+	if (mode == Mode::Telegram) {
+		return langDayOfMonthFull(date);
+	}
+	static const auto persian = QCalendar(u"Persian"_q);
+	static const auto islamic = QCalendar(u"islamic-civil"_q);
+	const auto &calendar = (mode == Mode::Persian) ? persian : islamic;
+	if (!calendar.isValid() || !date.isValid()) {
+		return {};
+	}
+	const auto locale = QLocale(
+		Lang::GetInstance().cloudLangCode(Lang::Pack::Current));
+	return locale.toString(date, u"d MMM yyyy", calendar);
+}
+
+QString FormatChatDate(QDate date) {
+	const auto text = CalendarDate(date, Config::StartupChatCalendar());
+	return text.isEmpty() ? langDayOfMonthFull(date) : text;
+}
 
 QString FormatTime(QTime time) {
 	const auto locale = QLocale();

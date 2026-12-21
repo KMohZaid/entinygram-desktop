@@ -9,6 +9,7 @@
 #include "data/data_peer.h"
 #include "data/data_photo.h"
 #include "data/data_session.h"
+#include "entiny/chats/entiny_local_hide.h"
 #include "entiny/config/entiny_config.h"
 #include "entiny/restrictions/entiny_restrictions.h"
 #include "history/history.h"
@@ -317,7 +318,7 @@ TimeId ObservedReadTime(not_null<HistoryItem*> item) {
 	return result;
 }
 
-[[nodiscard]] QString CollectJson(not_null<HistoryItem*> item) {
+[[nodiscard]] QJsonObject CollectJson(not_null<HistoryItem*> item) {
 	const auto peer = item->history()->peer;
 	const auto sender = item->from();
 	auto result = QJsonObject{
@@ -343,7 +344,84 @@ TimeId ObservedReadTime(not_null<HistoryItem*> item) {
 	} else if (const auto photo = media ? media->photo() : nullptr) {
 		result.insert(u"photo_id"_q, QString::number(photo->id));
 	}
-	return QString::fromUtf8(QJsonDocument(result).toJson());
+	return result;
+}
+
+[[nodiscard]] bool CanShowInsights(not_null<HistoryItem*> item) {
+	if (Config::StreamerMode.current()
+		|| !item->isRegular()
+		|| item->isService()
+		|| item->isEmpty()
+		|| item->isSponsored()
+		|| item->isEphemeral()
+		|| item->isFakeHistoryItem()
+		|| item->entinyDeleted
+		|| item->displayHiddenSenderInfo()
+		|| item->ttlDestroyAt()
+		|| item->paidType() != PaidPostType::None
+		|| item->starsPaid()
+		|| Restrictions::IsCopyRestricted(item)
+		|| LocalHide::IsHidden(item)
+		|| LocalHide::IsBlockedInGroup(item)
+		|| item->Get<HistoryMessageRestrictions>()
+		|| item->isMediaSensitive()
+		|| item->hasPossibleRestrictions()) {
+		return false;
+	}
+	if (const auto media = item->media()) {
+		if (media->invoice() || media->ttlSeconds() || media->hasSpoiler()) {
+			return false;
+		}
+	}
+	for (const auto &entity : item->originalText().entities) {
+		if (entity.type() == EntityType::Spoiler) {
+			return false;
+		}
+	}
+	return true;
+}
+
+void AppendInsights(
+		not_null<HistoryItem*> item,
+		QStringList &text,
+		QJsonObject &json) {
+	const auto addCount = [&](const QString &label, const QString &key, int count) {
+		text.push_back(Line(label, QString::number(count)));
+		json.insert(key, count);
+	};
+	const auto addFlag = [&](const QString &label, const QString &key) {
+		text.push_back(Line(label, tr::lng_box_yes(tr::now)));
+		json.insert(key, true);
+	};
+	if (const auto replies = item->repliesCount(); replies > 0) {
+		addCount(
+			item->repliesAreComments()
+				? tr::lng_comments_header_none(tr::now)
+				: tr::lng_replies_messages(tr::now),
+			u"replies"_q,
+			replies);
+	}
+	if (const auto views = item->Get<HistoryMessageViews>()
+		; views && views->forwardsCount > 0) {
+		addCount(
+			tr::lng_entiny_details_forwards(tr::now),
+			u"forwards"_q,
+			views->forwardsCount);
+	}
+	if (const auto boosts = item->boostsApplied(); boosts > 0) {
+		addCount(
+			tr::lng_entiny_details_boosts(tr::now),
+			u"from_boosts_applied"_q,
+			boosts);
+	}
+	if (item->media() && item->invertMedia()) {
+		addFlag(tr::lng_entiny_details_invert_media(tr::now), u"invert_media"_q);
+	}
+	if (item->media() && item->awaitingVideoProcessing()) {
+		addFlag(
+			tr::lng_entiny_details_video_processing(tr::now),
+			u"video_processing_pending"_q);
+	}
 }
 
 void DetailsBox(
@@ -407,11 +485,18 @@ void RecordObservedRead(not_null<History*> history, MsgId until) {
 void Show(
 		not_null<::Window::SessionController*> controller,
 		not_null<HistoryItem*> item) {
+	auto text = Collect(item);
+	auto json = CollectJson(item);
+	if (Config::MessageInsights.current()
+		&& (&item->history()->session() == &controller->session())
+		&& CanShowInsights(item)) {
+		AppendInsights(item, text, json);
+	}
 	controller->show(Box(
 		DetailsBox,
 		controller,
-		Collect(item).join(QChar('\n')),
-		CollectJson(item)));
+		text.join(QChar('\n')),
+		QString::fromUtf8(QJsonDocument(json).toJson())));
 }
 
 void AddAction(

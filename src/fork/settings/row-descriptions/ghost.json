@@ -1,0 +1,47 @@
+{
+	"entiny/ghost-mode": {
+		"en": "Hide read receipts, online status, typing and story views.",
+		"uk": "Приховує прочитання, статус «у мережі», набір тексту та перегляди історій.",
+		"ru": "Скрывает прочтение, статус «в сети», набор текста и просмотры историй."
+	},
+	"entiny/ghost-story-alert": {
+		"en": "When ghost mode is on but not hiding story views, ask before opening an unread story.",
+		"uk": "Якщо режим примари не приховує перегляди історій, питає перед відкриттям непрочитаної історії.",
+		"ru": "Если режим призрака не скрывает просмотры историй, спрашивает перед открытием непрочитанной истории."
+	},
+	"entiny/ghost-silent": {
+		"en": "Send messages silently in Ghost Mode, except in Saved Messages.",
+		"uk": "Надсилає повідомлення без звуку в режимі примари, крім «Збережених».",
+		"ru": "Отправляет сообщения без звука в режиме призрака, кроме «Избранного»."
+	},
+	"entiny/ghost-read-on-send": {
+		"en": "Mark a chat as read for the other side when you send a message there.",
+		"uk": "Позначає чат прочитаним для співрозмовника, коли ви надсилаєте туди повідомлення.",
+		"ru": "Помечает чат прочитанным для собеседника, когда вы отправляете туда сообщение."
+	},
+	"entiny/ghost-chat-overrides": {
+		"en": "Override read receipts and typing per chat from the chat or profile menu.",
+		"uk": "Перевизначає прочитання й набір тексту для окремих чатів із меню чату чи профілю.",
+		"ru": "Переопределяет прочтение и набор текста для отдельных чатов из меню чата или профиля."
+	},
+	"entiny/ghost-menu": {
+		"en": "Adds a quick toggle for Ghost Mode to the main menu.",
+		"uk": "Додає швидкий перемикач режиму примари до головного меню.",
+		"ru": "Добавляет быстрый переключатель режима призрака в главное меню."
+	},
+	"entiny/ghost-scope-users": {
+		"en": "Apply global Ghost Mode to private chats.",
+		"uk": "Застосовувати глобальний режим примари до особистих чатів.",
+		"ru": "Применять глобальный режим призрака к личным чатам."
+	},
+	"entiny/ghost-scope-groups": {
+		"en": "Apply global Ghost Mode to groups.",
+		"uk": "Застосовувати глобальний режим примари до груп.",
+		"ru": "Применять глобальный режим призрака к группам."
+	},
+	"entiny/ghost-scope-channels": {
+		"en": "Apply global Ghost Mode to channels.",
+		"uk": "Застосовувати глобальний режим примари до каналів.",
+		"ru": "Применять глобальный режим призрака к каналам."
+	}
+}

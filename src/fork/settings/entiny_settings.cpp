@@ -5,6 +5,8 @@
 #include "entiny/settings/entiny_chats_settings.h"
 #include "entiny/settings/entiny_hide_clutter.h"
 #include "entiny/settings/entiny_protected_content.h"
+#include "entiny/settings/entiny_row_descriptions.h"
+#include "entiny/settings/entiny_toggle_row.h"
 #include "lang/lang_keys.h"
 #include "lang/lang_instance.h"
 #include "settings/sections/settings_main.h"
@@ -55,6 +57,43 @@ void PaintLogo(not_null<Ui::RpWidget*> widget, int size) {
 	}, widget->lifetime());
 }
 
+void AddEntryLogo(not_null<Ui::RpWidget*> parent) {
+	const auto size = st::entinySettingsEntryLogoSize;
+	const auto logo = Ui::CreateChild<Ui::RpWidget>(parent.get());
+	logo->resize(size, size);
+	logo->setAttribute(Qt::WA_TransparentForMouseEvents);
+	PaintLogo(logo, size);
+	parent->sizeValue() | rpl::on_next([=](QSize outer) {
+		logo->moveToLeft(
+			st::entinySettingsEntryLogoLeft,
+			(outer.height() - size) / 2,
+			outer.width());
+	}, logo->lifetime());
+}
+
+void BuildRootHeader(SectionBuilder &builder) {
+	builder.add([](const WidgetContext &ctx) {
+		auto header = object_ptr<Ui::VerticalLayout>(ctx.container);
+		const auto &padding = st::entinySettingsEntry.padding;
+		const auto gap = st::entinySettingsNamePadding.bottom();
+		header->add(object_ptr<Ui::FlatLabel>(
+			header.data(),
+			AppName.utf16(),
+			st::settingsCoverName),
+			{ padding.left(), padding.top(), padding.right(), gap });
+		header->add(object_ptr<Ui::FlatLabel>(
+			header.data(),
+			QString::fromLatin1(AppVersionStr),
+			st::settingsCoverStatus),
+			{ padding.left(), 0, padding.right(), padding.top() });
+		AddEntryLogo(header.data());
+		return SectionBuilder::WidgetToAdd{
+			.widget = std::move(header),
+			.align = style::al_justify,
+		};
+	});
+}
+
 void BuildHeader(SectionBuilder &builder) {
 	builder.add([](const WidgetContext &ctx) {
 		const auto size = st::entinySettingsLogoSize;
@@ -69,7 +108,7 @@ void BuildHeader(SectionBuilder &builder) {
 		return SectionBuilder::WidgetToAdd{
 			.widget = object_ptr<Ui::FlatLabel>(
 				ctx.container,
-				u"entinyGram Desktop"_q,
+				AppName.utf16(),
 				st::settingsCoverName),
 			.margin = st::entinySettingsNamePadding,
 			.align = style::al_top,
@@ -115,122 +154,109 @@ void AddCard(SectionBuilder &builder, Fn<void(SectionBuilder&)> fill) {
 	});
 }
 
-void AddChevron(Ui::SettingsButton *button) {
-	if (!button) {
-		return;
-	}
-	const auto arrow = Ui::CreateChild<Ui::RpWidget>(button);
-	arrow->setAttribute(Qt::WA_TransparentForMouseEvents);
-	const auto icon = &st::settingsPremiumArrow;
-	arrow->resize(icon->size());
-	arrow->paintRequest() | rpl::on_next([=] {
-		auto painter = QPainter(arrow);
-		icon->paint(painter, 0, 0, arrow->width());
-	}, arrow->lifetime());
-	button->sizeValue() | rpl::on_next([=](QSize size) {
-		arrow->moveToRight(
-			st::entinySettingsCardArrowRight,
-			(size.height() - arrow->height()) / 2,
-			size.width());
-	}, arrow->lifetime());
-	arrow->show();
-}
-
 void BuildSections(SectionBuilder &builder) {
-	builder.addSkip();
+	BuildRootHeader(builder);
 	AddCard(builder, [](SectionBuilder &card) {
 		card.add([&](const BuildContext &context) {
 			if (std::holds_alternative<WidgetContext>(context)) {
-				const auto showOther = card.showOther();
-				AddChevron(card.addButton({
-					.id = u"entiny/whats-new"_q,
+				AddEntinySectionRow(card, {
 					.title = tr::lng_entiny_whats_new(),
-					.icon = { &st::entinyIconWhatsNew },
-					.onClick = [=] { showOther(WhatsNewId()); },
-				}));
+					.description = EntinyRowDescription(u"entiny/section-whats-new"_q),
+					.icon = &st::entinyIconWhatsNew,
+				}, WhatsNewId());
 			}
 		});
 	});
 	AddCard(builder, [](SectionBuilder &card) {
-		AddChevron(card.addSectionButton({
+		AddEntinySectionRow(card, {
 			.title = tr::lng_entiny_appearance(),
-			.targetSection = EntinyAppearanceId(),
-			.icon = { &st::entinyIconAppearance },
+			.description = EntinyRowDescription(u"entiny/section-appearance"_q),
+			.icon = &st::entinyIconAppearance,
 			.keywords = { u"theme"_q, u"background"_q, u"wallpaper"_q },
-		}));
-		AddChevron(card.addSectionButton({
+		}, EntinyAppearanceId());
+		AddEntinySectionRow(card, {
 			.title = tr::lng_entiny_home(),
-			.targetSection = EntinyHomeId(),
-			.icon = { &st::entinyIconHome },
+			.description = EntinyRowDescription(u"entiny/section-home"_q),
+			.icon = &st::entinyIconHome,
 			.keywords = { u"unread"_q, u"folders"_q, u"avatar"_q, u"online"_q, u"menu"_q },
-		}));
-		AddChevron(card.addSectionButton({
-			.title = tr::lng_entiny_chats(),
-			.targetSection = EntinyChatsId(),
-			.icon = { &st::entinyIconChats },
-			.keywords = { u"seconds"_q, u"links"_q, u"edit"_q, u"mention"_q, u"forward"_q, u"reactions"_q, u"spoilers"_q },
-		}));
-		AddChevron(card.addSectionButton({
-			.title = tr::lng_entiny_media_calls(),
-			.targetSection = EntinyMediaId(),
-			.icon = { &st::entinyIconMedia },
-			.keywords = { u"audio"_q, u"video"_q, u"download"_q, u"sticker"_q, u"zip"_q },
-		}));
-		AddChevron(card.addSectionButton({
+		}, EntinyHomeId());
+		AddEntinySectionRow(card, {
 			.title = tr::lng_entiny_profile_accounts(),
-			.targetSection = EntinyProfileId(),
-			.icon = { &st::entinyIconProfile },
+			.description = EntinyRowDescription(u"entiny/section-profile"_q),
+			.icon = &st::entinyIconProfile,
 			.keywords = { u"profile"_q, u"account"_q, u"id"_q, u"wallet"_q },
-		}));
-		AddChevron(card.addSectionButton({
-			.title = tr::lng_entiny_privacy_freedom(),
-			.targetSection = EntinyPrivacyId(),
-			.icon = { &st::entinyIconPrivacy },
-			.keywords = { u"drafts"_q, u"tracking"_q, u"streamer"_q, u"archive"_q, u"deleted"_q, u"edit history"_q, u"last seen"_q },
-		}));
-		AddChevron(card.addSectionButton({
-			.title = tr::lng_entiny_protected(),
-			.targetSection = EntinyProtectedContentId(),
-			.icon = { &st::entinyIconGhost },
-			.keywords = { u"copy"_q, u"save"_q, u"screenshot"_q, u"sensitive"_q, u"translation"_q },
-		}));
-		AddChevron(card.addSectionButton({
+		}, EntinyProfileId());
+		AddEntinySectionRow(card, {
 			.title = tr::lng_entiny_hide_clutter(),
-			.targetSection = EntinyHideClutterId(),
-			.icon = { &st::entinyIconHideClutter },
+			.description = EntinyRowDescription(u"entiny/section-hide-clutter"_q),
+			.icon = &st::entinyIconHideClutter,
 			.keywords = { u"ads"_q, u"stories"_q, u"premium"_q, u"gifts"_q, u"bot"_q, u"hashtags"_q, u"call"_q, u"animation"_q },
-		}));
-		AddChevron(card.addSectionButton({
-			.title = tr::lng_entiny_network_notifications(),
-			.targetSection = EntinyNetworkId(),
-			.icon = { &st::entinyIconNetwork },
-			.keywords = { u"notifications"_q, u"proxy"_q, u"connection"_q },
-		}));
-		AddChevron(card.addSectionButton({
-			.title = tr::lng_entiny_proxy_page(),
-			.targetSection = EntinyProxyId(),
-			.icon = { &st::entinyIconProxy },
-			.keywords = { u"proxy"_q, u"rotation"_q },
-		}));
-		AddChevron(card.addSectionButton({
-			.title = tr::lng_entiny_ai_translator(),
-			.targetSection = EntinyAiId(),
-			.icon = { &st::entinyIconAiTranslator },
-			.keywords = { u"ai"_q, u"translation"_q },
-		}));
+		}, EntinyHideClutterId());
 	});
 	AddCard(builder, [](SectionBuilder &card) {
-		AddChevron(card.addSectionButton({
+		AddEntinySectionRow(card, {
+			.title = tr::lng_entiny_chats(),
+			.description = EntinyRowDescription(u"entiny/section-chats"_q),
+			.icon = &st::entinyIconChats,
+			.keywords = { u"seconds"_q, u"links"_q, u"edit"_q, u"mention"_q, u"forward"_q, u"reactions"_q, u"spoilers"_q },
+		}, EntinyChatsId());
+		AddEntinySectionRow(card, {
+			.title = tr::lng_entiny_media_calls(),
+			.description = EntinyRowDescription(u"entiny/section-media"_q),
+			.icon = &st::entinyIconMedia,
+			.keywords = { u"audio"_q, u"video"_q, u"download"_q, u"sticker"_q, u"zip"_q },
+		}, EntinyMediaId());
+		AddEntinySectionRow(card, {
+			.title = tr::lng_entiny_ai_translator(),
+			.description = EntinyRowDescription(u"entiny/section-ai"_q),
+			.icon = &st::entinyIconAiTranslator,
+			.keywords = { u"ai"_q, u"translation"_q },
+		}, EntinyAiId());
+	});
+	AddCard(builder, [](SectionBuilder &card) {
+		AddEntinySectionRow(card, {
+			.title = tr::lng_entiny_privacy_freedom(),
+			.description = EntinyRowDescription(u"entiny/section-privacy"_q),
+			.icon = &st::entinyIconPrivacy,
+			.keywords = { u"drafts"_q, u"tracking"_q, u"streamer"_q, u"archive"_q, u"deleted"_q, u"edit history"_q, u"last seen"_q },
+		}, EntinyPrivacyId());
+		AddEntinySectionRow(card, {
+			.title = tr::lng_entiny_protected(),
+			.description = EntinyRowDescription(u"entiny/section-protected"_q),
+			.icon = &st::entinyIconGhost,
+			.keywords = { u"copy"_q, u"save"_q, u"screenshot"_q, u"sensitive"_q, u"translation"_q },
+		}, EntinyProtectedContentId());
+	});
+	AddCard(builder, [](SectionBuilder &card) {
+		AddEntinySectionRow(card, {
+			.title = tr::lng_entiny_network_notifications(),
+			.description = EntinyRowDescription(u"entiny/section-network"_q),
+			.icon = &st::entinyIconNetwork,
+			.keywords = { u"notifications"_q, u"proxy"_q, u"connection"_q },
+		}, EntinyNetworkId());
+		AddEntinySectionRow(card, {
+			.title = tr::lng_entiny_proxy_page(),
+			.description = EntinyRowDescription(u"entiny/section-proxy"_q),
+			.icon = &st::entinyIconProxy,
+			.keywords = { u"proxy"_q, u"rotation"_q },
+		}, EntinyProxyId());
+		AddEntinySectionRow(card, {
+			.title = tr::lng_entiny_plugins(),
+			.description = EntinyRowDescription(u"entiny/section-plugins"_q),
+			.icon = &st::entinyIconPlugins,
+			.keywords = { u"plugin"_q, u"inugram"_q, u"extera"_q, u"script"_q },
+		}, EntinyPluginsId());
+		AddEntinySectionRow(card, {
 			.title = tr::lng_entiny_app_management(),
-			.targetSection = EntinySystemId(),
-			.icon = { &st::entinyIconSystem },
+			.description = EntinyRowDescription(u"entiny/section-system"_q),
+			.icon = &st::entinyIconSystem,
 			.keywords = { u"crash"_q, u"report"_q, u"restart"_q },
-		}));
-		AddChevron(card.addSectionButton({
+		}, EntinySystemId());
+		AddEntinySectionRow(card, {
 			.title = tr::lng_entiny_about(),
-			.targetSection = AboutId(),
-			.icon = { &st::entinyIconAbout },
-		}));
+			.description = EntinyRowDescription(u"entiny/section-about"_q),
+			.icon = &st::entinyIconAbout,
+		}, AboutId());
 	});
 }
 
@@ -476,11 +502,7 @@ void BuildEntinyEntry(SectionBuilder &builder) {
 			tr::lng_entiny_settings_about(),
 			st::entinySettingsEntryAbout);
 		about->setAttribute(Qt::WA_TransparentForMouseEvents);
-		const auto size = st::entinySettingsEntryLogoSize;
-		const auto logo = Ui::CreateChild<Ui::RpWidget>(raw);
-		logo->resize(size, size);
-		logo->setAttribute(Qt::WA_TransparentForMouseEvents);
-		PaintLogo(logo, size);
+		AddEntryLogo(raw);
 		raw->sizeValue(
 		) | rpl::on_next([=](QSize outer) {
 			const auto &padding = st::entinySettingsEntry.padding;
@@ -489,10 +511,6 @@ void BuildEntinyEntry(SectionBuilder &builder) {
 			about->moveToLeft(
 				padding.left(),
 				st::entinySettingsEntryAboutTop,
-				outer.width());
-			logo->moveToLeft(
-				st::entinySettingsEntryLogoLeft,
-				(outer.height() - size) / 2,
 				outer.width());
 		}, raw->lifetime());
 		raw->setClickedCallback([=] {

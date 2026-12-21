@@ -1,0 +1,430 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Oleksii Kulinich <entaytion@gmail.com>
+Date: Mon, 21 Dec 2026 15:37:20 +0200
+Subject: add the english strings and source list entries of the beta 3 features
+
+---
+ Telegram/CMakeLists.txt               |  36 ++++
+ Telegram/Resources/langs/lang.strings | 292 +++++++++++++++++++++++++-
+ 2 files changed, 327 insertions(+), 1 deletion(-)
+
+diff --git a/Telegram/CMakeLists.txt b/Telegram/CMakeLists.txt
+index 0000000..0000000 100644
+--- a/Telegram/CMakeLists.txt
++++ b/Telegram/CMakeLists.txt
+@@ -1049,6 +1049,11 @@ PRIVATE
+     entiny/calendar/entiny_jump_to_beginning.h
+     entiny/chats/entiny_chats.cpp
+     entiny/chats/entiny_chats.h
++    entiny/chats/entiny_merge_messages.cpp
++    entiny/chats/entiny_merge_messages.h
++    entiny/chats/entiny_media_status.h
++    entiny/chats/entiny_transfer_progress.h
++    entiny/chats/entiny_sender_avatar.h
+     entiny/chats/entiny_sticker_pack_zip.cpp
+     entiny/chats/entiny_sticker_pack_zip.h
+     entiny/chats/entiny_forward_all.cpp
+@@ -1056,6 +1061,7 @@ PRIVATE
+     entiny/chats/entiny_local_hide.cpp
+     entiny/chats/entiny_local_hide.h
+     entiny/chats/entiny_message_text_style.h
++    entiny/chats/entiny_message_time_style.h
+     entiny/chats/entiny_mention_separator.cpp
+     entiny/chats/entiny_mention_separator.h
+     entiny/chats/entiny_side_button.cpp
+@@ -1070,6 +1076,7 @@ PRIVATE
+     entiny/stickers/entiny_saved_gifs.h
+     entiny/profile/entiny_local_names.cpp
+     entiny/profile/entiny_local_names.h
++    entiny/profile/entiny_phone_country.h
+     entiny/profile/entiny_contact_changes.cpp
+     entiny/profile/entiny_contact_changes.h
+     entiny/profile/entiny_contact_presence.cpp
+@@ -1084,8 +1091,16 @@ PRIVATE
+     entiny/translate/entiny_ai_profiles.h
+     entiny/translate/entiny_draft_translation.cpp
+     entiny/translate/entiny_draft_translation.h
++    entiny/plugins/entiny_plugins.cpp
++    entiny/plugins/entiny_plugins.h
++    entiny/translate/entiny_glossary.cpp
++    entiny/translate/entiny_glossary.h
++    entiny/translate/entiny_glossary_plugin.cpp
++    entiny/translate/entiny_glossary_plugin.h
+     entiny/chats/entiny_bookmarks.cpp
+     entiny/chats/entiny_bookmarks.h
++    entiny/chats/entiny_calculator.cpp
++    entiny/chats/entiny_calculator.h
+     entiny/chats/entiny_input_actions.cpp
+     entiny/chats/entiny_input_actions.h
+     entiny/chats/entiny_message_details.cpp
+@@ -1122,6 +1137,8 @@ PRIVATE
+     entiny/ghost/entiny_story_alert.h
+     entiny/gifts/entiny_gifts.cpp
+     entiny/gifts/entiny_gifts.h
++    entiny/groups/entiny_hidden_topics.cpp
++    entiny/groups/entiny_hidden_topics.h
+     entiny/groups/entiny_supergroup.cpp
+     entiny/groups/entiny_supergroup.h
+     entiny/hide/entiny_hide.cpp
+@@ -1129,14 +1146,24 @@ PRIVATE
+     entiny/lang/entiny_lang.cpp
+     entiny/lang/entiny_lang.h
+     entiny/lang/entiny_lang.qrc
++    entiny/fonts/entiny_fonts.cpp
++    entiny/fonts/entiny_fonts.h
++    entiny/fonts/entiny_fonts_settings.cpp
++    entiny/fonts/entiny_fonts_settings.h
+     entiny/fonts/entiny_fonts.qrc
+     entiny/links/entiny_tracking.cpp
+     entiny/links/entiny_tracking.h
+     entiny/media/entiny_voice_enhance.h
++    entiny/media/entiny_media_metadata.cpp
++    entiny/media/entiny_media_metadata.h
+     entiny/menu/entiny_menu_order.cpp
+     entiny/menu/entiny_menu_order.h
+     entiny/previews/entiny_previews.cpp
+     entiny/previews/entiny_previews.h
++    entiny/privacy/entiny_shadow_ban.cpp
++    entiny/privacy/entiny_shadow_ban.h
++    entiny/privacy/entiny_shadow_ban_settings.cpp
++    entiny/privacy/entiny_shadow_ban_settings.h
+     entiny/privacy/entiny_sign_up.cpp
+     entiny/privacy/entiny_sign_up.h
+     entiny/profile/entiny_linked_channel.cpp
+@@ -1157,6 +1184,13 @@ PRIVATE
+     entiny/seen/entiny_last_seen.h
+     entiny/settings/entiny_chats_settings.cpp
+     entiny/settings/entiny_chats_settings.h
++    entiny/settings/entiny_home_pages.cpp
++    entiny/settings/entiny_media_pages.cpp
++    entiny/settings/entiny_message_pages.cpp
++    entiny/settings/entiny_page_builders.h
++    entiny/settings/entiny_privacy_pages.cpp
++    entiny/settings/entiny_system_pages.cpp
++    entiny/settings/entiny_translation_pages.cpp
+     entiny/settings/entiny_ghost_mode.cpp
+     entiny/settings/entiny_ghost_mode.h
+     entiny/settings/entiny_hide_clutter.cpp
+@@ -1165,6 +1199,8 @@ PRIVATE
+     entiny/settings/entiny_protected_content.h
+     entiny/settings/entiny_settings.cpp
+     entiny/settings/entiny_settings.h
++    entiny/settings/entiny_row_descriptions.cpp
++    entiny/settings/entiny_row_descriptions.h
+     entiny/settings/entiny_toggle_row.cpp
+     entiny/settings/entiny_toggle_row.h
+     entiny/spoilers/entiny_spoilers.cpp
+diff --git a/Telegram/Resources/langs/lang.strings b/Telegram/Resources/langs/lang.strings
+index 0000000..0000000 100644
+--- a/Telegram/Resources/langs/lang.strings
++++ b/Telegram/Resources/langs/lang.strings
+@@ -426,6 +426,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ "lng_entiny_hide_chats" = "In chats";
+ "lng_entiny_hide_chat_list" = "In the chat list";
+ "lng_entiny_hide_premium" = "Telegram Premium";
++"lng_entiny_merge_messages" = "Merge my messages";
++"lng_entiny_clean_media_metadata" = "Remove metadata before sending";
++"lng_entiny_send_separately" = "Send separately";
++"lng_entiny_metadata_failed" = "Could not remove metadata. The file was not sent.";
+ "lng_entiny_hide_ads" = "Sponsored messages (ads)";
+ "lng_entiny_hide_similar" = "Similar channels card";
+ "lng_entiny_hide_gift_button" = "Gift button in message field";
+@@ -439,7 +443,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ "lng_entiny_hide_badge" = "Premium badge and emoji status";
+ "lng_entiny_hide_about" = "Some changes apply after reopening a chat or restarting the app.";
+ "lng_entiny_ghost" = "Ghost mode";
+-"lng_entiny_ghost_about" = "Hide read receipts, online status, typing and story views.";
+ "lng_entiny_ghost_reads" = "Do not send read receipts";
+ "lng_entiny_ghost_played" = "Do not mark voice and video messages as played";
+ "lng_entiny_ghost_story_views" = "Do not send story views";
+@@ -9927,3 +9930,290 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ "lng_entiny_archive_export_json" = "Export archive as JSON";
+ "lng_entiny_archive_export_done" = "Archive exported";
+ "lng_entiny_archive_export_failed" = "Could not export the archive";
++"lng_entiny_stop_song_autoplay_next" = "Stop after the current track";
++"lng_entiny_stop_voice_autoplay_next" = "Stop after the current voice or video message";
++"lng_entiny_keep_screen_on_recording" = "Keep screen on while recording";
++"lng_entiny_message_calculator" = "Calculator in messages";
++"lng_entiny_phone_country" = "Show country under visible phone numbers";
++"lng_entiny_message_insights" = "Extra details for ordinary messages";
++"lng_entiny_details_forwards" = "Forwards";
++"lng_entiny_details_boosts" = "Boosts from sender";
++"lng_entiny_details_invert_media" = "Reversed media and text order";
++"lng_entiny_details_video_processing" = "Video still processing";
++"lng_entiny_transfer_progress_text" = "Show media transfer progress";
++"lng_entiny_chat_list_sender_avatar" = "Show sender avatar in group previews";
++"lng_entiny_transfer_progress_value" = "{percent}% · {progress}";
++"lng_entiny_chat_outgoing_language" = "Outgoing language";
++"lng_entiny_chat_outgoing_default" = "Use default";
++"lng_entiny_translate_chat_controls" = "Per-chat outgoing languages";
++"lng_entiny_translation_glossary" = "Translation glossary";
++"lng_entiny_glossary_edit" = "Edit personal glossary";
++"lng_entiny_glossary_help" = "For outgoing translations. One rule per line: term = replacement, or just a term to keep it. Case matters. Personal rules take priority over identical plugin terms. Review matches before sending. Plain text only.";
++"lng_entiny_glossary_invalid" = "Check the rules: up to 64 unique terms, 64 characters per side and 8 KB total. Terms cannot include = @ # : /, backslashes or control characters.";
++"lng_entiny_glossary_error" = "Could not safely apply the glossary. Your draft is unchanged.";
++"lng_entiny_plugins" = "Desktop plugins";
++"lng_entiny_plugins_list" = "Local packages";
++"lng_entiny_plugins_add" = "Add JSON package";
++"lng_entiny_plugins_scan" = "Limited offline scan. It can miss risks.";
++"lng_entiny_plugins_high" = "High";
++"lng_entiny_plugins_medium" = "Medium";
++"lng_entiny_plugins_code" = "Dynamic code or module loading";
++"lng_entiny_plugins_process" = "Process or shell access";
++"lng_entiny_plugins_url" = "Suspicious URL";
++"lng_entiny_plugins_hidden" = "Obfuscated text";
++"lng_entiny_plugins_network" = "Network access";
++"lng_entiny_plugins_files" = "File access";
++"lng_entiny_plugins_blob" = "Large embedded data";
++"lng_entiny_plugins_none" = "No matching patterns found.";
++"lng_entiny_plugins_consent" = "I accept the risk of saving this package";
++"lng_entiny_plugins_required" = "Confirm the risk before saving.";
++"lng_entiny_plugins_about" = "Unverified inuGram package for text preview. Saved only for this account. Desktop cannot run scripts. Saving the same ID replaces the previous package.";
++"lng_entiny_plugins_enabled" = "Select for preview (no execution)";
++"lng_entiny_plugins_error" = "Cannot read or save the package. Check the format and the limit of 8 packages.";
++"lng_entiny_plugins_python" = "The exteraGram Python worker is unavailable.";
++"lng_entiny_glossary_plugin" = "Glossary plugin";
++"lng_entiny_glossary_plugin_about" = "Import a local JSON glossary for this account. Turn on the translation glossary to use it. Personal rules take priority.";
++"lng_entiny_glossary_plugin_choose" = "Choose JSON";
++"lng_entiny_glossary_plugin_empty" = "No rules imported.";
++"lng_entiny_glossary_plugin_preview" = "Check these unverified rules before applying. They can change outgoing translations and will replace only the imported rules.";
++"lng_entiny_glossary_plugin_remove" = "Remove the imported rules for this account? Your personal glossary will stay.";
++"lng_entiny_glossary_plugin_invalid" = "Choose a valid Desktop glossary JSON file (up to 16 KB).";
++"lng_entiny_glossary_plugin_failed" = "Could not apply the change. Reopen the glossary plugin and try again.";
++"lng_entiny_chat_calendar" = "Chat calendar (after restart)";
++"lng_entiny_calendar_persian" = "Persian";
++"lng_entiny_calendar_islamic_civil" = "Islamic civil";
++"lng_entiny_calendar_default" = "Telegram (default)";
++"lng_entiny_message_time_size" = "Time and counters in plain text messages (restart required)";
++"lng_entiny_fonts_section" = "Fonts";
++"lng_entiny_custom_app_font" = "Custom app font";
++"lng_entiny_custom_app_font_pick" = "Choose app font file";
++"lng_entiny_custom_app_font_reset" = "Reset app font";
++"lng_entiny_custom_monospace_font" = "Custom monospace font";
++"lng_entiny_custom_monospace_font_pick" = "Choose monospace font file";
++"lng_entiny_custom_monospace_font_reset" = "Reset monospace font";
++"lng_entiny_fonts_not_selected" = "Not selected";
++"lng_entiny_fonts_choose_title" = "Choose font file";
++"lng_entiny_fonts_file_filter" = "Font files (*.ttf *.otf *.ttc)";
++"lng_entiny_fonts_invalid" = "Could not load this font file. Choose a valid TTF, OTF or TTC font.";
++"lng_entiny_fonts_loaded_static" = "Selected {name}. Restart to apply.";
++"lng_entiny_fonts_loaded_variable" = "Selected variable font {name} ({axes}). Restart to apply.";
++"lng_entiny_fonts_restart_note" = "Restart the app to apply font changes. Variable fonts map regular, semibold and bold weights automatically.";
++"lng_entiny_shadow_ban" = "Shadow ban";
++"lng_entiny_shadow_ban_action" = "Shadow ban";
++"lng_entiny_shadow_ban_unban" = "Remove shadow ban";
++"lng_entiny_shadow_ban_added" = "Messages from {name} hidden";
++"lng_entiny_shadow_ban_removed" = "Messages from {name} visible again";
++"lng_entiny_shadow_ban_list" = "Shadow-banned list";
++"lng_entiny_shadow_ban_list_info" = "Messages from these users and channels are hidden across groups, comments and notifications.";
++"lng_entiny_shadow_ban_empty" = "No one is shadow-banned yet. Right-click a message in a group or comments, or open a profile menu, and pick Shadow ban.";
++"lng_entiny_shadow_ban_clear_all" = "Clear shadow-banned list";
++"lng_entiny_shadow_ban_clear_confirm" = "Remove everyone from the shadow-banned list? Their messages will be visible again.";
++"lng_entiny_hidden_forum_topics" = "Hidden topics";
++"lng_entiny_hide_forum_topic_locally" = "Hide locally";
++"lng_entiny_show_all_hidden_forum_topics" = "Show all hidden topics";
++"lng_entiny_forum_topic_number" = "Topic {number}";
++"lng_entiny_desc_add_to_folder_in_chat" = "Shows \"Add to folder\" in the three-dot menu inside a chat.";
++"lng_entiny_desc_auto_save_one_time" = "Automatically saves a copy of downloaded view-once media to Downloads after viewing or playback.";
++"lng_entiny_desc_avatar_profile" = "Clicking an avatar in the wide chat list opens the chat's profile instead of the chat.";
++"lng_entiny_desc_avatar_skips_stories" = "Clicking an avatar with active stories opens the chat, profile or photo instead of stories.";
++"lng_entiny_desc_bell_in_chat_menu" = "Removes the silent broadcast bell from channel input fields and moves it to the chat menu.";
++"lng_entiny_desc_bookmarks_enabled" = "Lets you bookmark messages in an encrypted per-account list.";
++"lng_entiny_desc_bypass_gif_restrictions" = "Send a cached GIF as a regular video when a group restricts GIFs.";
++"lng_entiny_desc_chat_list_sender_avatar" = "Shows a small avatar of the last sender before the message text in group chats.";
++"lng_entiny_desc_chats_datacenter" = "Shows the datacenter number next to the ID in profiles, based on the profile photo.";
++"lng_entiny_desc_chats_exact_counts" = "Shows exact numbers for views, replies and reactions instead of rounded values like 1.2K.";
++"lng_entiny_desc_chats_hide_greeting" = "Hides the suggested greeting sticker shown in empty chats.";
++"lng_entiny_desc_chats_hide_preview" = "Shows the last message in the chat list and search under a spoiler without thumbnails.";
++"lng_entiny_desc_chats_no_previews" = "Stops attaching web page previews to links in your outgoing messages.";
++"lng_entiny_desc_chats_peer_id" = "Displays the numeric Telegram ID in user, bot, group and channel profiles.";
++"lng_entiny_desc_chats_seconds" = "Includes seconds in message timestamps across chats.";
++"lng_entiny_desc_chats_show_spoilers" = "Shows spoiler text and media right away without clicking; sensitive and paid media stay covered.";
++"lng_entiny_desc_chats_skip_confirm" = "Opens clicked links right away without the confirmation dialog, except suspicious links.";
++"lng_entiny_desc_chats_stop_autoplay" = "Stops playback at the end of a track or voice message instead of starting the next one.";
++"lng_entiny_desc_chats_unread_top" = "Moves unread chats with notifications enabled above read chats in the chat list.";
++"lng_entiny_desc_clean_media_metadata" = "Remove location, camera and date tags from JPEG, PNG, WebP, MP4 and MOV copies, including documents.";
++"lng_entiny_desc_compact_edited" = "Shows a small pencil icon instead of the word \"edited\" next to the timestamp.";
++"lng_entiny_desc_confirm_gifs" = "Asks for confirmation before sending a GIF.";
++"lng_entiny_desc_confirm_reaction" = "Asks before setting a reaction in a group you have not joined.";
++"lng_entiny_desc_confirm_stickers" = "Asks for confirmation before sending a sticker.";
++"lng_entiny_desc_confirm_voice" = "Releasing the record button opens the preview instead of sending voice or video messages at once.";
++"lng_entiny_desc_contact_presence_enabled" = "Records observed online and offline changes for chosen contacts in an encrypted local log.";
++"lng_entiny_desc_crash_report" = "Show a window with the crash log to copy or open after an unexpected exit.";
++"lng_entiny_desc_crash_restart" = "Automatically restart the app if it closes unexpectedly.";
++"lng_entiny_desc_create_supergroup" = "Creates new groups immediately as supergroups instead of basic groups.";
++"lng_entiny_desc_custom_chat_menu_order" = "Lets you reorder entinyGram actions in the chat menu.";
++"lng_entiny_desc_developer_badges" = "Shows optional developer badges on profiles listed in the bundled entinyGram registry.";
++"lng_entiny_desc_device_info_enabled" = "Send custom device model, system version and app version to Telegram on startup.";
++"lng_entiny_desc_disable_chat_themes" = "Ignore custom per-chat themes and wallpapers set by other users.";
++"lng_entiny_desc_disable_round_mirror" = "Turns off horizontal mirroring in round video previews and recordings.";
++"lng_entiny_desc_disable_set_reactions" = "Removes the reaction bar from the message menu and disables double-click and hover reactions.";
++"lng_entiny_desc_fast_file_upload" = "Uses a larger upload window to speed up sending files.";
++"lng_entiny_desc_force_wallet" = "Shows the Telegram Wallet even when the app configuration marks it unavailable.";
++"lng_entiny_desc_free_translation" = "Translate entire chats without a Telegram Premium subscription.";
++"lng_entiny_desc_ghost_chat_indicators" = "Shows an indicator in the chat list and chat header whenever Ghost Mode affects a chat.";
++"lng_entiny_desc_ghost_chat_overrides" = "Override read receipts and typing per chat from the chat or profile menu.";
++"lng_entiny_desc_ghost_menu" = "Adds a quick toggle for Ghost Mode to the main menu.";
++"lng_entiny_desc_ghost_mode" = "Hide read receipts, online status, typing and story views.";
++"lng_entiny_desc_ghost_read_on_send" = "Mark a chat as read for the other side when you send a message there.";
++"lng_entiny_desc_ghost_scope_channels" = "Apply global Ghost Mode to channels.";
++"lng_entiny_desc_ghost_scope_groups" = "Apply global Ghost Mode to groups.";
++"lng_entiny_desc_ghost_scope_users" = "Apply global Ghost Mode to private chats.";
++"lng_entiny_desc_ghost_silent" = "Send messages silently in Ghost Mode, except in Saved Messages.";
++"lng_entiny_desc_ghost_story_alert" = "When ghost mode is on but not hiding story views, ask before opening an unread story.";
++"lng_entiny_desc_group_chat_actions" = "Groups entinyGram chat actions such as Ghost Mode overrides and deleted messages into one submenu.";
++"lng_entiny_desc_hidden_forum_topics" = "Lets you hide selected forum topics locally in the topic list, tabs and side panel and restore them at any time.";
++"lng_entiny_desc_hide_ads" = "Hides sponsored ads in channels and prevents loading promotional messages.";
++"lng_entiny_desc_hide_ai_button" = "Hides the AI tools button in message and media caption input fields.";
++"lng_entiny_desc_hide_avatar_gifts" = "Hides collectible gift icons displayed around avatars in profiles.";
++"lng_entiny_desc_hide_birthdays" = "Hides contact birthday banners above the chat list.";
++"lng_entiny_desc_hide_blocked_messages" = "Hides messages sent by users you have blocked in group chats.";
++"lng_entiny_desc_hide_bot_menu" = "Hides the bot command menu button inside the message input field.";
++"lng_entiny_desc_hide_business_bot" = "Hides the business bot panel above the chat; start or stop the bot from the chat menu.";
++"lng_entiny_desc_hide_call_action" = "Hides the call button in the header of one-to-one chats.";
++"lng_entiny_desc_hide_call_rating" = "Skips the \"rate this call\" prompt after a voice or video call ends.";
++"lng_entiny_desc_hide_caption_limit_upsell" = "Hides the Premium upgrade prompt in the media caption length limit dialog.";
++"lng_entiny_desc_hide_channel_bottom_bar" = "Hides the Join and Mute bar at the bottom of channels; use the three-dot menu instead.";
++"lng_entiny_desc_hide_emoji_premium_upsell" = "Hides Premium unlock buttons on custom emoji packs in the emoji picker.";
++"lng_entiny_desc_hide_folder_counters" = "Hides unread message counters on chat folder tabs.";
++"lng_entiny_desc_hide_ghost_header_indicator" = "Hides the Ghost Mode icon in chat headers while keeping it active.";
++"lng_entiny_desc_hide_gift_auctions" = "Hides gift auction banners above the chat list.";
++"lng_entiny_desc_hide_gift_button" = "Hides the Send Gift icon inside the chat message input field.";
++"lng_entiny_desc_hide_gift_entries" = "Hides Send a Gift buttons and menu items in profiles and chats.";
++"lng_entiny_desc_hide_gift_messages" = "Hides service messages about Stars, Premium, TON gifts and gift offers in chats.";
++"lng_entiny_desc_hide_gifts_tab" = "Hides the Gifts tab in user and channel profiles.";
++"lng_entiny_desc_hide_hashtags" = "Disables the hashtag suggestion popup while typing in the message field.";
++"lng_entiny_desc_hide_live_buttons" = "Hides buttons to start or schedule video chats and live streams; joining stays available.";
++"lng_entiny_desc_hide_online_dots" = "Hides green online status dots on avatars in the chat list and frequent chats.";
++"lng_entiny_desc_hide_paid_reaction" = "Hides the empty paid Star reaction button under posts that already have other reactions.";
++"lng_entiny_desc_hide_pinned_forever" = "Lets you hide a chat's pinned message bar until you choose to show it again.";
++"lng_entiny_desc_hide_premium_badge" = "Hides Telegram Premium stars and custom emoji statuses next to names.";
++"lng_entiny_desc_hide_premium_offers" = "Hides Telegram Premium promotional banners and expiring subscription reminders.";
++"lng_entiny_desc_hide_premium_stickers" = "Hides locked Premium stickers in the sticker panel on accounts without Premium.";
++"lng_entiny_desc_hide_profile_colors" = "Disables custom colorful and collectible background headers in profiles.";
++"lng_entiny_desc_hide_profile_icons" = "Hides decorative emoji pattern icons drawn on profile background headers.";
++"lng_entiny_desc_hide_proxy_sponsor" = "Blocks the promoted chat or channel some MTProto proxies pin to the top of your chat list.";
++"lng_entiny_desc_hide_psa_promo" = "Hides Telegram's public service announcement chat from the chat list.";
++"lng_entiny_desc_hide_reaction_animation" = "Shows added reactions immediately without flying emoji or burst effects.";
++"lng_entiny_desc_hide_reaction_badges" = "Hides the unread reaction mention badge in the chat list.";
++"lng_entiny_desc_hide_reactions" = "Hides reaction chips under message bubbles while keeping Saved Messages tags visible.";
++"lng_entiny_desc_hide_reply_background" = "Removes the tinted background fill and decorative pattern from reply blocks.";
++"lng_entiny_desc_hide_rich_editor_button" = "Hides the article editor icon in the message field while keeping shortcuts and paste working.";
++"lng_entiny_desc_hide_send_as" = "Hides the Send As avatar button in the message field without changing the selected sender.";
++"lng_entiny_desc_hide_server_promo" = "Hides promotional suggestion banners sent by Telegram servers above the chat list.";
++"lng_entiny_desc_hide_share_button" = "Hides the round share button displayed next to channel posts and forwarded messages.";
++"lng_entiny_desc_hide_similar_channels" = "Hides the recommended similar channels card shown after joining a channel.";
++"lng_entiny_desc_hide_similar_tab" = "Hides the Similar Channels and Similar Bots tab in channel and bot profiles.";
++"lng_entiny_desc_hide_stars_rating" = "Hides the Telegram Stars rating row in user profiles.";
++"lng_entiny_desc_hide_stories" = "Hides the stories bar at the top of the chat list.";
++"lng_entiny_desc_hide_stories_tab" = "Hides the Stories tab inside user and channel profiles.";
++"lng_entiny_desc_hide_story_entries" = "Hides the Post Story entry in menus and the add story button on your profile.";
++"lng_entiny_desc_hide_title_phone" = "Shows the display name instead of the phone number in the chat header.";
++"lng_entiny_desc_hide_trending_emoji" = "Hides uninstalled trending emoji packs from the emoji panel.";
++"lng_entiny_desc_hide_trending_stickers" = "Hides trending sticker packs from the sticker picker and sticker settings.";
++"lng_entiny_desc_hide_verification_badge" = "Hides verification icons issued by third-party organizations while keeping Telegram's official check.";
++"lng_entiny_desc_input_actions" = "Adds Find and Replace and link preview toggles to the input field context menu.";
++"lng_entiny_desc_input_translate" = "Adds translation options to the text selection menu and input field actions.";
++"lng_entiny_desc_instant_notifications" = "Show incoming message notifications immediately without Telegram's built-in delay.";
++"lng_entiny_desc_instant_read_reactions" = "Right-clicking the reactions jump button marks all reactions as read immediately without confirmation.";
++"lng_entiny_desc_ios_chat_list" = "Uses a roomier chat list row layout modeled after iOS and Android.";
++"lng_entiny_desc_jump_to_beginning" = "Adds a button in the Jump to Date calendar to scroll straight to the first message of the chat.";
++"lng_entiny_desc_jump_to_discussion" = "Adds a button in channel comments to jump straight to the post in the linked discussion group.";
++"lng_entiny_desc_keep_archived_media" = "Preserves downloaded attachments from deleted messages in the encrypted archive so they can be saved again.";
++"lng_entiny_desc_keep_deleted" = "Keeps deleted messages in chats marked as deleted and saves them encrypted on this device.";
++"lng_entiny_desc_keep_edit_history" = "Saves previous versions of edited messages encrypted on this device so you can view their edit history.";
++"lng_entiny_desc_keep_removed_chat_media" = "Also preserves cached attachments belonging to archived chats you lost access to.";
++"lng_entiny_desc_keep_removed_chats" = "When a group or channel removes or bans you, the chat and its loaded messages stay on this device to read.";
++"lng_entiny_desc_keep_screen_on_recording" = "Prevents the screen from turning off while recording a voice or round video message.";
++"lng_entiny_desc_linked_channel" = "Shows the linked broadcast channel in a discussion group's profile.";
++"lng_entiny_desc_local_custom_emoji" = "Sends Premium emoji as hidden links so other clients can still show them. Pair with Local Telegram Premium.";
++"lng_entiny_desc_local_hide_message" = "Adds a message menu option to hide a message locally until you leave the chat.";
++"lng_entiny_desc_local_message_edit" = "Adds an option to edit any message's text locally. Changes stay on this device and the original text is kept.";
++"lng_entiny_desc_local_names" = "Set local names, bios and emoji badges for people, groups and channels on this device.";
++"lng_entiny_desc_local_premium" = "Unlocks client-side Premium perks, but server-side ones (uploads, cloud limits) still need an official subscription.";
++"lng_entiny_desc_local_reactions" = "Lets you put up to 3 reactions on a message without Premium. Extra ones are kept on this device and nobody else sees them.";
++"lng_entiny_desc_many_accounts_warning" = "Shows a confirmation warning before adding a ninth or later account.";
++"lng_entiny_desc_match_composer_text_size" = "Apply the custom message font size to the input field in new chat views.";
++"lng_entiny_desc_mention_separator" = "Appends a chosen punctuation separator automatically after inserted user mentions.";
++"lng_entiny_desc_mention_separator_bots" = "Also append the mention separator after bot mentions.";
++"lng_entiny_desc_menu_clear_cache_enabled" = "Adds a shortcut to clear the current account's media cache from the main menu.";
++"lng_entiny_desc_menu_restart_shortcut" = "Adds a quick Restart item to the main menu.";
++"lng_entiny_desc_merge_messages" = "Append text sent within two minutes to your previous message unless you choose Send separately.";
++"lng_entiny_desc_message_calculator" = "A message like =2+2*3 is sent as 2+2*3 = 8, calculated on this device.";
++"lng_entiny_desc_message_details" = "Adds a Message Details item to the message menu with copyable IDs, dates and file info.";
++"lng_entiny_desc_message_insights" = "Includes forward, reply and boost counts, media order and processing flags in message details.";
++"lng_entiny_desc_multi_account" = "Raises the account limit to 16 without requiring a Telegram Premium subscription.";
++"lng_entiny_desc_music_sleep_timer" = "Pause playback after 15, 30 or 60 minutes, or stop after the current track, from the player menu.";
++"lng_entiny_desc_mutual_contact_icon_left" = "Put the mutual contact icon to the left of the avatar.";
++"lng_entiny_desc_no_cloud_drafts" = "Keeps unsent text drafts on this computer instead of syncing them to Telegram's cloud.";
++"lng_entiny_desc_no_forward_limit" = "Adds an action to forward all forwardable messages from a chat and select all loaded media.";
++"lng_entiny_desc_no_forward_selection_cap" = "Removes the 100-item selection cap in chats, shared media and global media search.";
++"lng_entiny_desc_observe_read_times" = "Saves when this device sees your outgoing messages read and shows that time in message details.";
++"lng_entiny_desc_open_by_id" = "Lets you find known users or chats by typing their numeric ID into chat search.";
++"lng_entiny_desc_peek_view_once" = "Opening kept view-once media does not notify the sender. Turn this off and reopen it to mark as viewed.";
++"lng_entiny_desc_phone_country" = "Displays the country name under visible phone numbers when Telegram's data identifies it.";
++"lng_entiny_desc_pinned_return" = "After jumping to a pinned message, the down button returns you to where you were reading.";
++"lng_entiny_desc_profile_info_order" = "Reorder or hide phone, bio, username and other info rows on your own profile.";
++"lng_entiny_desc_protected_copy" = "Allow copying text and saving media in chats where saving content is restricted.";
++"lng_entiny_desc_protected_forward" = "Forward text from protected chats as a new message to another chat.";
++"lng_entiny_desc_protected_screenshots" = "Allow taking screenshots while viewing protected media in the media viewer.";
++"lng_entiny_desc_proxy_aggressive_rotation" = "Try the next proxy server before availability checks finish.";
++"lng_entiny_desc_proxy_cleanup" = "Adds a menu item in proxy settings to delete unavailable proxies except the active one.";
++"lng_entiny_desc_proxy_connect_choice" = "Ask whether to connect or just save when adding a proxy from a link.";
++"lng_entiny_desc_quote_protected" = "Insert a protected message as a blockquote with the chat name in another chat's input field.";
++"lng_entiny_desc_regex_clean" = "Removes text matching your regex rules from displayed messages and captions.";
++"lng_entiny_desc_registration_date" = "Shows an estimated account registration month in user profiles based on the user ID.";
++"lng_entiny_desc_remember_last_seen" = "When Telegram shows an approximate status, show the last exact time saved on this device. It may be outdated.";
++"lng_entiny_desc_resend_view_once" = "Lets you resend kept view-once media from the cache or Downloads, preserving voice and round video formats.";
++"lng_entiny_desc_rounded_stickers" = "Rounds the corners of regular image stickers in chats.";
++"lng_entiny_desc_save_any_story" = "Allows saving any story without Premium requirements or author restrictions.";
++"lng_entiny_desc_save_selected_media" = "Adds a save button when selecting files in shared media and search; missing files download automatically.";
++"lng_entiny_desc_save_stickers" = "Adds a Save item to the right-click menu of stickers in the sticker panel.";
++"lng_entiny_desc_save_user_info" = "Keeps phone country and a log of name, username, bio and photo changes after the server stops returning them.";
++"lng_entiny_desc_save_view_once" = "Keeps received view-once and self-destructing media openable and lets you save them.";
++"lng_entiny_desc_saved_media_date" = "Saved photos, videos and files include the date and time the message was sent in their file names.";
++"lng_entiny_desc_section_about" = "Version, links and support.";
++"lng_entiny_desc_section_ai" = "Translator, AI providers and glossary.";
++"lng_entiny_desc_section_appearance" = "Themes, chat background and fonts.";
++"lng_entiny_desc_section_chats" = "Message formatting, input, reactions, links and confirmations.";
++"lng_entiny_desc_section_hide_clutter" = "Hide ads, stories, Premium offers, gifts and other extras.";
++"lng_entiny_desc_section_home" = "Folders, chat list, online dots and menus.";
++"lng_entiny_desc_section_media" = "Voice messages, autoplay, saving, stickers and calls.";
++"lng_entiny_desc_section_network" = "Notifications and connection options.";
++"lng_entiny_desc_section_plugins" = "Import and manage local plugin packages.";
++"lng_entiny_desc_section_privacy" = "Ghost mode, deleted messages, edit history and saved data.";
++"lng_entiny_desc_section_profile" = "Profile details, local names and accounts.";
++"lng_entiny_desc_section_protected" = "Copy, save and forward from protected chats.";
++"lng_entiny_desc_section_proxy" = "Proxy servers and rotation.";
++"lng_entiny_desc_section_system" = "Crash reports, device info and restart.";
++"lng_entiny_desc_section_whats_new" = "Release notes for entinyGram Desktop.";
++"lng_entiny_desc_selection_no_quote_button" = "Adds a no-quote forward button next to Forward when selecting messages.";
++"lng_entiny_desc_send_link_preview_media" = "Adds an option to send photos or documents directly from a link preview to another chat.";
++"lng_entiny_desc_send_photo_as_sticker_enabled" = "Adds an option in the attachment dialog to send a single unedited photo as a WebP sticker.";
++"lng_entiny_desc_shadow_ban" = "Hides messages from selected users, bots and channels across groups, comments and notifications without blocking them on Telegram.";
++"lng_entiny_desc_short_media_position" = "Saves where you stopped in audio and video files longer than 10 seconds.";
++"lng_entiny_desc_show_edit_history_diff" = "Underlines added words and strikes out removed ones in edit history.";
++"lng_entiny_desc_show_edit_time" = "Displays the last edit time on edited messages and moves the send time to the message menu.";
++"lng_entiny_desc_show_forward_time" = "Shows when the original message was sent in the Forwarded From header.";
++"lng_entiny_desc_show_media_size" = "Displays file sizes on chat photos and next to the duration on downloaded voice messages.";
++"lng_entiny_desc_show_mutual_contact_icon" = "Mark mutual contacts with an icon in the contacts list.";
++"lng_entiny_desc_show_mutual_contact_in_chats" = "Also show the mutual contact icon in group and channel member lists.";
++"lng_entiny_desc_show_mutual_contacts" = "Indicates in a user's profile status line when you are mutual contacts.";
++"lng_entiny_desc_show_sensitive" = "Display sensitive media without the blur cover.";
++"lng_entiny_desc_small_gifs" = "Displays GIF previews at a more compact size in chats.";
++"lng_entiny_desc_sticker_pack_zip" = "Adds an option in sticker pack previews to download the entire pack as a ZIP archive.";
++"lng_entiny_desc_stop_song_autoplay_next" = "Stop when a music track ends instead of starting the next one.";
++"lng_entiny_desc_stop_voice_autoplay_next" = "Stop after a voice or round video message finishes instead of playing the next one.";
++"lng_entiny_desc_streamer_mode" = "Hides main windows, the media viewer and in-app notifications from screen capture.";
++"lng_entiny_desc_strip_tracking" = "Strips known tracking parameters like utm, fbclid and gclid from web links when you open them.";
++"lng_entiny_desc_transfer_progress_text" = "Show the percentage and downloaded/total size on the transfer circle for photos, videos and GIFs.";
++"lng_entiny_desc_translate_chat_controls" = "Choose and reset the outgoing translation language separately for each chat.";
++"lng_entiny_desc_translate_on_send" = "Text you send is translated into the outgoing language first. If translating fails, nothing is sent.";
++"lng_entiny_desc_translation_glossary" = "One rule per line. Use term=replacement or a word alone to keep it unchanged.";
++"lng_entiny_desc_typing_status_spoof" = "Lets you pick a temporary typing, recording or upload status from the chat menu until switched off.";
++"lng_entiny_desc_unlimited_favorite_stickers" = "Removes the local cap on favorite stickers and GIFs; extra items stay on this device.";
++"lng_entiny_desc_unlimited_message_width" = "Lets plain text message bubbles expand wider on large windows.";
++"lng_entiny_desc_unlimited_recent_stickers" = "Shows all recent stickers returned by Telegram instead of capping the list.";
++"lng_entiny_desc_unread_chats_alphabetical" = "Sort unread chats by name while read chats keep the usual order.";
++"lng_entiny_desc_unread_chats_first" = "Keeps all unread chats above read chats, including muted ones.";
++"lng_entiny_desc_voice_enhance" = "Applies adaptive gain to boost quiet voice messages while recording.";
++"lng_entiny_desc_zalgo_filter" = "Limits stacked combining marks in displayed messages and captions without changing the original text.";

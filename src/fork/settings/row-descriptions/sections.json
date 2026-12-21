@@ -1,0 +1,77 @@
+{
+	"entiny/section-whats-new": {
+		"en": "Release notes for entinyGram Desktop.",
+		"uk": "Нотатки до випусків entinyGram Desktop.",
+		"ru": "Заметки к выпускам entinyGram Desktop."
+	},
+	"entiny/section-appearance": {
+		"en": "Themes, chat background and fonts.",
+		"uk": "Теми, фон чату та шрифти.",
+		"ru": "Темы, фон чата и шрифты."
+	},
+	"entiny/section-home": {
+		"en": "Folders, chat list, online dots and menus.",
+		"uk": "Папки, список чатів, позначки «у мережі» і меню.",
+		"ru": "Папки, список чатов, отметки онлайн и меню."
+	},
+	"entiny/section-profile": {
+		"en": "Profile details, local names and accounts.",
+		"uk": "Дані профілю, локальні імена й акаунти.",
+		"ru": "Данные профиля, локальные имена и аккаунты."
+	},
+	"entiny/section-hide-clutter": {
+		"en": "Hide ads, stories, Premium offers, gifts and other extras.",
+		"uk": "Приховуйте рекламу, історії, пропозиції Premium, подарунки та інше зайве.",
+		"ru": "Скрывайте рекламу, истории, предложения Premium, подарки и прочее лишнее."
+	},
+	"entiny/section-chats": {
+		"en": "Message formatting, input, reactions, links and confirmations.",
+		"uk": "Форматування повідомлень, ввід, реакції, посилання та підтвердження.",
+		"ru": "Форматирование сообщений, ввод, реакции, ссылки и подтверждения."
+	},
+	"entiny/section-media": {
+		"en": "Voice messages, autoplay, saving, stickers and calls.",
+		"uk": "Голосові повідомлення, автовідтворення, збереження, стікери та дзвінки.",
+		"ru": "Голосовые сообщения, автовоспроизведение, сохранение, стикеры и звонки."
+	},
+	"entiny/section-ai": {
+		"en": "Translator, AI providers and glossary.",
+		"uk": "Перекладач, AI-провайдери та глосарій.",
+		"ru": "Переводчик, AI-провайдеры и глоссарий."
+	},
+	"entiny/section-privacy": {
+		"en": "Ghost mode, deleted messages, edit history and saved data.",
+		"uk": "Режим примари, видалені повідомлення, історія редагувань і збережені дані.",
+		"ru": "Режим призрака, удалённые сообщения, история правок и сохранённые данные."
+	},
+	"entiny/section-protected": {
+		"en": "Copy, save and forward from protected chats.",
+		"uk": "Копіювання, збереження й пересилання із захищених чатів.",
+		"ru": "Копирование, сохранение и пересылка из защищённых чатов."
+	},
+	"entiny/section-network": {
+		"en": "Notifications and connection options.",
+		"uk": "Сповіщення та параметри з'єднання.",
+		"ru": "Уведомления и параметры соединения."
+	},
+	"entiny/section-proxy": {
+		"en": "Proxy servers and rotation.",
+		"uk": "Проксі-сервери та їх ротація.",
+		"ru": "Прокси-серверы и их ротация."
+	},
+	"entiny/section-system": {
+		"en": "Crash reports, device info and restart.",
+		"uk": "Звіти про збої, дані пристрою та перезапуск.",
+		"ru": "Отчёты о сбоях, данные устройства и перезапуск."
+	},
+	"entiny/section-about": {
+		"en": "Version, links and support.",
+		"uk": "Версія, посилання та підтримка.",
+		"ru": "Версия, ссылки и поддержка."
+	},
+	"entiny/section-plugins": {
+		"en": "Import and manage local plugin packages.",
+		"uk": "Імпорт і керування локальними пакетами плагінів.",
+		"ru": "Импорт и управление локальными пакетами плагинов."
+	}
+}

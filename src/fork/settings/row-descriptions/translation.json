@@ -1,0 +1,27 @@
+{
+	"entiny/free-translation": {
+		"en": "Translate entire chats without a Telegram Premium subscription.",
+		"uk": "Перекладає цілі чати без підписки Telegram Premium.",
+		"ru": "Переводит чаты целиком без подписки Telegram Premium."
+	},
+	"entiny/translate-on-send": {
+		"en": "Text you send is translated into the outgoing language first. If translating fails, nothing is sent.",
+		"uk": "Текст перед відправкою перекладається мовою вихідних повідомлень. Якщо переклад не вдався, нічого не відправляється.",
+		"ru": "Текст перед отправкой переводится на язык исходящих сообщений. Если перевод не удался, ничего не отправляется."
+	},
+	"entiny/input-translate": {
+		"en": "Adds translation options to the text selection menu and input field actions.",
+		"uk": "Додає пункти перекладу до меню виділення тексту та меню поля вводу.",
+		"ru": "Добавляет пункты перевода в меню выделения текста и меню поля ввода."
+	},
+	"entiny/translate-chat-controls": {
+		"en": "Choose and reset the outgoing translation language separately for each chat.",
+		"uk": "Дозволяє вибирати й скидати мову вихідного перекладу окремо для кожного чату.",
+		"ru": "Позволяет выбирать и сбрасывать язык исходящего перевода отдельно для каждого чата."
+	},
+	"entiny/translation-glossary": {
+		"en": "One rule per line. Use term=replacement or a word alone to keep it unchanged.",
+		"uk": "Одне правило на рядок. Укажіть слово=заміна або лише слово, щоб залишити його без змін.",
+		"ru": "Одно правило на строку. Укажите слово=замена или только слово, чтобы оставить его без изменений."
+	}
+}

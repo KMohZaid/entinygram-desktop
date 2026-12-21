@@ -1,0 +1,12 @@
+{
+	"entiny/shadow-ban": {
+		"en": "Hides messages from selected users, bots and channels across groups, comments and notifications without blocking them on Telegram.",
+		"uk": "Приховує повідомлення вибраних користувачів, ботів і каналів у групах, коментарях і сповіщеннях без блокування в Telegram.",
+		"ru": "Скрывает сообщения выбранных пользователей, ботов и каналов в группах, комментариях и уведомлениях без блокировки в Telegram."
+	},
+	"entiny/hidden-forum-topics": {
+		"en": "Lets you hide selected forum topics locally in the topic list, tabs and side panel and restore them at any time.",
+		"uk": "Дозволяє локально приховувати вибрані теми форуму у списку тем, вкладках і бічній панелі та повертати їх у будь-який момент.",
+		"ru": "Позволяет локально скрывать выбранные темы форума в списке тем, вкладках и боковой панели и возвращать их в любой момент."
+	}
+}

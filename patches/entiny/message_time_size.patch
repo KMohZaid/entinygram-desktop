@@ -1,0 +1,216 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Oleksii Kulinich <entaytion@gmail.com>
+Date: Mon, 21 Dec 2026 15:37:06 +0200
+Subject: scale the time and counters of plain messages with the configured size
+
+---
+ .../history/view/history_view_bottom_info.cpp | 57 +++++++++++++------
+ .../history/view/history_view_bottom_info.h   |  3 +
+ 2 files changed, 44 insertions(+), 16 deletions(-)
+
+diff --git a/Telegram/SourceFiles/history/view/history_view_bottom_info.cpp b/Telegram/SourceFiles/history/view/history_view_bottom_info.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/history/view/history_view_bottom_info.cpp
++++ b/Telegram/SourceFiles/history/view/history_view_bottom_info.cpp
+@@ -8,6 +8,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "history/view/history_view_bottom_info.h"
+ 
+ #include "entiny/chats/entiny_chats.h"
++#include "entiny/chats/entiny_message_time_style.h"
+ #include "entiny/config/entiny_config.h"
+ #include "entiny/deleted/entiny_deleted.h"
+ #include "ui/chat/message_bubble.h"
+@@ -42,6 +43,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ namespace HistoryView {
+ namespace {
+ 
++using ::Entiny::Chats::MessageTimeFor;
++
+ [[nodiscard]] QString SchedulePeriodText(TimeId period) {
+ 	struct Entry {
+ 		TimeId period = 0;
+@@ -189,7 +192,7 @@ TextState BottomInfo::textState(
+ 			right,
+ 			0,
+ 			withTicksWidth + st::historyViewsWidth,
+-			st::msgDateFont->height
++			MessageTimeFor(_data).height
+ 		).contains(position);
+ 		if (inViews) {
+ 			result.customTooltip = true;
+@@ -210,7 +213,7 @@ TextState BottomInfo::textState(
+ 		width() - withTicksWidth,
+ 		0,
+ 		withTicksWidth,
+-		st::msgDateFont->height
++		MessageTimeFor(_data).height
+ 	).contains(position);
+ 	if (inTime) {
+ 		result.cursor = CursorState::Date;
+@@ -281,7 +284,11 @@ void BottomInfo::paint(
+ 	};
+ 
+ 	auto right = position.x() + width();
+-	const auto firstLineBottom = position.y() + st::msgDateFont->height;
++	const auto time = MessageTimeFor(_data);
++	const auto textTop = position.y() + time.textShift;
++	const auto firstLineBottom = position.y()
++		+ st::msgDateFont->height
++		+ time.iconShift;
+ 	if (_data.flags & Data::Flag::OutLayout) {
+ 		const auto &icon = (_data.flags & Data::Flag::Sending)
+ 			? (inverted
+@@ -306,7 +313,7 @@ void BottomInfo::paint(
+ 	_authorEditedDate.drawLeft(
+ 		p,
+ 		right,
+-		position.y(),
++		textTop,
+ 		authorEditedWidth,
+ 		outerWidth);
+ 
+@@ -347,7 +354,7 @@ void BottomInfo::paint(
+ 	if (!_views.isEmpty()) {
+ 		const auto viewsWidth = _views.maxWidth();
+ 		right -= st::historyViewsSpace + viewsWidth;
+-		_views.drawLeft(p, right, position.y(), viewsWidth, outerWidth);
++		_views.drawLeft(p, right, textTop, viewsWidth, outerWidth);
+ 
+ 		const auto &icon = inverted
+ 			? st->historyViewsInvertedIcon()
+@@ -362,7 +369,7 @@ void BottomInfo::paint(
+ 	if (!_replies.isEmpty()) {
+ 		const auto repliesWidth = _replies.maxWidth();
+ 		right -= st::historyViewsSpace + repliesWidth;
+-		_replies.drawLeft(p, right, position.y(), repliesWidth, outerWidth);
++		_replies.drawLeft(p, right, textTop, repliesWidth, outerWidth);
+ 
+ 		const auto &icon = inverted
+ 			? st->historyRepliesInvertedIcon()
+@@ -469,12 +476,22 @@ void BottomInfo::paintEffect(
+ }
+ 
+ QSize BottomInfo::countCurrentSize(int newWidth) {
++	using Flag = Data::Flag;
++	if ((_data.flags & Flag::EntinyPlainTime)
++		&& ::Entiny::Config::StartupMessageTimeSize()
++			> ::Entiny::Config::kDefaultMessageTimeSize) {
++		const auto narrow = (newWidth < maxWidth());
++		if (narrow != bool(_data.flags & Flag::EntinyNarrowTime)) {
++			_data.flags ^= Flag::EntinyNarrowTime;
++			layoutText();
++		}
++	}
+ 	if (newWidth >= maxWidth() || (_data.flags & Data::Flag::Shortcut)) {
+ 		return optimalSize();
+ 	}
+ 	const auto dateHeight = (_data.flags & Data::Flag::Sponsored)
+ 		? 0
+-		: st::msgDateFont->height;
++		: MessageTimeFor(_data).height;
+ 	const auto noReactionsWidth = maxWidth() - _effectMaxWidth;
+ 	accumulate_min(newWidth, std::max(noReactionsWidth, _effectMaxWidth));
+ 	return QSize(
+@@ -483,11 +500,15 @@ QSize BottomInfo::countCurrentSize(int newWidth) {
+ }
+ 
+ void BottomInfo::layout() {
++	layoutText();
++	layoutEffectText();
++	initDimensions();
++}
++
++void BottomInfo::layoutText() {
+ 	layoutDateText();
+ 	layoutViewsText();
+ 	layoutRepliesText();
+-	layoutEffectText();
+-	initDimensions();
+ }
+ 
+ void BottomInfo::layoutDateText() {
+@@ -515,13 +536,14 @@ void BottomInfo::layoutDateText() {
+ 		? Ui::FormatDateTimeSavedFrom(_data.date)
+ 		: ::Entiny::Chats::FormatTime(_data.date.time()));
+ 	const auto afterAuthor = prefix + date;
+-	const auto afterAuthorWidth = st::msgDateFont->width(afterAuthor);
+-	const auto authorWidth = st::msgDateFont->width(author);
++	const auto time = MessageTimeFor(_data);
++	const auto afterAuthorWidth = time.font->width(afterAuthor);
++	const auto authorWidth = time.font->width(author);
+ 	const auto maxWidth = st::maxSignatureSize;
+ 	_authorElided = !author.isEmpty()
+ 		&& (authorWidth + afterAuthorWidth > maxWidth);
+ 	const auto name = _authorElided
+-		? st::msgDateFont->elided(author, maxWidth - afterAuthorWidth)
++		? time.font->elided(author, maxWidth - afterAuthorWidth)
+ 		: author;
+ 	const auto full = (_data.flags & Data::Flag::Sponsored)
+ 		? QString()
+@@ -559,7 +581,7 @@ void BottomInfo::layoutDateText() {
+ 	}
+ 	marked.append(full);
+ 	_authorEditedDate.setMarkedText(
+-		st::msgDateTextStyle,
++		time.text,
+ 		marked,
+ 		Ui::NameTextOptions(),
+ 		helper.context());
+@@ -571,7 +593,7 @@ void BottomInfo::layoutViewsText() {
+ 		return;
+ 	}
+ 	_views.setText(
+-		st::msgDateTextStyle,
++		MessageTimeFor(_data).text,
+ 		::Entiny::Chats::FormatCount(std::max(*_data.views, 1)),
+ 		Ui::NameTextOptions());
+ }
+@@ -586,7 +608,7 @@ void BottomInfo::layoutRepliesText() {
+ 		return;
+ 	}
+ 	_replies.setText(
+-		st::msgDateTextStyle,
++		MessageTimeFor(_data).text,
+ 		::Entiny::Chats::FormatCount(*_data.replies),
+ 		Ui::NameTextOptions());
+ }
+@@ -631,7 +653,7 @@ QSize BottomInfo::countOptimalSize() {
+ 	width += _effectMaxWidth;
+ 	const auto dateHeight = (_data.flags & Data::Flag::Sponsored)
+ 		? 0
+-		: st::msgDateFont->height;
++		: MessageTimeFor(_data).height;
+ 	return QSize(width, dateHeight);
+ }
+ 
+@@ -773,6 +795,9 @@ BottomInfo::Data BottomInfoDataFromMessage(not_null<Message*> message) {
+ 		}
+ 	}
+ 	if (!forwarded) {
++		if (::Entiny::Chats::UseMessageTimeSize(result, message)) {
++			result.flags |= Flag::EntinyPlainTime;
++		}
+ 		return result;
+ 	}
+ 	if (forwarded->savedFromMsgId && forwarded->savedFromDate) {
+diff --git a/Telegram/SourceFiles/history/view/history_view_bottom_info.h b/Telegram/SourceFiles/history/view/history_view_bottom_info.h
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/history/view/history_view_bottom_info.h
++++ b/Telegram/SourceFiles/history/view/history_view_bottom_info.h
+@@ -50,6 +50,8 @@ public:
+ 			FullDate       = 0x4000,
+ 			EntinyDeleted  = 0x8000,
+ 			EntinyCompactEdit = 0x10000,
++			EntinyPlainTime = 0x20000,
++			EntinyNarrowTime = 0x40000,
+ 			//Unread, // We don't want to pass and update it in Date for now.
+ 		};
+ 		friend inline constexpr bool is_flag_type(Flag) { return true; };
+@@ -99,6 +101,7 @@ private:
+ 	struct Effect;
+ 
+ 	void layout();
++	void layoutText();
+ 	void layoutDateText();
+ 	void layoutViewsText();
+ 	void layoutRepliesText();

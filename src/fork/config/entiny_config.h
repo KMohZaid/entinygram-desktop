@@ -39,6 +39,8 @@ void StoreList(const QString &key, const QJsonArray &list);
 
 namespace Config {
 
+extern Toggle MergeMessages;
+extern Toggle CleanMediaMetadata;
 extern Toggle SendPhotoAsSticker;
 
 extern Toggle ContactPresenceLog;
@@ -56,6 +58,17 @@ extern Toggle ObserveReadTimes;
 extern Toggle MatchComposerTextSize;
 
 extern Toggle DisableRoundMirror;
+
+enum class ChatCalendar {
+	Telegram = 0,
+	Persian = 1,
+	IslamicCivil = 2,
+};
+
+[[nodiscard]] ChatCalendar SelectedChatCalendar();
+void SetChatCalendar(ChatCalendar calendar);
+void ReadStartupChatCalendar();
+[[nodiscard]] ChatCalendar StartupChatCalendar();
 
 void ReadStartupChatTextSize();
 void ReadStartupSmallGifs();
@@ -97,8 +110,12 @@ extern Toggle FastFileUpload;
 extern Toggle VoiceEnhance;
 
 extern Toggle MusicSleepTimer;
+extern Toggle StopSongAutoplayNext;
+extern Toggle StopVoiceAutoplayNext;
+extern Toggle KeepScreenOnRecording;
 
 extern Toggle ShortMediaPosition;
+extern Toggle TransferProgressText;
 
 extern Toggle HideAds;
 extern Toggle HideSimilarChannels;
@@ -123,6 +140,14 @@ extern Toggle AllowProtectedCopy;
 extern Toggle AllowProtectedForward;
 extern Toggle BypassGifRestrictions;
 extern Toggle AllowScreenshots;
+inline constexpr auto kMinMessageTimeSize = 10;
+inline constexpr auto kDefaultMessageTimeSize = 13;
+inline constexpr auto kMaxMessageTimeSize = 18;
+
+[[nodiscard]] int MessageTimeSize();
+[[nodiscard]] int StartupMessageTimeSize();
+void SetMessageTimeSize(int size);
+
 [[nodiscard]] int MessageTextSizeOffset();
 void SetMessageTextSizeOffset(int offset);
 
@@ -201,6 +226,7 @@ extern Toggle NoCloudDrafts;
 extern Toggle HideBotMenu;
 extern Toggle DisableChatThemes;
 extern Toggle HideFolderCounters;
+extern Toggle ChatListSenderAvatar;
 extern Toggle HideHashtagSuggestions;
 extern Toggle HideStoriesTab;
 extern Toggle FreeChatTranslation;
@@ -215,10 +241,16 @@ extern Toggle LocalReactions;
 extern Toggle RegexClean;
 extern Toggle TranslateOnSend;
 extern Toggle InputTranslate;
+extern Toggle DesktopPlugins;
+extern Toggle TranslationGlossary;
+extern Toggle TranslateChatControls;
 extern Toggle ZalgoFilter;
 extern Toggle UnlimitedFavoriteStickers;
 extern Toggle ShowSensitiveMedia;
 extern Toggle MessageDetails;
+extern Toggle MessageCalculator;
+extern Toggle PhoneCountry;
+extern Toggle MessageInsights;
 extern Toggle HideReactionAnimation;
 extern Toggle ShowEditTime;
 extern Toggle CompactEdited;
@@ -256,6 +288,15 @@ extern Toggle CrashReport;
 extern Toggle CrashRestart;
 extern Toggle RememberLastSeen;
 extern Toggle LocalMessageEdit;
+extern Toggle ShadowBan;
+extern Toggle HiddenForumTopics;
+extern Toggle CustomAppFont;
+extern Toggle CustomMonospaceFont;
+
+[[nodiscard]] QString CustomAppFontPath();
+void SetCustomAppFontPath(const QString &path);
+[[nodiscard]] QString CustomMonospaceFontPath();
+void SetCustomMonospaceFontPath(const QString &path);
 
 } // namespace Config
 } // namespace Entiny

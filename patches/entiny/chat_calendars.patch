@@ -1,0 +1,161 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Oleksii Kulinich <entaytion@gmail.com>
+Date: Mon, 21 Dec 2026 15:36:48 +0200
+Subject: format chat dates with the persian or islamic civil calendar when one is selected
+
+---
+ Telegram/SourceFiles/core/application.cpp            |  1 +
+ .../SourceFiles/history/history_inner_widget.cpp     |  6 ++++--
+ .../SourceFiles/history/history_item_helpers.cpp     | 11 +++++++++--
+ Telegram/SourceFiles/history/history_item_helpers.h  |  3 ++-
+ .../history/view/history_view_element.cpp            |  6 +++++-
+ .../history/view/history_view_list_widget.cpp        | 12 ++++++++++--
+ 6 files changed, 31 insertions(+), 8 deletions(-)
+
+diff --git a/Telegram/SourceFiles/core/application.cpp b/Telegram/SourceFiles/core/application.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/core/application.cpp
++++ b/Telegram/SourceFiles/core/application.cpp
+@@ -367,6 +367,7 @@ void Application::run() {
+ 
+ 	style::StartManager(cScale());
+ 	::Entiny::Config::ReadStartupChatTextSize();
++	::Entiny::Config::ReadStartupChatCalendar();
+ 	Ui::Accessible::Init();
+ 	Ui::InitTextOptions();
+ 	Ui::StartCachedCorners();
+diff --git a/Telegram/SourceFiles/history/history_inner_widget.cpp b/Telegram/SourceFiles/history/history_inner_widget.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/history/history_inner_widget.cpp
++++ b/Telegram/SourceFiles/history/history_inner_widget.cpp
+@@ -6,6 +6,7 @@ For license and copyright information please follow this link:
+ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ */
+ #include "history/history_inner_widget.h"
++#include "entiny/chats/entiny_chats.h"
+ #include "entiny/config/entiny_config.h"
+ 
+ #include "api/api_polls.h"
+@@ -1837,7 +1838,7 @@ void HistoryInner::paintEvent(QPaintEvent *e) {
+ 					HistoryView::ServiceMessagePainter::PaintDate(
+ 						p,
+ 						context.st,
+-						view->dateTime(),
++						::Entiny::Chats::FormatChatDate(view->dateTime().date()),
+ 						dateY,
+ 						_contentWidth,
+ 						_isChatWide);
+@@ -5707,7 +5708,8 @@ void HistoryInner::mouseActionUpdate() {
+ 					if (const auto date = view->Get<HistoryView::DateBadge>()) {
+ 						dateWidth = date->width;
+ 					} else {
+-						dateWidth = st::msgServiceFont->width(langDayOfMonthFull(view->dateTime().date()));
++						dateWidth = st::msgServiceFont->width(
++							::Entiny::Chats::FormatChatDate(view->dateTime().date()));
+ 					}
+ 					dateWidth += st::msgServicePadding.left() + st::msgServicePadding.right();
+ 					auto dateLeft = st::msgServiceMargin.left();
+diff --git a/Telegram/SourceFiles/history/history_item_helpers.cpp b/Telegram/SourceFiles/history/history_item_helpers.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/history/history_item_helpers.cpp
++++ b/Telegram/SourceFiles/history/history_item_helpers.cpp
+@@ -30,6 +30,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "data/data_session.h"
+ #include "data/data_stories.h"
+ #include "data/data_user.h"
++#include "entiny/chats/entiny_chats.h"
+ #include "entiny/config/entiny_config.h"
+ #include "entiny/ghost/entiny_ghost.h"
+ #include "history/view/controls/history_view_suggest_options.h"
+@@ -843,8 +844,14 @@ QDateTime ItemDateTime(not_null<const HistoryItem*> item) {
+ 	return base::unixtime::parse(item->date());
+ }
+ 
+-QString ItemDateText(not_null<const HistoryItem*> item, bool isUntilOnline) {
+-	const auto dateText = langDayOfMonthFull(ItemDateTime(item).date());
++QString ItemDateText(
++		not_null<const HistoryItem*> item,
++		bool isUntilOnline,
++		bool entinyChatCalendar) {
++	const auto date = ItemDateTime(item).date();
++	const auto dateText = entinyChatCalendar
++		? ::Entiny::Chats::FormatChatDate(date)
++		: langDayOfMonthFull(date);
+ 	return !item->isScheduled()
+ 		? dateText
+ 		: isUntilOnline
+diff --git a/Telegram/SourceFiles/history/history_item_helpers.h b/Telegram/SourceFiles/history/history_item_helpers.h
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/history/history_item_helpers.h
++++ b/Telegram/SourceFiles/history/history_item_helpers.h
+@@ -271,7 +271,8 @@ private:
+ [[nodiscard]] QDateTime ItemDateTime(not_null<const HistoryItem*> item);
+ [[nodiscard]] QString ItemDateText(
+ 	not_null<const HistoryItem*> item,
+-	bool isUntilOnline);
++	bool isUntilOnline,
++	bool entinyChatCalendar = false);
+ [[nodiscard]] bool IsItemScheduledUntilOnline(
+ 	not_null<const HistoryItem*> item);
+ 
+diff --git a/Telegram/SourceFiles/history/view/history_view_element.cpp b/Telegram/SourceFiles/history/view/history_view_element.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/history/view/history_view_element.cpp
++++ b/Telegram/SourceFiles/history/view/history_view_element.cpp
+@@ -13,6 +13,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "apiwrap.h"
+ #include "entiny/chats/entiny_message_text_style.h"
+ #include "api/api_transcribes.h"
++#include "entiny/chats/entiny_chats.h"
+ #include "entiny/chats/entiny_local_hide.h"
+ #include "entiny/gifts/entiny_gifts.h"
+ #include "entiny/spoilers/entiny_spoilers.h"
+@@ -2750,7 +2751,10 @@ void Element::setDisplayDate(bool displayDate) {
+ 	if (displayDate && !Has<DateBadge>()) {
+ 		AddComponents(DateBadge::Bit());
+ 		Get<DateBadge>()->init(
+-			ItemDateText(item, (_flags & Flag::ScheduledUntilOnline)));
++			ItemDateText(
++				item,
++				(_flags & Flag::ScheduledUntilOnline),
++				::Entiny::Chats::UsesChatCalendar(_context)));
+ 		setPendingResize();
+ 	} else if (!displayDate && Has<DateBadge>()) {
+ 		RemoveComponents(DateBadge::Bit());
+diff --git a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
++++ b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
+@@ -7,6 +7,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ */
+ #include "history/view/history_view_list_widget.h"
+ #include "history/view/controls/history_view_forward_panel.h"
++#include "entiny/chats/entiny_chats.h"
+ #include "entiny/config/entiny_config.h"
+ 
+ #include "entiny/restrictions/entiny_restrictions.h"
+@@ -3842,7 +3843,8 @@ void ListWidget::paintDates(
+ 						context.st,
+ 						ItemDateText(
+ 							view->data(),
+-							IsItemScheduledUntilOnline(view->data())),
++							IsItemScheduledUntilOnline(view->data()),
++							::Entiny::Chats::UsesChatCalendar(_context)),
+ 						dateY,
+ 						width,
+ 						_isChatWide);
+@@ -5730,7 +5732,13 @@ void ListWidget::mouseActionUpdate() {
+ 					if (const auto date = view->Get<HistoryView::DateBadge>()) {
+ 						dateWidth = date->width;
+ 					} else {
+-						dateWidth = st::msgServiceFont->width(langDayOfMonthFull(view->dateTime().date()));
++						const auto text = ::Entiny::Chats::UsesChatCalendar(_context)
++							? ItemDateText(
++								view->data(),
++								IsItemScheduledUntilOnline(view->data()),
++								true)
++							: langDayOfMonthFull(view->dateTime().date());
++						dateWidth = st::msgServiceFont->width(text);
+ 					}
+ 					dateWidth += st::msgServicePadding.left() + st::msgServicePadding.right();
+ 					auto dateLeft = st::msgServiceMargin.left();

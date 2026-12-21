@@ -1,0 +1,207 @@
+{
+	"entiny/hide-blocked-messages": {
+		"en": "Hides messages sent by users you have blocked in group chats.",
+		"uk": "Приховує в групових чатах повідомлення від заблокованих вами користувачів.",
+		"ru": "Скрывает в групповых чатах сообщения от заблокированных вами пользователей."
+	},
+	"entiny/hide-reply-background": {
+		"en": "Removes the tinted background fill and decorative pattern from reply blocks.",
+		"uk": "Прибирає кольорову заливку й декоративний візерунок у блоках відповідей.",
+		"ru": "Убирает цветную заливку и декоративный узор в блоках ответов."
+	},
+	"entiny/chats-seconds": {
+		"en": "Includes seconds in message timestamps across chats.",
+		"uk": "Показує секунди в позначках часу повідомлень у чатах.",
+		"ru": "Показывает секунды в отметках времени сообщений в чатах."
+	},
+	"entiny/chats-exact-counts": {
+		"en": "Shows exact numbers for views, replies and reactions instead of rounded values like 1.2K.",
+		"uk": "Показує точні числа для переглядів, відповідей і реакцій замість округлених на кшталт 1,2K.",
+		"ru": "Показывает точные числа для просмотров, ответов и реакций вместо округлённых вроде 1,2K."
+	},
+	"entiny/compact-edited": {
+		"en": "Shows a small pencil icon instead of the word \"edited\" next to the timestamp.",
+		"uk": "Показує маленький олівець замість слова «ред.» поруч із часом повідомлення.",
+		"ru": "Показывает маленький карандаш вместо слова «изм.» рядом со временем сообщения."
+	},
+	"entiny/unlimited-message-width": {
+		"en": "Lets plain text message bubbles expand wider on large windows.",
+		"uk": "Дозволяє текстовим повідомленням розтягуватися ширше у великих вікнах.",
+		"ru": "Позволяет текстовым сообщениям растягиваться шире в больших окнах."
+	},
+	"entiny/show-edit-time": {
+		"en": "Displays the last edit time on edited messages and moves the send time to the message menu.",
+		"uk": "Показує час останнього редагування на повідомленні, а час надсилання переносить у меню.",
+		"ru": "Показывает время последнего изменения на сообщении, а время отправки переносит в меню."
+	},
+	"entiny/show-media-size": {
+		"en": "Displays file sizes on chat photos and next to the duration on downloaded voice messages.",
+		"uk": "Показує розмір файлів на фото в чатах і поруч із тривалістю завантажених голосових.",
+		"ru": "Показывает размер файлов на фото в чатах и рядом с длительностью скачанных голосовых."
+	},
+	"entiny/message-details": {
+		"en": "Adds a Message Details item to the message menu with copyable IDs, dates and file info.",
+		"uk": "Додає пункт «Деталі повідомлення» до меню з ID, датами та даними файлу для копіювання.",
+		"ru": "Добавляет пункт «Детали сообщения» в меню с ID, датами и данными файла для копирования."
+	},
+	"entiny/message-insights": {
+		"en": "Includes forward, reply and boost counts, media order and processing flags in message details.",
+		"uk": "Додає до деталей повідомлення лічильники пересилань, відповідей і бустів та прапорці медіа.",
+		"ru": "Добавляет в детали сообщения счётчики пересылок, ответов и бустов, а также флаги медиа."
+	},
+	"entiny/chats-show-spoilers": {
+		"en": "Shows spoiler text and media right away without clicking; sensitive and paid media stay covered.",
+		"uk": "Показує текст і медіа під спойлером одразу без кліку; чутливі й платні медіа залишаються закритими.",
+		"ru": "Показывает текст и медиа под спойлером сразу без клика; деликатные и платные медиа остаются закрытыми."
+	},
+	"entiny/confirm-stickers": {
+		"en": "Asks for confirmation before sending a sticker.",
+		"uk": "Запитує підтвердження перед надсиланням стікера.",
+		"ru": "Запрашивает подтверждение перед отправкой стикера."
+	},
+	"entiny/confirm-gifs": {
+		"en": "Asks for confirmation before sending a GIF.",
+		"uk": "Запитує підтвердження перед надсиланням GIF.",
+		"ru": "Запрашивает подтверждение перед отправкой GIF."
+	},
+	"entiny/confirm-voice": {
+		"en": "Releasing the record button opens the preview instead of sending voice or video messages at once.",
+		"uk": "Після відпускання кнопки запису відкривається попередній перегляд замість миттєвого надсилання.",
+		"ru": "При отпускании кнопки записи открывается предпросмотр вместо мгновенной отправки."
+	},
+	"entiny/typing-status-spoof": {
+		"en": "Lets you pick a temporary typing, recording or upload status from the chat menu until switched off.",
+		"uk": "Дозволяє вибрати в меню чату тимчасовий статус набору, запису чи завантаження, поки його не вимкнете.",
+		"ru": "Позволяет выбрать в меню чата временный статус набора, записи или загрузки, пока не выключите его."
+	},
+	"entiny/input-actions": {
+		"en": "Adds Find and Replace and link preview toggles to the input field context menu.",
+		"uk": "Додає «Пошук із заміною» та перемикання прев’ю посилань до контекстного меню поля вводу.",
+		"ru": "Добавляет «Поиск с заменой» и переключение превью ссылок в контекстное меню поля ввода."
+	},
+	"entiny/message-calculator": {
+		"en": "A message like =2+2*3 is sent as 2+2*3 = 8, calculated on this device.",
+		"uk": "Повідомлення на кшталт =2+2*3 надсилається як 2+2*3 = 8; обчислюється на цьому пристрої.",
+		"ru": "Сообщение вида =2+2*3 отправляется как 2+2*3 = 8; вычисляется на этом устройстве."
+	},
+	"entiny/chats-no-previews": {
+		"en": "Stops attaching web page previews to links in your outgoing messages.",
+		"uk": "Не додає прев’ю вебсторінок до посилань у ваших вихідних повідомленнях.",
+		"ru": "Не прикрепляет предпросмотр веб-страниц к ссылкам в ваших исходящих сообщениях."
+	},
+	"entiny/send-link-preview-media": {
+		"en": "Adds an option to send photos or documents directly from a link preview to another chat.",
+		"uk": "Додає можливість надіслати фото або документ із прев’ю посилання до іншого чату.",
+		"ru": "Добавляет возможность отправить фото или документ из превью ссылки в другой чат."
+	},
+	"entiny/selection-no-quote-button": {
+		"en": "Adds a no-quote forward button next to Forward when selecting messages.",
+		"uk": "Додає кнопку пересилання без цитати поруч із «Переслати» під час вибору повідомлень.",
+		"ru": "Добавляет кнопку пересылки без цитаты рядом с «Переслать» при выборе сообщений."
+	},
+	"entiny/show-forward-time": {
+		"en": "Shows when the original message was sent in the Forwarded From header.",
+		"uk": "Показує час надсилання оригіналу в заголовку «Переслано від».",
+		"ru": "Показывает время отправки оригинала в заголовке «Переслано от»."
+	},
+	"entiny/no-forward-limit": {
+		"en": "Adds an action to forward all forwardable messages from a chat and select all loaded media.",
+		"uk": "Додає дію для пересилання всіх доступних повідомлень чату й вибору всіх завантажених медіа.",
+		"ru": "Добавляет действие для пересылки всех доступных сообщений чата и выбора всех загруженных медиа."
+	},
+	"entiny/no-forward-selection-cap": {
+		"en": "Removes the 100-item selection cap in chats, shared media and global media search.",
+		"uk": "Знімає обмеження в 100 елементів під час вибору повідомлень у чатах, спільних медіа та пошуку.",
+		"ru": "Снимает ограничение в 100 элементов при выборе сообщений в чатах, общих медиа и поиске."
+	},
+	"entiny/bookmarks-enabled": {
+		"en": "Lets you bookmark messages in an encrypted per-account list.",
+		"uk": "Дозволяє додавати повідомлення до зашифрованого списку закладок окремо для кожного акаунта.",
+		"ru": "Позволяет добавлять сообщения в зашифрованный список закладок отдельно для каждого аккаунта."
+	},
+	"entiny/jump-to-beginning": {
+		"en": "Adds a button in the Jump to Date calendar to scroll straight to the first message of the chat.",
+		"uk": "Додає в календар переходу за датою кнопку для переходу до найпершого повідомлення чату.",
+		"ru": "Добавляет в календарь перехода по дате кнопку для перехода к первому сообщению чата."
+	},
+	"entiny/hide-pinned-forever": {
+		"en": "Lets you hide a chat's pinned message bar until you choose to show it again.",
+		"uk": "Дозволяє приховати панель закріплених повідомлень у чаті, доки не повернете її вручну.",
+		"ru": "Позволяет скрыть панель закреплённых сообщений в чате, пока вы не вернёте её вручную."
+	},
+	"entiny/pinned-return": {
+		"en": "After jumping to a pinned message, the down button returns you to where you were reading.",
+		"uk": "Після переходу до закріпленого повідомлення кнопка вниз повертає туди, де ви читали.",
+		"ru": "После перехода к закреплённому сообщению кнопка вниз возвращает туда, где вы читали."
+	},
+	"entiny/create-supergroup": {
+		"en": "Creates new groups immediately as supergroups instead of basic groups.",
+		"uk": "Створює нові групи одразу як супергрупи замість звичайних груп.",
+		"ru": "Создаёт новые группы сразу как супергруппы вместо обычных групп."
+	},
+	"entiny/mention-separator": {
+		"en": "Appends a chosen punctuation separator automatically after inserted user mentions.",
+		"uk": "Автоматично додає вибраний роздільник після вставленої згадки користувача.",
+		"ru": "Автоматически добавляет выбранный разделитель после вставленного упоминания пользователя."
+	},
+	"entiny/mention-separator-bots": {
+		"en": "Also append the mention separator after bot mentions.",
+		"uk": "Також додавати розділювач після згадки ботів.",
+		"ru": "Также добавлять разделитель после упоминания ботов."
+	},
+	"entiny/disable-set-reactions": {
+		"en": "Removes the reaction bar from the message menu and disables double-click and hover reactions.",
+		"uk": "Прибирає панель реакцій із меню повідомлення та вимикає реакції подвійним кліком і наведенням.",
+		"ru": "Убирает панель реакций из меню сообщения и отключает реакции по двойному клику и наведению."
+	},
+	"entiny/instant-read-reactions": {
+		"en": "Right-clicking the reactions jump button marks all reactions as read immediately without confirmation.",
+		"uk": "Правий клік по кнопці переходу до реакцій одразу позначає всі реакції прочитаними без підтвердження.",
+		"ru": "Правый клик по кнопке перехода к реакциям сразу помечает все реакции прочитанными без подтверждения."
+	},
+	"entiny/confirm-reaction": {
+		"en": "Asks before setting a reaction in a group you have not joined.",
+		"uk": "Запитує підтвердження перед постановкою реакції в групі, учасником якої ви не є.",
+		"ru": "Запрашивает подтверждение перед установкой реакции в группе, в которой вы не состоите."
+	},
+	"entiny/chats-skip-confirm": {
+		"en": "Opens clicked links right away without the confirmation dialog, except suspicious links.",
+		"uk": "Відкриває посилання одразу без діалогу підтвердження, крім підозрілих адрес.",
+		"ru": "Открывает ссылки сразу без окна подтверждения, кроме подозрительных адресов."
+	},
+	"entiny/zalgo-filter": {
+		"en": "Limits stacked combining marks in displayed messages and captions without changing the original text.",
+		"uk": "Прибирає зайві комбіновані знаки в повідомленнях і підписах, не змінюючи оригінал тексту.",
+		"ru": "Убирает лишние комбинированные знаки в сообщениях и подписях, не меняя исходный текст."
+	},
+	"entiny/bell-in-chat-menu": {
+		"en": "Removes the silent broadcast bell from channel input fields and moves it to the chat menu.",
+		"uk": "Прибирає дзвіночок тихої розсилки з поля вводу каналів і переносить його в меню чату.",
+		"ru": "Убирает колокольчик тихой рассылки из поля ввода каналов и переносит его в меню чата."
+	},
+	"entiny/add-to-folder-in-chat": {
+		"en": "Shows \"Add to folder\" in the three-dot menu inside a chat.",
+		"uk": "Показує пункт «Додати до папки» в меню з трьома крапками всередині чату.",
+		"ru": "Показывает пункт «Добавить в папку» в меню с тремя точками внутри чата."
+	},
+	"entiny/group-chat-actions": {
+		"en": "Groups entinyGram chat actions such as Ghost Mode overrides and deleted messages into one submenu.",
+		"uk": "Об’єднує дії чату entinyGram, як-от перевизначення режиму примари й видалені повідомлення, в одне підменю.",
+		"ru": "Объединяет действия чата entinyGram, вроде переопределений режима призрака и удалённых сообщений, в одно подменю."
+	},
+	"entiny/custom-chat-menu-order": {
+		"en": "Lets you reorder entinyGram actions in the chat menu.",
+		"uk": "Дозволяє змінювати порядок дій entinyGram у меню чату.",
+		"ru": "Позволяет менять порядок действий entinyGram в меню чата."
+	},
+	"entiny/jump-to-discussion": {
+		"en": "Adds a button in channel comments to jump straight to the post in the linked discussion group.",
+		"uk": "Додає в коментарях каналу перехід до відповідного допису в пов’язаній групі обговорення.",
+		"ru": "Добавляет в комментариях канала переход к соответствующему посту в связанной группе обсуждения."
+	},
+	"entiny/regex-clean": {
+		"en": "Removes text matching your regex rules from displayed messages and captions.",
+		"uk": "Прибирає текст за вашими регулярними виразами з відображуваних повідомлень і підписів.",
+		"ru": "Убирает текст по вашим регулярным выражениям из отображаемых сообщений и подписей."
+	}
+}

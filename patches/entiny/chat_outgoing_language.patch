@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Oleksii Kulinich <entaytion@gmail.com>
+Date: Mon, 21 Dec 2026 15:37:08 +0200
+Subject: add a per chat outgoing translation language action to the translate bar
+
+---
+ .../SourceFiles/history/view/history_view_translate_bar.cpp  | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/Telegram/SourceFiles/history/view/history_view_translate_bar.cpp b/Telegram/SourceFiles/history/view/history_view_translate_bar.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/history/view/history_view_translate_bar.cpp
++++ b/Telegram/SourceFiles/history/view/history_view_translate_bar.cpp
+@@ -16,6 +16,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "data/stickers/data_custom_emoji.h"
+ #include "data/data_changes.h"
+ #include "data/data_document.h"
++#include "entiny/translate/entiny_draft_translation.h"
+ #include "history/history.h"
+ #include "lang/lang_keys.h"
+ #include "lang/translate_provider.h"
+@@ -455,6 +456,10 @@ void TranslateBar::showMenu(base::unique_qptr<Ui::PopupMenu> menu) {
+ 		_menu->menu(),
+ 		Ui::LanguageName(to ? to : Ui::ChooseTranslateTo(_history)),
+ 		chooseCallback));
++	::Entiny::DraftTranslation::AddChatLanguageAction(
++		_menu.get(), _controller, [guard, history = _history] {
++			return guard ? history->peer.get() : nullptr;
++		});
+ 	_menu->addSeparator();
+ 	const auto history = _history;
+ 	if (const auto translateOfferedFrom = _history->translateOfferedFrom()) {

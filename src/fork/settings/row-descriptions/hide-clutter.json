@@ -1,0 +1,217 @@
+{
+	"entiny/hide-send-as": {
+		"en": "Hides the Send As avatar button in the message field without changing the selected sender.",
+		"uk": "Приховує кнопку «Надіслати від імені» у полі вводу, не змінюючи вибраного відправника.",
+		"ru": "Скрывает кнопку «Отправить от имени» в поле ввода, не меняя выбранного отправителя."
+	},
+	"entiny/chats-hide-greeting": {
+		"en": "Hides the suggested greeting sticker shown in empty chats.",
+		"uk": "Приховує підказку з вітальною наліпкою в порожніх чатах.",
+		"ru": "Скрывает подсказку с приветственным стикером в пустых чатах."
+	},
+	"entiny/local-hide-message": {
+		"en": "Adds a message menu option to hide a message locally until you leave the chat.",
+		"uk": "Додає в меню повідомлення пункт для локального приховування до виходу з чату.",
+		"ru": "Добавляет в меню сообщения пункт для локального скрытия до выхода из чата."
+	},
+	"entiny/hide-similar-channels": {
+		"en": "Hides the recommended similar channels card shown after joining a channel.",
+		"uk": "Приховує картку рекомендованих схожих каналів після підписки на канал.",
+		"ru": "Скрывает карточку рекомендованных похожих каналов после подписки на канал."
+	},
+	"entiny/hide-gift-button": {
+		"en": "Hides the Send Gift icon inside the chat message input field.",
+		"uk": "Приховує кнопку надсилання подарунка всередині поля вводу повідомлення.",
+		"ru": "Скрывает кнопку отправки подарка внутри поля ввода сообщения."
+	},
+	"entiny/hide-share-button": {
+		"en": "Hides the round share button displayed next to channel posts and forwarded messages.",
+		"uk": "Приховує круглу кнопку «Поділитися» поруч із дописами каналів і пересланими повідомленнями.",
+		"ru": "Скрывает круглую кнопку «Поделиться» рядом с постами каналов и пересланными сообщениями."
+	},
+	"entiny/hide-channel-bottom-bar": {
+		"en": "Hides the Join and Mute bar at the bottom of channels; use the three-dot menu instead.",
+		"uk": "Приховує нижню панель підписки й сповіщень у каналах; ці дії залишаються в меню з трьома крапками.",
+		"ru": "Скрывает нижнюю панель подписки и уведомлений в каналах; эти действия остаются в меню с тремя точками."
+	},
+	"entiny/hide-reactions": {
+		"en": "Hides reaction chips under message bubbles while keeping Saved Messages tags visible.",
+		"uk": "Приховує реакції під повідомленнями, залишаючи теги у «Збережених» видимими.",
+		"ru": "Скрывает реакции под сообщениями, оставляя теги в «Избранном» видимыми."
+	},
+	"entiny/hide-reaction-animation": {
+		"en": "Shows added reactions immediately without flying emoji or burst effects.",
+		"uk": "Показує додані реакції миттєво, без анімації польоту емодзі та спалаху.",
+		"ru": "Показывает добавленные реакции сразу, без анимации полёта эмодзи и вспышки."
+	},
+	"entiny/hide-business-bot": {
+		"en": "Hides the business bot panel above the chat; start or stop the bot from the chat menu.",
+		"uk": "Приховує панель бізнес-бота над чатом; запускати або зупиняти бота можна з меню чату.",
+		"ru": "Скрывает панель бизнес-бота над чатом; запускать или останавливать бота можно из меню чата."
+	},
+	"entiny/hide-call-rating": {
+		"en": "Skips the \"rate this call\" prompt after a voice or video call ends.",
+		"uk": "Пропускає запит оцінки якості після завершення голосового або відеодзвінка.",
+		"ru": "Пропускает запрос оценки качества после завершения голосового или видеозвонка."
+	},
+	"entiny/hide-call-action": {
+		"en": "Hides the call button in the header of one-to-one chats.",
+		"uk": "Приховує кнопку виклику у шапці особистих чатів.",
+		"ru": "Скрывает кнопку звонка в заголовке личных чатов."
+	},
+	"entiny/hide-gift-messages": {
+		"en": "Hides service messages about Stars, Premium, TON gifts and gift offers in chats.",
+		"uk": "Приховує в чатах повідомлення про подарунки Stars, Premium, TON та пропозиції подарунків.",
+		"ru": "Скрывает в чатах сообщения о подарках Stars, Premium, TON и предложениях подарков."
+	},
+	"entiny/hide-story-entries": {
+		"en": "Hides the Post Story entry in menus and the add story button on your profile.",
+		"uk": "Приховує пункт публікації історії в меню та кнопку додавання історії у вашому профілі.",
+		"ru": "Скрывает пункт публикации истории в меню и кнопку добавления истории в вашем профиле."
+	},
+	"entiny/hide-live-buttons": {
+		"en": "Hides buttons to start or schedule video chats and live streams; joining stays available.",
+		"uk": "Приховує кнопки запуску й планування відеочатів і трансляцій; приєднатися до активних можна й надалі.",
+		"ru": "Скрывает кнопки запуска и планирования видеочатов и трансляций; присоединиться к активным по-прежнему можно."
+	},
+	"entiny/hide-similar-tab": {
+		"en": "Hides the Similar Channels and Similar Bots tab in channel and bot profiles.",
+		"uk": "Приховує вкладку схожих каналів і ботів у їхніх профілях.",
+		"ru": "Скрывает вкладку похожих каналов и ботов в их профилях."
+	},
+	"entiny/hide-ai-button": {
+		"en": "Hides the AI tools button in message and media caption input fields.",
+		"uk": "Приховує кнопку AI-інструментів у полях вводу повідомлень і підписів до медіа.",
+		"ru": "Скрывает кнопку AI-инструментов в полях ввода сообщений и подписей к медиа."
+	},
+	"entiny/hide-rich-editor-button": {
+		"en": "Hides the article editor icon in the message field while keeping shortcuts and paste working.",
+		"uk": "Приховує значок редактора статей у полі повідомлення, залишаючи гарячі клавіші й вставку робочими.",
+		"ru": "Скрывает значок редактора статей в поле сообщения, сохраняя горячие клавиши и вставку."
+	},
+	"entiny/hide-title-phone": {
+		"en": "Shows the display name instead of the phone number in the chat header.",
+		"uk": "Показує ім’я співрозмовника замість номера телефону в шапці чату.",
+		"ru": "Показывает имя собеседника вместо номера телефона в заголовке чата."
+	},
+	"entiny/hide-trending-emoji": {
+		"en": "Hides uninstalled trending emoji packs from the emoji panel.",
+		"uk": "Приховує невстановлені популярні набори емодзі в панелі емодзі.",
+		"ru": "Скрывает неустановленные популярные наборы эмодзи в панели эмодзи."
+	},
+	"entiny/hide-trending-stickers": {
+		"en": "Hides trending sticker packs from the sticker picker and sticker settings.",
+		"uk": "Приховує популярні набори наліпок у панелі наліпок і налаштуваннях.",
+		"ru": "Скрывает популярные наборы стикеров в панели стикеров и настройках."
+	},
+	"entiny/hide-hashtags": {
+		"en": "Disables the hashtag suggestion popup while typing in the message field.",
+		"uk": "Вимикає спливні підказки хештегів під час введення тексту в чаті.",
+		"ru": "Отключает всплывающие подсказки хэштегов при вводе текста в чате."
+	},
+	"entiny/hide-bot-menu": {
+		"en": "Hides the bot command menu button inside the message input field.",
+		"uk": "Приховує кнопку меню команд бота в полі вводу повідомлення.",
+		"ru": "Скрывает кнопку меню команд бота в поле ввода сообщения."
+	},
+	"entiny/hide-stories-tab": {
+		"en": "Hides the Stories tab inside user and channel profiles.",
+		"uk": "Приховує вкладку історій у профілях користувачів і каналів.",
+		"ru": "Скрывает вкладку историй в профилях пользователей и каналов."
+	},
+	"entiny/hide-stories": {
+		"en": "Hides the stories bar at the top of the chat list.",
+		"uk": "Приховує панель історій у верхній частині списку чатів.",
+		"ru": "Скрывает панель историй в верхней части списка чатов."
+	},
+	"entiny/hide-premium-offers": {
+		"en": "Hides Telegram Premium promotional banners and expiring subscription reminders.",
+		"uk": "Приховує рекламні банери Telegram Premium і нагадування про завершення підписки.",
+		"ru": "Скрывает рекламные баннеры Telegram Premium и напоминания об окончании подписки."
+	},
+	"entiny/hide-birthdays": {
+		"en": "Hides contact birthday banners above the chat list.",
+		"uk": "Приховує нагадування про дні народження контактів над списком чатів.",
+		"ru": "Скрывает напоминания о днях рождения контактов над списком чатов."
+	},
+	"entiny/hide-gift-auctions": {
+		"en": "Hides gift auction banners above the chat list.",
+		"uk": "Приховує банери аукціонів подарунків над списком чатів.",
+		"ru": "Скрывает баннеры аукционов подарков над списком чатов."
+	},
+	"entiny/hide-server-promo": {
+		"en": "Hides promotional suggestion banners sent by Telegram servers above the chat list.",
+		"uk": "Приховує рекламні підказки від серверів Telegram над списком чатів.",
+		"ru": "Скрывает рекламные подсказки от серверов Telegram над списком чатов."
+	},
+	"entiny/hide-reaction-badges": {
+		"en": "Hides the unread reaction mention badge in the chat list.",
+		"uk": "Приховує значок непрочитаних реакцій у списку чатів.",
+		"ru": "Скрывает значок непрочитанных реакций в списке чатов."
+	},
+	"entiny/hide-psa-promo": {
+		"en": "Hides Telegram's public service announcement chat from the chat list.",
+		"uk": "Приховує чат із соціальними оголошеннями Telegram зі списку чатів.",
+		"ru": "Скрывает чат с социальными объявлениями Telegram из списка чатов."
+	},
+	"entiny/hide-premium-badge": {
+		"en": "Hides Telegram Premium stars and custom emoji statuses next to names.",
+		"uk": "Приховує зірочку Telegram Premium і кастомні емодзі-статуси поруч з іменами.",
+		"ru": "Скрывает звёздочку Telegram Premium и эмодзи-статусы рядом с именами."
+	},
+	"entiny/hide-gift-entries": {
+		"en": "Hides Send a Gift buttons and menu items in profiles and chats.",
+		"uk": "Приховує кнопки та пункти меню для надсилання подарунків у профілях і чатах.",
+		"ru": "Скрывает кнопки и пункты меню для отправки подарков в профилях и чатах."
+	},
+	"entiny/hide-avatar-gifts": {
+		"en": "Hides collectible gift icons displayed around avatars in profiles.",
+		"uk": "Приховує значки колекційних подарунків навколо аватарок у профілях.",
+		"ru": "Скрывает значки коллекционных подарков вокруг аватаров в профилях."
+	},
+	"entiny/hide-gifts-tab": {
+		"en": "Hides the Gifts tab in user and channel profiles.",
+		"uk": "Приховує вкладку «Подарунки» у профілях користувачів і каналів.",
+		"ru": "Скрывает вкладку «Подарки» в профилях пользователей и каналов."
+	},
+	"entiny/hide-stars-rating": {
+		"en": "Hides the Telegram Stars rating row in user profiles.",
+		"uk": "Приховує рядок рейтингу Telegram Stars у профілях користувачів.",
+		"ru": "Скрывает строку рейтинга Telegram Stars в профилях пользователей."
+	},
+	"entiny/hide-profile-colors": {
+		"en": "Disables custom colorful and collectible background headers in profiles.",
+		"uk": "Вимикає кольорові та колекційні фони в шапках профілів.",
+		"ru": "Отключает цветные и коллекционные фоны в шапках профилей."
+	},
+	"entiny/hide-profile-icons": {
+		"en": "Hides decorative emoji pattern icons drawn on profile background headers.",
+		"uk": "Приховує декоративні візерункові значки на фоні шапок профілів.",
+		"ru": "Скрывает декоративные узорные значки на фоне шапок профилей."
+	},
+	"entiny/hide-caption-limit-upsell": {
+		"en": "Hides the Premium upgrade prompt in the media caption length limit dialog.",
+		"uk": "Приховує пропозицію Premium у вікні перевищення ліміту довжини підпису.",
+		"ru": "Скрывает предложение Premium в окне превышения лимита длины подписи."
+	},
+	"entiny/hide-emoji-premium-upsell": {
+		"en": "Hides Premium unlock buttons on custom emoji packs in the emoji picker.",
+		"uk": "Приховує кнопки розблокування Premium на наборах емодзі в панелі емодзі.",
+		"ru": "Скрывает кнопки разблокировки Premium на наборах эмодзи в панели эмодзи."
+	},
+	"entiny/hide-premium-stickers": {
+		"en": "Hides locked Premium stickers in the sticker panel on accounts without Premium.",
+		"uk": "Приховує недоступні Premium-стікери в панелі на акаунтах без підписки.",
+		"ru": "Скрывает недоступные Premium-стикеры в панели на аккаунтах без подписки."
+	},
+	"entiny/hide-verification-badge": {
+		"en": "Hides verification icons issued by third-party organizations while keeping Telegram's official check.",
+		"uk": "Приховує значки верифікації від сторонніх організацій, залишаючи офіційну галочку Telegram.",
+		"ru": "Скрывает значки верификации от сторонних организаций, оставляя официальную галочку Telegram."
+	},
+	"entiny/hide-paid-reaction": {
+		"en": "Hides the empty paid Star reaction button under posts that already have other reactions.",
+		"uk": "Приховує порожню кнопку платної реакції під дописами, де вже є інші реакції.",
+		"ru": "Скрывает пустую кнопку платной реакции под постами, где уже есть другие реакции."
+	}
+}

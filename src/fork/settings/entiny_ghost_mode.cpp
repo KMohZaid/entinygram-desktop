@@ -2,6 +2,7 @@
 
 #include "entiny/config/entiny_config.h"
 #include "entiny/settings/entiny_protected_content.h"
+#include "entiny/settings/entiny_row_descriptions.h"
 #include "entiny/settings/entiny_toggle_row.h"
 #include "lang/lang_keys.h"
 #include "settings/settings_builder.h"
@@ -19,51 +20,21 @@ using namespace Builder;
 void BuildGhost(SectionBuilder &builder) {
 	namespace Config = ::Entiny::Config;
 
-	const auto add = [&](
-			const QString &id,
-			rpl::producer<QString> title,
-			::Entiny::Toggle &toggle) {
-		AddEntinyToggle(
-			builder,
-			id,
-			std::move(title),
-			toggle,
-			Config::GhostMode.value());
-	};
-
 	builder.addSkip();
-	AddEntinyToggle(
-		builder,
-		u"entiny/ghost-mode"_q,
-		tr::lng_entiny_ghost(),
-		Config::GhostMode);
+	AddEntinyExpandable(builder, {
+		.id = u"entiny/ghost-mode"_q,
+		.title = tr::lng_entiny_ghost(),
+		.description = EntinyRowDescription(u"entiny/ghost-mode"_q),
+		.keywords = { u"read"_q, u"typing"_q, u"online"_q, u"stories"_q },
+	}, Config::GhostMode, {
+		{ u"entiny/ghost-reads"_q, tr::lng_entiny_ghost_reads(), &Config::GhostHideReads },
+		{ u"entiny/ghost-played"_q, tr::lng_entiny_ghost_played(), &Config::GhostHidePlayed },
+		{ u"entiny/ghost-story-views"_q, tr::lng_entiny_ghost_story_views(), &Config::GhostHideStoryViews },
+		{ u"entiny/ghost-post-views"_q, tr::lng_entiny_ghost_post_views(), &Config::GhostHidePostViews },
+		{ u"entiny/ghost-typing"_q, tr::lng_entiny_ghost_typing(), &Config::GhostHideTyping },
+		{ u"entiny/ghost-online"_q, tr::lng_entiny_ghost_online(), &Config::GhostHideOnline },
+	});
 	builder.addSkip();
-	builder.addDividerText(tr::lng_entiny_ghost_about());
-	builder.addSkip();
-	add(
-		u"entiny/ghost-reads"_q,
-		tr::lng_entiny_ghost_reads(),
-		Config::GhostHideReads);
-	add(
-		u"entiny/ghost-played"_q,
-		tr::lng_entiny_ghost_played(),
-		Config::GhostHidePlayed);
-	add(
-		u"entiny/ghost-story-views"_q,
-		tr::lng_entiny_ghost_story_views(),
-		Config::GhostHideStoryViews);
-	add(
-		u"entiny/ghost-post-views"_q,
-		tr::lng_entiny_ghost_post_views(),
-		Config::GhostHidePostViews);
-	add(
-		u"entiny/ghost-typing"_q,
-		tr::lng_entiny_ghost_typing(),
-		Config::GhostHideTyping);
-	add(
-		u"entiny/ghost-online"_q,
-		tr::lng_entiny_ghost_online(),
-		Config::GhostHideOnline);
 	AddEntinyToggle(
 		builder,
 		u"entiny/ghost-silent"_q,

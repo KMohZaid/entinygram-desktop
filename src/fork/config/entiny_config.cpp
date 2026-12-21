@@ -122,6 +122,8 @@ void StoreList(const QString &key, const QJsonArray &list) {
 
 namespace Config {
 
+Toggle MergeMessages("merge_messages");
+Toggle CleanMediaMetadata("clean_media_metadata");
 Toggle SendPhotoAsSticker("send_photo_as_sticker");
 
 Toggle ContactPresenceLog("contact_presence_log");
@@ -141,14 +143,43 @@ Toggle MatchComposerTextSize("match_composer_text_size");
 Toggle DisableRoundMirror("disable_round_mirror");
 namespace {
 
+auto StartChatCalendar = ChatCalendar::Telegram;
 int StartChatTextSize = 0;
+int StartMessageTimeSize = kDefaultMessageTimeSize;
 bool StartSmallGifs = false;
 int StartStickerSize = 0;
 
 } // namespace
 
+ChatCalendar SelectedChatCalendar() {
+	const auto mode = Stored().value(u"chat_calendar"_q).toInt();
+	return (mode == int(ChatCalendar::Persian)
+		|| mode == int(ChatCalendar::IslamicCivil))
+		? ChatCalendar(mode)
+		: ChatCalendar::Telegram;
+}
+
+void SetChatCalendar(ChatCalendar calendar) {
+	const auto key = u"chat_calendar"_q;
+	if (calendar == ChatCalendar::Telegram) {
+		Stored().remove(key);
+	} else {
+		Stored().insert(key, int(calendar));
+	}
+	Write();
+}
+
+void ReadStartupChatCalendar() {
+	StartChatCalendar = SelectedChatCalendar();
+}
+
+ChatCalendar StartupChatCalendar() {
+	return StartChatCalendar;
+}
+
 void ReadStartupChatTextSize() {
 	StartChatTextSize = MessageTextSizeOffset();
+	StartMessageTimeSize = MessageTimeSize();
 }
 
 void ReadStartupSmallGifs() {
@@ -204,8 +235,12 @@ Toggle FastFileUpload("fast_file_upload");
 Toggle VoiceEnhance("voice_enhance");
 
 Toggle MusicSleepTimer("music_sleep_timer");
+Toggle StopSongAutoplayNext("stop_song_autoplay_next");
+Toggle StopVoiceAutoplayNext("stop_voice_autoplay_next");
+Toggle KeepScreenOnRecording("keep_screen_on_recording");
 
 Toggle ShortMediaPosition("short_media_position");
+Toggle TransferProgressText("transfer_progress_text");
 
 Toggle HideAds("hide_ads");
 Toggle HideSimilarChannels("hide_similar_channels");
@@ -230,6 +265,31 @@ Toggle AllowProtectedCopy("allow_protected_copy");
 Toggle AllowProtectedForward("allow_protected_forward");
 Toggle BypassGifRestrictions("bypass_gif_restrictions");
 Toggle AllowScreenshots("allow_screenshots");
+int MessageTimeSize() {
+	const auto size = Stored().value(u"message_time_size"_q).toInt();
+	return (size >= kMinMessageTimeSize && size <= kMaxMessageTimeSize)
+		? size
+		: kDefaultMessageTimeSize;
+}
+
+int StartupMessageTimeSize() {
+	return StartMessageTimeSize;
+}
+
+void SetMessageTimeSize(int size) {
+	if (size < kMinMessageTimeSize
+		|| size > kMaxMessageTimeSize
+		|| size == MessageTimeSize()) {
+		return;
+	}
+	if (size == kDefaultMessageTimeSize) {
+		Stored().remove(u"message_time_size"_q);
+	} else {
+		Stored().insert(u"message_time_size"_q, size);
+	}
+	Write();
+}
+
 int MessageTextSizeOffset() {
 	const auto offset = Stored().value(u"message_text_size_offset"_q).toInt();
 	return (offset >= -4 && offset <= 4 && offset % 2 == 0) ? offset : 0;
@@ -322,6 +382,7 @@ Toggle NoCloudDrafts("no_cloud_drafts");
 Toggle HideBotMenu("hide_bot_menu_button");
 Toggle DisableChatThemes("disable_chat_themes");
 Toggle HideFolderCounters("hide_folder_counters");
+Toggle ChatListSenderAvatar("chat_list_sender_avatar");
 Toggle HideHashtagSuggestions("hide_hashtag_suggestions");
 Toggle HideStoriesTab("hide_profile_stories_tab");
 Toggle FreeChatTranslation("free_chat_translation");
@@ -343,10 +404,16 @@ Toggle LocalReactions("local_reactions");
 Toggle RegexClean("regex_clean");
 Toggle TranslateOnSend("translate_on_send");
 Toggle InputTranslate("input_translate");
+Toggle DesktopPlugins("desktop_plugins");
+Toggle TranslationGlossary("translation_glossary");
+Toggle TranslateChatControls("translate_chat_controls");
 Toggle ZalgoFilter("zalgo_filter");
 Toggle UnlimitedFavoriteStickers("unlimited_favorite_stickers");
 Toggle ShowSensitiveMedia("show_sensitive_media");
 Toggle MessageDetails("message_details");
+Toggle MessageCalculator("message_calculator");
+Toggle PhoneCountry("phone_country");
+Toggle MessageInsights("message_insights");
 Toggle HideReactionAnimation("hide_reactions_entry");
 Toggle ShowEditTime("show_edit_time");
 Toggle CompactEdited("compact_edited");
@@ -384,6 +451,40 @@ Toggle CrashReport("crash_report");
 Toggle CrashRestart("crash_restart");
 Toggle RememberLastSeen("remember_last_seen");
 Toggle LocalMessageEdit("local_message_edit");
+Toggle ShadowBan("shadow_ban");
+Toggle HiddenForumTopics("hidden_forum_topics");
+Toggle CustomAppFont("custom_app_font");
+Toggle CustomMonospaceFont("custom_monospace_font");
+
+QString CustomAppFontPath() {
+	return Stored().value(u"custom_app_font_path"_q).toString().trimmed();
+}
+
+void SetCustomAppFontPath(const QString &path) {
+	const auto key = u"custom_app_font_path"_q;
+	const auto trimmed = path.trimmed();
+	if (trimmed.isEmpty()) {
+		Stored().remove(key);
+	} else {
+		Stored().insert(key, trimmed);
+	}
+	Write();
+}
+
+QString CustomMonospaceFontPath() {
+	return Stored().value(u"custom_monospace_font_path"_q).toString().trimmed();
+}
+
+void SetCustomMonospaceFontPath(const QString &path) {
+	const auto key = u"custom_monospace_font_path"_q;
+	const auto trimmed = path.trimmed();
+	if (trimmed.isEmpty()) {
+		Stored().remove(key);
+	} else {
+		Stored().insert(key, trimmed);
+	}
+	Write();
+}
 
 } // namespace Config
 } // namespace Entiny

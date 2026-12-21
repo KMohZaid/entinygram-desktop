@@ -1,0 +1,182 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Oleksii Kulinich <entaytion@gmail.com>
+Date: Mon, 21 Dec 2026 15:37:13 +0200
+Subject: paint the sender avatar next to group previews in the chat list
+
+---
+ .../dialogs/dialogs_inner_widget.cpp          | 56 +++++++++++++++++++
+ .../dialogs/dialogs_inner_widget.h            |  1 +
+ .../SourceFiles/dialogs/ui/dialogs_layout.cpp |  7 +++
+ .../SourceFiles/dialogs/ui/dialogs_layout.h   |  8 +++
+ 4 files changed, 72 insertions(+)
+
+diff --git a/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp b/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
++++ b/Telegram/SourceFiles/dialogs/dialogs_inner_widget.cpp
+@@ -67,6 +67,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "data/stickers/data_custom_emoji.h"
+ #include "data/stickers/data_stickers.h"
+ #include "data/data_send_action.h"
++#include "entiny/chats/entiny_sender_avatar.h"
+ #include "entiny/config/entiny_config.h"
+ #include "entiny/search/entiny_open_by_id.h"
+ #include "base/call_delayed.h"
+@@ -433,6 +434,22 @@ InnerWidget::InnerWidget(
+ 		update();
+ 	}, lifetime());
+ 
++	rpl::merge(
++		::Entiny::Config::ChatListSenderAvatar.changes(),
++		rpl::merge(
++			::Entiny::Config::HideChatPreview.changes(),
++			::Entiny::Config::StreamerMode.changes(),
++			::Entiny::Config::HideBlockedMessages.changes()
++		) | rpl::filter([] {
++			return ::Entiny::Config::ChatListSenderAvatar.current();
++		})
++	) | rpl::on_next([=] {
++		_entinySenderAvatars.clear();
++		_rowsScrollCache.clear();
++		_cachedRows.clear();
++		update();
++	}, lifetime());
++
+ 	rpl::merge(
+ 		session().data().chatsFilters().changed(),
+ 		session().data().chatsFilters().tagsEnabledChanges() | rpl::to_empty,
+@@ -529,10 +546,19 @@ InnerWidget::InnerWidget(
+ 		UpdateFlag::Name
+ 		| UpdateFlag::Photo
+ 		| UpdateFlag::IsContact
++		| UpdateFlag::IsBlocked
+ 		| UpdateFlag::FullInfo
+ 		| UpdateFlag::EmojiStatus
+ 		| UpdateFlag::BarSettings
+ 	) | rpl::on_next([=](const Data::PeerUpdate &update) {
++		if (::Entiny::Config::ChatListSenderAvatar.current()
++			&& (((update.flags & (UpdateFlag::Name | UpdateFlag::Photo))
++					&& _entinySenderAvatars.contains(update.peer->id))
++				|| ((update.flags & UpdateFlag::IsBlocked)
++					&& ::Entiny::Config::HideBlockedMessages.current()))) {
++			_entinySenderAvatars.remove(update.peer->id);
++			this->update();
++		}
+ 		if (update.flags
+ 			& (UpdateFlag::Name
+ 				| UpdateFlag::Photo
+@@ -576,6 +602,16 @@ InnerWidget::InnerWidget(
+ 		refreshDialogRow({ update.item->history(), update.item->fullId() });
+ 	}, lifetime());
+ 
++	session().data().itemViewRefreshRequest(
++	) | rpl::on_next([=](not_null<const HistoryItem*> item) {
++		if (::Entiny::Config::ChatListSenderAvatar.current()) {
++			const auto history = item->history();
++			if (history->chatListPreviewMessage() == item.get()) {
++				updateDialogRow({ history, FullMsgId() });
++			}
++		}
++	}, lifetime());
++
+ 	session().changes().entryUpdates(
+ 		Data::EntryUpdate::Flag::Repaint
+ 		| Data::EntryUpdate::Flag::Height
+@@ -1190,6 +1226,24 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
+ 			? &st::forumDialogRow
+ 			: _st.get();
+ 
++		context.entinySenderAvatarItem = nullptr;
++		context.entinySenderAvatarView = nullptr;
++		if (_state == WidgetState::Default
++			&& !context.narrow
++			&& !context.insideCommunity) {
++			if (const auto item = ::Entiny::SenderAvatar::PreviewItem(history);
++				item && !row->entry()->hasChatsFilterTags(context.filter)) {
++				const auto sender = item->from()->id;
++				constexpr auto kAvatarLimit = 64;
++				if (_entinySenderAvatars.size() >= kAvatarLimit
++					&& !_entinySenderAvatars.contains(sender)) {
++					_entinySenderAvatars.clear();
++				}
++				context.entinySenderAvatarItem = item;
++				context.entinySenderAvatarView = &_entinySenderAvatars[sender];
++			}
++		}
++
+ 		const auto videoUserpic = validateVideoUserpic(row);
+ 		const auto cacheRatio = style::DevicePixelRatio();
+ 		const auto cacheKey = RowsCacheKey(row->entry());
+@@ -1199,7 +1253,9 @@ void InnerWidget::paintEvent(QPaintEvent *e) {
+ 			: _chatPreviewRow.key
+ 			? (row->key() == _chatPreviewRow.key)
+ 			: selected;
++		// entiny: Keep sender avatars out of the scroll bitmap.
+ 		const auto cacheAllowed = _rowsScrollCache.scrolling()
++			&& !context.entinySenderAvatarItem
+ 			&& (!videoUserpic || !context.narrow)
+ 			&& !active
+ 			&& !cacheSelected
+diff --git a/Telegram/SourceFiles/dialogs/dialogs_inner_widget.h b/Telegram/SourceFiles/dialogs/dialogs_inner_widget.h
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/dialogs/dialogs_inner_widget.h
++++ b/Telegram/SourceFiles/dialogs/dialogs_inner_widget.h
+@@ -665,6 +665,7 @@ private:
+ 	std::vector<std::unique_ptr<CollapsedRow>> _collapsedRows;
+ 	not_null<const style::DialogRow*> _st;
+ 	mutable std::unique_ptr<Ui::TopicJumpCache> _topicJumpCache;
++	base::flat_map<PeerId, Ui::PeerUserpicView> _entinySenderAvatars;
+ 	base::flat_map<uint64, CachedRow> _cachedRows;
+ 	Ui::RowsScrollCache _rowsScrollCache{[this] {
+ 		_cachedRows.clear();
+diff --git a/Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp b/Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp
++++ b/Telegram/SourceFiles/dialogs/ui/dialogs_layout.cpp
+@@ -26,6 +26,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "dialogs/dialogs_three_state_icon.h"
+ #include "dialogs/dialogs_quick_action.h"
+ #include "dialogs/ui/dialogs_video_userpic.h"
++#include "entiny/chats/entiny_sender_avatar.h"
+ #include "entiny/config/entiny_config.h"
+ #include "history/history.h"
+ #include "history/history_item.h"
+@@ -1291,6 +1292,12 @@ void RowPainter::Paint(
+ 			if ((forum || monoforum) && !plain) {
+ 				rect.setHeight(context.st->topicsHeight + rect.height());
+ 			}
++			if (context.entinySenderAvatarItem == item
++				&& context.entinySenderAvatarView
++				&& !context.chatsFilterTags) {
++				::Entiny::SenderAvatar::Paint(
++					p, *context.entinySenderAvatarView, item->from(), rect);
++			}
+ 			view->paint(p, rect, context);
+ 		}
+ 	};
+diff --git a/Telegram/SourceFiles/dialogs/ui/dialogs_layout.h b/Telegram/SourceFiles/dialogs/ui/dialogs_layout.h
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/dialogs/ui/dialogs_layout.h
++++ b/Telegram/SourceFiles/dialogs/ui/dialogs_layout.h
+@@ -10,6 +10,12 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "dialogs/ui/dialogs_quick_action_context.h"
+ #include "ui/cached_round_corners.h"
+ 
++class HistoryItem;
++
++namespace Ui {
++struct PeerUserpicView;
++} // namespace Ui
++
+ namespace style {
+ struct DialogRow;
+ struct VerifiedBadge;
+@@ -77,6 +83,8 @@ struct PaintContext {
+ 	bool narrow = false;
+ 	bool displayUnreadInfo = false;
+ 	bool insideCommunity = false;
++	const HistoryItem *entinySenderAvatarItem = nullptr;
++	::Ui::PeerUserpicView *entinySenderAvatarView = nullptr;
+ };
+ 
+ extern const char kOptionDialogsMuteIcon[];

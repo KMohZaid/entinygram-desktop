@@ -1,0 +1,92 @@
+{
+	"entiny/contact-presence-enabled": {
+		"en": "Records observed online and offline changes for chosen contacts in an encrypted local log.",
+		"uk": "Записує помічені зміни статусів онлайн і офлайн для вибраних контактів у зашифрований локальний журнал.",
+		"ru": "Записывает замеченные смены статусов онлайн и офлайн для выбранных контактов в зашифрованный локальный журнал."
+	},
+	"entiny/hide-ghost-header-indicator": {
+		"en": "Hides the Ghost Mode icon in chat headers while keeping it active.",
+		"uk": "Приховує значок Ghost Mode у шапці чату, не вимикаючи сам режим.",
+		"ru": "Скрывает значок Ghost Mode в заголовке чата, не отключая сам режим."
+	},
+	"entiny/ghost-chat-indicators": {
+		"en": "Shows an indicator in the chat list and chat header whenever Ghost Mode affects a chat.",
+		"uk": "Показує індикатор у списку чатів і шапці, коли Ghost Mode діє для цього чату.",
+		"ru": "Показывает индикатор в списке чатов и заголовке, когда Ghost Mode действует для этого чата."
+	},
+	"entiny/observe-read-times": {
+		"en": "Saves when this device sees your outgoing messages read and shows that time in message details.",
+		"uk": "Зберігає час, коли клієнт бачить прочитання ваших повідомлень, і показує його в деталях повідомлення.",
+		"ru": "Сохраняет время, когда клиент замечает прочтение ваших сообщений, и показывает его в деталях сообщения."
+	},
+	"entiny/no-cloud-drafts": {
+		"en": "Keeps unsent text drafts on this computer instead of syncing them to Telegram's cloud.",
+		"uk": "Зберігає чернетки локально на цьому комп’ютері замість синхронізації з хмарою Telegram.",
+		"ru": "Хранит черновики локально на этом компьютере вместо синхронизации с облаком Telegram."
+	},
+	"entiny/streamer-mode": {
+		"en": "Hides main windows, the media viewer and in-app notifications from screen capture.",
+		"uk": "Приховує головні вікна, переглядач медіа та внутрішні сповіщення від захоплення екрана.",
+		"ru": "Скрывает главные окна, просмотрщик медиа и внутренние уведомления от захвата экрана."
+	},
+	"entiny/strip-tracking": {
+		"en": "Strips known tracking parameters like utm, fbclid and gclid from web links when you open them.",
+		"uk": "Видаляє відомі параметри стеження на кшталт utm, fbclid і gclid із посилань під час відкриття.",
+		"ru": "Удаляет известные параметры отслеживания вроде utm, fbclid и gclid из ссылок при открытии."
+	},
+	"entiny/save-view-once": {
+		"en": "Keeps received view-once and self-destructing media openable and lets you save them.",
+		"uk": "Дозволяє повторно відкривати та зберігати отримані одноразові й самознищувані медіа.",
+		"ru": "Позволяет повторно открывать и сохранять полученные одноразовые и самоуничтожающиеся медиа."
+	},
+	"entiny/peek-view-once": {
+		"en": "Opening kept view-once media does not notify the sender. Turn this off and reopen it to mark as viewed.",
+		"uk": "Відкриття одноразових медіа не сповіщає відправника. Вимкніть опцію та відкрийте знову, щоб позначити переглянутим.",
+		"ru": "Открытие одноразовых медиа не уведомляет отправителя. Отключите опцию и откройте снова, чтобы пометить просмотренным."
+	},
+	"entiny/auto-save-one-time": {
+		"en": "Automatically saves a copy of downloaded view-once media to Downloads after viewing or playback.",
+		"uk": "Автоматично зберігає копію завантаженого одноразового медіа в «Завантаження» після перегляду чи відтворення.",
+		"ru": "Автоматически сохраняет копию скачанного одноразового медиа в «Загрузки» после просмотра или воспроизведения."
+	},
+	"entiny/resend-view-once": {
+		"en": "Lets you resend kept view-once media from the cache or Downloads, preserving voice and round video formats.",
+		"uk": "Дозволяє повторно надіслати збережені одноразові медіа з кешу або «Завантажень» у вихідному форматі.",
+		"ru": "Позволяет повторно отправить сохранённые одноразовые медиа из кеша или «Загрузок» в исходном формате."
+	},
+	"entiny/keep-deleted": {
+		"en": "Keeps deleted messages in chats marked as deleted and saves them encrypted on this device.",
+		"uk": "Залишає видалені повідомлення в чатах із позначкою та зберігає їх зашифрованими на цьому пристрої.",
+		"ru": "Оставляет удалённые сообщения в чатах с пометкой и сохраняет их в зашифрованном виде на этом устройстве."
+	},
+	"entiny/keep-archived-media": {
+		"en": "Preserves downloaded attachments from deleted messages in the encrypted archive so they can be saved again.",
+		"uk": "Зберігає завантажені вкладення видалених повідомлень у зашифрованому архіві для повторного збереження.",
+		"ru": "Сохраняет скачанные вложения удалённых сообщений в зашифрованном архиве для повторного сохранения."
+	},
+	"entiny/keep-removed-chats": {
+		"en": "When a group or channel removes or bans you, the chat and its loaded messages stay on this device to read.",
+		"uk": "Коли група чи канал вилучає або блокує вас, чат і завантажені повідомлення лишаються на пристрої для читання.",
+		"ru": "Когда группа или канал удаляет или блокирует вас, чат и загруженные сообщения остаются на устройстве для чтения."
+	},
+	"entiny/keep-removed-chat-media": {
+		"en": "Also preserves cached attachments belonging to archived chats you lost access to.",
+		"uk": "Також зберігає кешовані вкладення з архівних чатів, до яких ви втратили доступ.",
+		"ru": "Также сохраняет кешированные вложения из архивных чатов, доступ к которым потерян."
+	},
+	"entiny/keep-edit-history": {
+		"en": "Saves previous versions of edited messages encrypted on this device so you can view their edit history.",
+		"uk": "Зберігає попередні версії відредагованих повідомлень у зашифрованому вигляді для перегляду історії редагувань.",
+		"ru": "Сохраняет предыдущие версии отредактированных сообщений в зашифрованном виде для просмотра истории правок."
+	},
+	"entiny/show-edit-history-diff": {
+		"en": "Underlines added words and strikes out removed ones in edit history.",
+		"uk": "Підкреслює додані слова й закреслює видалені в історії редагувань.",
+		"ru": "Подчёркивает добавленные слова и зачёркивает удалённые в истории правок."
+	},
+	"entiny/local-message-edit": {
+		"en": "Adds an option to edit any message's text locally. Changes stay on this device and the original text is kept.",
+		"uk": "Додає можливість локально редагувати текст повідомлень. Зміни видно лише на цьому пристрої, оригінал зберігається.",
+		"ru": "Добавляет возможность локально редактировать текст сообщений. Правки видны только на этом устройстве, оригинал сохраняется."
+	}
+}

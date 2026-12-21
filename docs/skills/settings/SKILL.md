@@ -55,6 +55,12 @@ the optional fifth argument is an `rpl::producer<bool>` that shows the row only 
 3. list both files in `Telegram/CMakeLists.txt`.
 4. icon: add the name to `scripts/icons.mjs`, run `bun run icons`, declare it in `settings/entiny_settings.style`.
 
+## row descriptions and rich rows
+
+`AddEntinyToggle` and `AddEntinyOption` show a mobile-style row (title, description, switch) when `settings/row-descriptions/*.json` has an entry for the row id. the entry holds `en`, `uk` and `ru` text. run `bun run descriptions` after editing: it rewrites the `lng_entiny_desc_*` lines in the three strings files and `settings/entiny_row_descriptions.cpp`. never edit those by hand. without an entry the row stays a plain stock row.
+
+`AddEntinySectionRow` (icon, description, arrow) opens a section, `AddEntinyExpandable` is a master switch with a count badge and checkbox children that keep their row ids for search.
+
 ## rules
 
 | rule | why |

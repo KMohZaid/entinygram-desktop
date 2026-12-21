@@ -1,0 +1,15 @@
+[
+  "entinygram.desktop.glossary.v1",
+  "windows-x64",
+  "example.desktop-uk",
+  "1.0.0",
+  "Desktop terms in Ukrainian",
+  [
+    ["entinyGram", "entinyGram"],
+    ["Telegram", "Telegram"],
+    ["Chat folders", "Папки чатів"],
+    ["Unread chats", "Непрочитані чати"],
+    ["Notifications", "Сповіщення"],
+    ["Drafts", "Чернетки"]
+  ]
+]

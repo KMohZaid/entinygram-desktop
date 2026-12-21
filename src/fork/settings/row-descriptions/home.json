@@ -1,0 +1,132 @@
+{
+	"entiny/hide-folder-counters": {
+		"en": "Hides unread message counters on chat folder tabs.",
+		"uk": "Приховує лічильники непрочитаних повідомлень на вкладках папок чатів.",
+		"ru": "Скрывает счётчики непрочитанных сообщений на вкладках папок чатов."
+	},
+	"entiny/unread-chats-first": {
+		"en": "Keeps all unread chats above read chats, including muted ones.",
+		"uk": "Тримає всі непрочитані чати вище за прочитані, зокрема й без звуку.",
+		"ru": "Держит все непрочитанные чаты выше прочитанных, включая беззвучные."
+	},
+	"entiny/unread-chats-alphabetical": {
+		"en": "Sort unread chats by name while read chats keep the usual order.",
+		"uk": "Непрочитані чати сортуються за назвою, а прочитані лишаються у звичайному порядку.",
+		"ru": "Непрочитанные чаты сортируются по названию, а прочитанные остаются в обычном порядке."
+	},
+	"entiny/chats-unread-top": {
+		"en": "Moves unread chats with notifications enabled above read chats in the chat list.",
+		"uk": "Піднімає непрочитані чати з увімкненими сповіщеннями вище за прочитані у списку.",
+		"ru": "Поднимает непрочитанные чаты со звуком выше прочитанных в списке чатов."
+	},
+	"entiny/ios-chat-list": {
+		"en": "Uses a roomier chat list row layout modeled after iOS and Android.",
+		"uk": "Використовує просторішу верстку рядків списку чатів у стилі iOS.",
+		"ru": "Использует более просторную вёрстку строк списка чатов в стиле iOS."
+	},
+	"entiny/chats-hide-preview": {
+		"en": "Shows the last message in the chat list and search under a spoiler without thumbnails.",
+		"uk": "Показує останнє повідомлення у списку чатів і пошуку під спойлером без мініатюр.",
+		"ru": "Показывает последнее сообщение в списке чатов и поиске под спойлером без миниатюр."
+	},
+	"entiny/chat-list-sender-avatar": {
+		"en": "Shows a small avatar of the last sender before the message text in group chats.",
+		"uk": "Показує маленький аватар автора останнього повідомлення перед текстом у групових чатах.",
+		"ru": "Показывает маленький аватар автора последнего сообщения перед текстом в групповых чатах."
+	},
+	"entiny/avatar-profile": {
+		"en": "Clicking an avatar in the wide chat list opens the chat's profile instead of the chat.",
+		"uk": "Клік по аватару в широкому списку чатів відкриває профіль замість самого чату.",
+		"ru": "Клик по аватару в широком списке чатов открывает профиль вместо самого чата."
+	},
+	"entiny/avatar-skips-stories": {
+		"en": "Clicking an avatar with active stories opens the chat, profile or photo instead of stories.",
+		"uk": "Клік по аватару з історіями відкриває чат, профіль або фото замість перегляду історій.",
+		"ru": "Клик по аватару с историями открывает чат, профиль или фото вместо просмотра историй."
+	},
+	"entiny/hide-online-dots": {
+		"en": "Hides green online status dots on avatars in the chat list and frequent chats.",
+		"uk": "Приховує зелені позначки статусу онлайн на аватарах у списку чатів.",
+		"ru": "Скрывает зелёные отметки статуса онлайн на аватарах в списке чатов."
+	},
+	"entiny/show-mutual-contact-icon": {
+		"en": "Mark mutual contacts with an icon in the contacts list.",
+		"uk": "Позначає взаємні контакти значком у списку контактів.",
+		"ru": "Отмечает взаимные контакты значком в списке контактов."
+	},
+	"entiny/show-mutual-contact-in-chats": {
+		"en": "Also show the mutual contact icon in group and channel member lists.",
+		"uk": "Також показує значок взаємного контакту у списках учасників груп і каналів.",
+		"ru": "Также показывает значок взаимного контакта в списках участников групп и каналов."
+	},
+	"entiny/mutual-contact-icon-left": {
+		"en": "Put the mutual contact icon to the left of the avatar.",
+		"uk": "Розміщує значок взаємного контакту ліворуч від аватарки.",
+		"ru": "Размещает значок взаимного контакта слева от аватарки."
+	},
+	"entiny/developer-badges": {
+		"en": "Shows optional developer badges on profiles listed in the bundled entinyGram registry.",
+		"uk": "Показує значки розробників у профілях зі вбудованого реєстру entinyGram.",
+		"ru": "Показывает значки разработчиков в профилях из встроенного реестра entinyGram."
+	},
+	"entiny/phone-country": {
+		"en": "Displays the country name under visible phone numbers when Telegram's data identifies it.",
+		"uk": "Показує назву країни під видимим номером телефону, якщо її можна визначити.",
+		"ru": "Показывает название страны под видимым номером телефона, если её удаётся определить."
+	},
+	"entiny/chats-peer-id": {
+		"en": "Displays the numeric Telegram ID in user, bot, group and channel profiles.",
+		"uk": "Показує числовий ID Telegram у профілях користувачів, ботів, груп і каналів.",
+		"ru": "Показывает числовой ID Telegram в профилях пользователей, ботов, групп и каналов."
+	},
+	"entiny/chats-datacenter": {
+		"en": "Shows the datacenter number next to the ID in profiles, based on the profile photo.",
+		"uk": "Показує номер датацентру поруч з ID у профілях на основі фото профілю.",
+		"ru": "Показывает номер датацентра рядом с ID в профилях на основе фото профиля."
+	},
+	"entiny/show-mutual-contacts": {
+		"en": "Indicates in a user's profile status line when you are mutual contacts.",
+		"uk": "Показує в рядку статусу профілю, що ви є взаємними контактами.",
+		"ru": "Показывает в строке статуса профиля, что вы являетесь взаимными контактами."
+	},
+	"entiny/registration-date": {
+		"en": "Shows an estimated account registration month in user profiles based on the user ID.",
+		"uk": "Показує приблизний місяць реєстрації в профілях користувачів за їхнім ID.",
+		"ru": "Показывает примерный месяц регистрации в профилях пользователей по их ID."
+	},
+	"entiny/linked-channel": {
+		"en": "Shows the linked broadcast channel in a discussion group's profile.",
+		"uk": "Показує пов’язаний канал у профілі групи обговорення.",
+		"ru": "Показывает связанный канал в профиле группы обсуждения."
+	},
+	"entiny/open-by-id": {
+		"en": "Lets you find known users or chats by typing their numeric ID into chat search.",
+		"uk": "Дозволяє знаходити відомих користувачів або чати за їхнім числовим ID у пошуку.",
+		"ru": "Позволяет находить известных пользователей или чаты по их числовому ID в поиске."
+	},
+	"entiny/local-names": {
+		"en": "Set local names, bios and emoji badges for people, groups and channels on this device.",
+		"uk": "Дозволяє задавати локальні імена, описи та емодзі-значки для чатів лише на цьому пристрої.",
+		"ru": "Позволяет задавать локальные имена, описания и эмодзи-значки для чатов только на этом устройстве."
+	},
+	"entiny/profile-info-order": {
+		"en": "Reorder or hide phone, bio, username and other info rows on your own profile.",
+		"uk": "Дозволяє змінювати порядок або приховувати рядки телефону, біо та інших даних у своєму профілі.",
+		"ru": "Позволяет менять порядок или скрывать строки телефона, «О себе» и других данных в своём профиле."
+	},
+	"entiny/multi-account": {
+		"en": "Raises the account limit to 16 without requiring a Telegram Premium subscription.",
+		"uk": "Збільшує ліміт акаунтів до 16 без потреби в підписці Telegram Premium.",
+		"ru": "Увеличивает лимит аккаунтов до 16 без требования подписки Telegram Premium."
+	},
+	"entiny/many-accounts-warning": {
+		"en": "Shows a confirmation warning before adding a ninth or later account.",
+		"uk": "Показує попередження перед додаванням дев’ятого та наступних акаунтів.",
+		"ru": "Показывает предупреждение перед добавлением девятого и последующих аккаунтов."
+	},
+	"entiny/force-wallet": {
+		"en": "Shows the Telegram Wallet even when the app configuration marks it unavailable.",
+		"uk": "Показує Telegram Wallet, навіть якщо конфігурація застосунку позначає його недоступним.",
+		"ru": "Показывает Telegram Wallet, даже если конфигурация приложения помечает его недоступным."
+	}
+}

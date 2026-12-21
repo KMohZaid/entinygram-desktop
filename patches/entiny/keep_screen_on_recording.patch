@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Oleksii Kulinich <entaytion@gmail.com>
+Date: Mon, 21 Dec 2026 15:37:17 +0200
+Subject: keep the display awake while a voice or round video message is recorded
+
+---
+ .../controls/history_view_voice_record_bar.cpp   | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/Telegram/SourceFiles/history/view/controls/history_view_voice_record_bar.cpp b/Telegram/SourceFiles/history/view/controls/history_view_voice_record_bar.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/history/view/controls/history_view_voice_record_bar.cpp
++++ b/Telegram/SourceFiles/history/view/controls/history_view_voice_record_bar.cpp
+@@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ 
+ #include "api/api_send_progress.h"
+ #include "base/event_filter.h"
++#include "base/power_save_blocker.h"
+ #include "base/random.h"
+ #include "base/timer.h"
+ #include "base/unixtime.h"
+@@ -2508,6 +2509,21 @@ void VoiceRecordBar::init() {
+ 		_backgroundRect.emplace(_st.radius, _st.bg);
+ 	}
+ 
++	const auto blocker = lifetime().make_state<
++		std::unique_ptr<base::PowerSaveBlocker>>();
++	rpl::combine(
++		_recording.value(),
++		_paused.value(),
++		::Entiny::Config::KeepScreenOnRecording.value()
++	) | rpl::on_next([=](bool recording, bool paused, bool enabled) {
++		base::UpdatePowerSaveBlocker(
++			*blocker,
++			enabled && recording && !paused,
++			base::PowerSaveBlockType::PreventDisplaySleep,
++			[] { return u"Message recording is active"_q; },
++			[=] { return window()->windowHandle(); });
++	}, lifetime());
++
+ 	// Keep VoiceRecordBar behind SendButton.
+ 	rpl::single(
+ 	) | rpl::then(

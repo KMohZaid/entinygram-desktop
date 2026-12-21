@@ -1,0 +1,12 @@
+{
+  "entiny/merge-messages": {
+    "en": "Append text sent within two minutes to your previous message unless you choose Send separately.",
+    "uk": "Текст протягом двох хвилин додається до вашого попереднього повідомлення, якщо не вибрати «Надіслати окремо».",
+    "ru": "Текст в течение двух минут добавляется к вашему предыдущему сообщению, если не выбрать «Отправить отдельно»."
+  },
+  "entiny/clean-media-metadata": {
+    "en": "Remove location, camera and date tags from JPEG, PNG, WebP, MP4 and MOV copies, including documents.",
+    "uk": "Вилучати геолокацію, дані камери й дати з копій JPEG, PNG, WebP, MP4 і MOV, зокрема під час надсилання файлом.",
+    "ru": "Убирать геолокацию, данные камеры и даты из копий JPEG, PNG, WebP, MP4 и MOV, в том числе при отправке файлом."
+  }
+}

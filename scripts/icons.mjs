@@ -4,7 +4,7 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const source = path.resolve(root, process.argv[2] ?? 'node_modules/entiny-icons');
 const output = path.join(root, 'src/fork/icons');
-const names = ['ghost', 'lock', 'hide-clutter', 'message-menu', 'channel', 'github', 'heart', 'home', 'profile-accounts', 'phone', 'privacy', 'network-notifications', 'appearance', 'app-controls', 'proxy', 'ai-translation', 'translator', 'sparkles', 'about', 'saved-messages', 'regex-filter', 'chat-list', 'side-menu'];
+const names = ['ghost', 'lock', 'hide-clutter', 'message-menu', 'channel', 'github', 'heart', 'home', 'profile-accounts', 'phone', 'privacy', 'network-notifications', 'appearance', 'app-controls', 'proxy', 'ai-translation', 'translator', 'sparkles', 'about', 'saved-messages', 'regex-filter', 'chat-list', 'side-menu', 'plugins'];
 
 const set = JSON.parse(fs.readFileSync(path.join(source, 'icons.json'), 'utf8'));
 

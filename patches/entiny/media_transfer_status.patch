@@ -1,0 +1,271 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Oleksii Kulinich <entaytion@gmail.com>
+Date: Mon, 21 Dec 2026 15:37:10 +0200
+Subject: show the transfer percentage on photos, videos and gifs and the file size of loaded voice messages
+
+---
+ Telegram/SourceFiles/data/data_document.cpp   | 12 ++++
+ Telegram/SourceFiles/data/data_document.h     |  1 +
+ Telegram/SourceFiles/data/data_photo.cpp      | 11 ++++
+ Telegram/SourceFiles/data/data_photo.h        |  1 +
+ .../view/media/history_view_document.cpp      |  8 +++
+ .../history/view/media/history_view_gif.cpp   | 59 ++++++++++++++++---
+ .../history/view/media/history_view_gif.h     |  2 +-
+ .../history/view/media/history_view_photo.cpp |  5 ++
+ 8 files changed, 89 insertions(+), 10 deletions(-)
+
+diff --git a/Telegram/SourceFiles/data/data_document.cpp b/Telegram/SourceFiles/data/data_document.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/data/data_document.cpp
++++ b/Telegram/SourceFiles/data/data_document.cpp
+@@ -1144,6 +1144,18 @@ int64 DocumentData::loadOffset() const {
+ 	return loading() ? _loader->currentOffset() : 0;
+ }
+ 
++int64 DocumentData::entinyActiveFullDownloadSize() const {
++	return (hasRemoteLocation()
++		&& !hasWebLocation()
++		&& _loader
++		&& !_loader->finished()
++		&& !_loader->cancelled()
++		&& !_loader->loadingLocal()
++		&& _loader->loadSize() == _loader->fullSize())
++		? _loader->fullSize()
++		: 0;
++}
++
+ bool DocumentData::uploading() const {
+ 	return (uploadingData != nullptr);
+ }
+diff --git a/Telegram/SourceFiles/data/data_document.h b/Telegram/SourceFiles/data/data_document.h
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/data/data_document.h
++++ b/Telegram/SourceFiles/data/data_document.h
+@@ -153,6 +153,7 @@ public:
+ 	void resetCancelled();
+ 	[[nodiscard]] float64 progress() const;
+ 	[[nodiscard]] int64 loadOffset() const;
++	[[nodiscard]] int64 entinyActiveFullDownloadSize() const;
+ 	[[nodiscard]] bool uploading() const;
+ 	[[nodiscard]] bool loadedInMediaCache() const;
+ 	void setLoadedInMediaCache(bool loaded);
+diff --git a/Telegram/SourceFiles/data/data_photo.cpp b/Telegram/SourceFiles/data/data_photo.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/data/data_photo.cpp
++++ b/Telegram/SourceFiles/data/data_photo.cpp
+@@ -253,6 +253,17 @@ int32 PhotoData::loadOffset() const {
+ 	return loading() ? _images[index].loader->currentOffset() : 0;
+ }
+ 
++int64 PhotoData::entinyActiveFullDownloadSize() const {
++	const auto &loader = _images[PhotoSizeIndex(PhotoSize::Large)].loader;
++	return (loader
++		&& !loader->finished()
++		&& !loader->cancelled()
++		&& !loader->loadingLocal()
++		&& loader->loadSize() == loader->fullSize())
++		? loader->fullSize()
++		: 0;
++}
++
+ bool PhotoData::uploading() const {
+ 	return (uploadingData != nullptr);
+ }
+diff --git a/Telegram/SourceFiles/data/data_photo.h b/Telegram/SourceFiles/data/data_photo.h
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/data/data_photo.h
++++ b/Telegram/SourceFiles/data/data_photo.h
+@@ -61,6 +61,7 @@ public:
+ 	void clearLocalCache();
+ 	[[nodiscard]] float64 progress() const;
+ 	[[nodiscard]] int32 loadOffset() const;
++	[[nodiscard]] int64 entinyActiveFullDownloadSize() const;
+ 	[[nodiscard]] bool uploading() const;
+ 	[[nodiscard]] bool cancelled() const;
+ 
+diff --git a/Telegram/SourceFiles/history/view/media/history_view_document.cpp b/Telegram/SourceFiles/history/view/media/history_view_document.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/history/view/media/history_view_document.cpp
++++ b/Telegram/SourceFiles/history/view/media/history_view_document.cpp
+@@ -8,6 +8,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "history/view/media/history_view_document.h"
+ 
+ #include "base/random.h"
++#include "entiny/chats/entiny_media_status.h"
+ #include "entiny/restrictions/entiny_restrictions.h"
+ #include "entiny/spoilers/entiny_spoilers.h"
+ #include "lang/lang_keys.h"
+@@ -1037,6 +1038,13 @@ void Document::draw(
+ 			const auto y = st.padding.top() - topMinus;
+ 			voice->transcribe->paint(p, x, y, context);
+ 		}
++		if (mode == LayoutMode::Full
++			&& _statusSize == Ui::FileStatusSizeLoaded
++			&& voiceStatusOverride.isEmpty()
++			&& !showPause) {
++			voiceStatusOverride = ::Entiny::Chats::LoadedVoiceStatus(
++				_parent, _realParent, _data, namewidth);
++		}
+ 		p.save();
+ 		p.translate(nameleft, st.padding.top() - topMinus);
+ 
+diff --git a/Telegram/SourceFiles/history/view/media/history_view_gif.cpp b/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
++++ b/Telegram/SourceFiles/history/view/media/history_view_gif.cpp
+@@ -11,6 +11,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "api/api_transcribes.h"
+ #include "entiny/restrictions/entiny_restrictions.h"
+ #include "entiny/config/entiny_config.h"
++#include "entiny/chats/entiny_transfer_progress.h"
+ #include "entiny/spoilers/entiny_spoilers.h"
+ #include "lang/lang_keys.h"
+ #include "mainwindow.h"
+@@ -902,6 +903,11 @@ void Gif::draw(Painter &p, const PaintContext &context) const {
+ 					rinner,
+ 					st::msgFileRadialLine,
+ 					sti->historyFileThumbRadialFg);
++				if (::Entiny::Config::TransferProgressText.current()
++					&& !needCornerStatusDisplay()) {
++					::Entiny::Chats::PaintMediaTransferProgress(
++						p, context, _parent->context(), _realParent, _data, rthumb, inner);
++				}
+ 			}
+ 		}
+ 		p.setOpacity(1.);
+@@ -933,7 +939,7 @@ void Gif::draw(Painter &p, const PaintContext &context) const {
+ 			if (ttlCovered) {
+ 				PaintTtlLabel(p, QPoint(), width(), _realParent, context);
+ 			} else {
+-				drawCornerStatus(p, context, QPoint());
++				drawCornerStatus(p, context, QRect(QPoint(), rthumb.size()));
+ 			}
+ 		}
+ 	} else if (!skipDrawingSurrounding) {
+@@ -1346,7 +1352,7 @@ void Gif::validateSpoilerImageCache(
+ void Gif::drawCornerStatus(
+ 		Painter &p,
+ 		const PaintContext &context,
+-		QPoint position) const {
++		const QRect &geometry) const {
+ 	if (!needCornerStatusDisplay()) {
+ 		return;
+ 	}
+@@ -1354,19 +1360,49 @@ void Gif::drawCornerStatus(
+ 	const auto download = downloadInCorner()
+ 		&& !dataLoaded()
+ 		&& !_data->loadedInMediaCache();
++	const auto mute = _streamed && _data->isVideoFile() && !download;
++	const auto &statusText = (own && !own->frozenStatusText.isEmpty())
++		? own->frozenStatusText
++		: _statusText;
++	auto progressText = QString();
++	if (::Entiny::Config::TransferProgressText.current()
++		&& context.skipDrawingParts == PaintContext::SkipDrawingParts::None
++		&& (download
++			? (_data->loading() && !_data->uploading())
++			: (!own && _statusSize >= 0
++				&& _statusSize < Ui::FileStatusSizeReady))) {
++		progressText = ::Entiny::Chats::MediaTransferProgressText(
++			_parent->context(), _realParent, _data);
++		if (!progressText.isEmpty()) {
++			const auto padding = st::msgDateImgPadding;
++			const auto controls = download
++				? (st::historyVideoDownloadSize + 2 * padding.y())
++				: mute
++				? st::historyVideoMuteSize
++				: 0;
++			const auto available = geometry.width()
++				- 2 * (st::msgDateImgDelta + padding.x())
++				- controls;
++			if (st::normalFont->width(progressText) > available) {
++				progressText.clear();
++			}
++		}
++	}
+ 	PaintVideoCornerStatus(p, context, {
+-		.text = ((own && !own->frozenStatusText.isEmpty())
+-			? own->frozenStatusText
+-			: _statusText),
+-		.downloadSize = _downloadSize,
+-		.position = position,
++		.text = (!download && !progressText.isEmpty())
++			? progressText
++			: statusText,
++		.downloadSize = (download && !progressText.isEmpty())
++			? progressText
++			: _downloadSize,
++		.position = geometry.topLeft(),
+ 		.outerWidth = width(),
+ 		.radial = ((_animation && _animation->radial.animating())
+ 			? &_animation->radial
+ 			: nullptr),
+ 		.download = download,
+ 		.loading = _data->loading(),
+-		.mute = (_streamed && _data->isVideoFile() && !download),
++		.mute = mute,
+ 	});
+ }
+ 
+@@ -1985,12 +2021,17 @@ void Gif::drawGrouped(
+ 					rinner,
+ 					st::msgFileRadialLine,
+ 					sti->historyFileThumbRadialFg);
++				if (::Entiny::Config::TransferProgressText.current()
++					&& (_smallGroupPart || !needCornerStatusDisplay())) {
++					::Entiny::Chats::PaintMediaTransferProgress(
++						p, context, _parent->context(), _realParent, _data, geometry, inner);
++				}
+ 			}
+ 		}
+ 		p.setOpacity(1.);
+ 	}
+ 	if (!_smallGroupPart && !mediaEditor) {
+-		drawCornerStatus(p, context, geometry.topLeft());
++		drawCornerStatus(p, context, geometry);
+ 	}
+ }
+ 
+diff --git a/Telegram/SourceFiles/history/view/media/history_view_gif.h b/Telegram/SourceFiles/history/view/media/history_view_gif.h
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/history/view/media/history_view_gif.h
++++ b/Telegram/SourceFiles/history/view/media/history_view_gif.h
+@@ -248,7 +248,7 @@ private:
+ 	void drawCornerStatus(
+ 		Painter &p,
+ 		const PaintContext &context,
+-		QPoint position) const;
++		const QRect &geometry) const;
+ 	[[nodiscard]] TextState cornerStatusTextState(
+ 		QPoint point,
+ 		StateRequest request,
+diff --git a/Telegram/SourceFiles/history/view/media/history_view_photo.cpp b/Telegram/SourceFiles/history/view/media/history_view_photo.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/history/view/media/history_view_photo.cpp
++++ b/Telegram/SourceFiles/history/view/media/history_view_photo.cpp
+@@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ 
+ #include "boxes/send_credits_box.h"
+ #include "entiny/chats/entiny_chats.h"
++#include "entiny/chats/entiny_transfer_progress.h"
+ #include "entiny/spoilers/entiny_spoilers.h"
+ #include "history/history_item_components.h"
+ #include "history/history_item.h"
+@@ -555,6 +556,8 @@ void Photo::draw(Painter &p, const PaintContext &context) const {
+ 		if (radial) {
+ 			QRect rinner(inner.marginsRemoved(QMargins(st::msgFileRadialLine, st::msgFileRadialLine, st::msgFileRadialLine, st::msgFileRadialLine)));
+ 			_animation->radial.draw(p, rinner, st::msgFileRadialLine, sti->historyFileThumbRadialFg);
++			::Entiny::Chats::PaintMediaTransferProgress(
++				p, context, _parent->context(), _realParent, _data, rthumb, inner);
+ 		} else if (ttlCovered && !_data->loading()) {
+ 			paintTtlCountdown(
+ 				p,
+@@ -1051,6 +1054,8 @@ void Photo::drawGrouped(
+ 			const auto line = st::historyGroupRadialLine;
+ 			const auto rinner = inner.marginsRemoved({ line, line, line, line });
+ 			_animation->radial.draw(p, rinner, line, sti->historyFileThumbRadialFg);
++			::Entiny::Chats::PaintMediaTransferProgress(
++				p, context, _parent->context(), _realParent, _data, geometry, inner);
+ 		} else if (ttlIdle) {
+ 			paintTtlCountdown(
+ 				p,

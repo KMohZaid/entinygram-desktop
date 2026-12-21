@@ -10,9 +10,9 @@ update this section when any of it changes.
 | --- | --- |
 | base | telegram desktop v7.4.6, commit in `upstream-commit` |
 | root repository | branch `master`, `origin` is `entinyGram/desktop` |
-| patch stack | 87 applied patches, followed by the exported initial beta snapshot in `series` |
+| patch stack | 176 applied patches in `series`, the last 15 are the beta 3 feature patches, split by feature |
 | export | `bun run export` writes the stack to `patches/entiny/` and `series` |
-| build | the initial beta was compiled for windows x64 release. most fork features still need testing in the app |
+| build | beta 3 was compiled for windows x64 release and started once with an empty workdir. most fork features still need testing in the app |
 
 **nothing is on github until the root repository is committed and pushed.** `worktree/` is ignored, so the stack is saved only through `patches/` and `series`. export after every stack change, then commit them.
 
@@ -41,7 +41,7 @@ The initial beta ends with `entiny/initial_beta_snapshot.patch`. It captures the
 | `src/res/brand` | logo, brand and theme generators | yes |
 | `docs/skills` | recipes | yes |
 | `scripts` | link, export, translation check, icons | yes |
-| `patches`, `series` | the exported stack, never edited by hand | yes |
+| `patches`, `series` | the exported stack and `patches/lib_ui/lib_ui.patch`, never edited by hand | yes |
 | `FEATURES.md` | user-facing feature list | yes |
 | `changelogs` | desktop release notes when available | yes |
 | `PORTING.md` | done and not done, compared with the android app | no, local only |
@@ -76,10 +76,13 @@ git checkout -b entinygram "$(tr -d '[:space:]' < ../upstream-commit)"
 git submodule update --init --recursive
 stg init
 while read -r entry; do stg import --mail --name "entiny__$(basename "$entry" .patch)" "../patches/$entry" || break; done < ../series
+git -C Telegram/lib_ui apply ../../../patches/lib_ui/lib_ui.patch
 cd ..
 bun install
 bun run setup
 ```
+
+the last `git apply` puts the fork font hooks into the `lib_ui` submodule, which the stack cannot hold.
 
 `PORTING.md` and the build dependencies do not come with the clone.
 
@@ -139,6 +142,7 @@ run it after every `stg new`, `stg refresh`, rebase or other stack change. never
 | --- | --- |
 | writes | `patches/entiny/<name>.patch` for `entiny__<name>`, and `series` in stack order |
 | checks | applies the new patches to the base in a temporary index and compares the tree with the stack. on a mismatch nothing is written |
+| writes | `patches/lib_ui/lib_ui.patch`, the uncommitted diff of the `worktree/Telegram/lib_ui` submodule, checked against a temporary index. stack patches cannot hold submodule content |
 | removes | `.patch` files that are no longer in the stack |
 | refuses | unapplied patches, commits above the base that are not patches |
 | leaves out | uncommitted changes in `worktree/`, it warns about them |

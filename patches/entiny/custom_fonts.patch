@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Oleksii Kulinich <entaytion@gmail.com>
+Date: Mon, 21 Dec 2026 15:35:33 +0200
+Subject: apply the configured custom app font before the style fonts start
+
+---
+ Telegram/SourceFiles/core/application.cpp | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/Telegram/SourceFiles/core/application.cpp b/Telegram/SourceFiles/core/application.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/core/application.cpp
++++ b/Telegram/SourceFiles/core/application.cpp
+@@ -40,6 +40,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "base/platform/base_platform_info.h"
+ #include "base/platform/base_platform_process.h"
+ #include "entiny/crash/entiny_crash.h"
++#include "entiny/fonts/entiny_fonts.h"
+ #include "platform/platform_specific.h"
+ #include "platform/platform_integration.h"
+ #include "history/history.h"
+@@ -336,6 +337,7 @@ void Application::run() {
+ 		font.setFamily(families.front());
+ 		QGuiApplication::setFont(font);
+ 	}
++	::Entiny::Fonts::ApplyStartupFonts();
+ 	style::internal::StartFonts();
+ 
+ 	Test::ApplyStartupOverrides();

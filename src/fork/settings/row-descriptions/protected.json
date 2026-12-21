@@ -1,0 +1,77 @@
+{
+	"entiny/show-sensitive": {
+		"en": "Display sensitive media without the blur cover.",
+		"uk": "Показує чутливі медіа одразу, без розмиття.",
+		"ru": "Показывает деликатные медиа сразу, без размытия."
+	},
+	"entiny/protected-copy": {
+		"en": "Allow copying text and saving media in chats where saving content is restricted.",
+		"uk": "Дозволяє копіювати текст і зберігати медіа в чатах із забороною збереження.",
+		"ru": "Разрешает копировать текст и сохранять медиа в чатах с запретом сохранения."
+	},
+	"entiny/protected-forward": {
+		"en": "Forward text from protected chats as a new message to another chat.",
+		"uk": "Пересилає текст із захищених чатів як нове повідомлення до іншого чату.",
+		"ru": "Пересылает текст из защищённых чатов как новое сообщение в другой чат."
+	},
+	"entiny/bypass-gif-restrictions": {
+		"en": "Send a cached GIF as a regular video when a group restricts GIFs.",
+		"uk": "Надсилає кешований GIF як звичайне відео, коли група забороняє GIF.",
+		"ru": "Отправляет кэшированный GIF как обычное видео, когда группа запрещает GIF."
+	},
+	"entiny/protected-screenshots": {
+		"en": "Allow taking screenshots while viewing protected media in the media viewer.",
+		"uk": "Дозволяє робити знімки екрана під час перегляду захищених медіа.",
+		"ru": "Разрешает делать скриншоты при просмотре защищённых медиа."
+	},
+	"entiny/save-any-story": {
+		"en": "Allows saving any story without Premium requirements or author restrictions.",
+		"uk": "Дозволяє зберігати будь-які історії без вимог Premium та обмежень автора.",
+		"ru": "Позволяет сохранять любые истории без Premium и ограничений автора."
+	},
+	"entiny/quote-protected": {
+		"en": "Insert a protected message as a blockquote with the chat name in another chat's input field.",
+		"uk": "Вставляє захищене повідомлення як цитату з назвою чату в поле вводу іншого чату.",
+		"ru": "Вставляет защищённое сообщение как цитату с названием чата в поле ввода другого чата."
+	},
+	"entiny/save-user-info": {
+		"en": "Keeps phone country and a log of name, username, bio and photo changes after the server stops returning them.",
+		"uk": "Зберігає країну телефону та журнал змін імені, юзернейму, біо й фото, коли сервер перестає їх надсилати.",
+		"ru": "Сохраняет страну телефона и журнал смены имени, юзернейма, био и фото, когда сервер перестаёт их присылать."
+	},
+	"entiny/remember-last-seen": {
+		"en": "When Telegram shows an approximate status, show the last exact time saved on this device. It may be outdated.",
+		"uk": "Якщо Telegram показує приблизний статус, показувати останній точний час, збережений на пристрої. Він може бути застарілим.",
+		"ru": "Если Telegram показывает примерный статус, показывать последнее точное время, сохранённое на устройстве. Оно может устареть."
+	},
+	"entiny/local-premium": {
+		"en": "Unlocks client-side Premium perks, but server-side ones (uploads, cloud limits) still need an official subscription.",
+		"uk": "Розблоковує клієнтські функції Premium, але серверні (завантаження, ліміти хмари) все одно потребують підписки.",
+		"ru": "Открывает клиентские возможности Premium; серверные (загрузка, лимиты облака) по-прежнему требуют подписки."
+	},
+	"entiny/local-custom-emoji": {
+		"en": "Sends Premium emoji as hidden links so other clients can still show them. Pair with Local Telegram Premium.",
+		"uk": "Надсилає Premium-емодзі як приховані посилання, щоб інші клієнти теж їх показували. Вмикайте разом із локальним Premium.",
+		"ru": "Отправляет Premium-эмодзи как скрытые ссылки, чтобы другие клиенты тоже могли их показывать. Используйте вместе с локальным Premium."
+	},
+	"entiny/local-reactions": {
+		"en": "Lets you put up to 3 reactions on a message without Premium. Extra ones are kept on this device and nobody else sees them.",
+		"uk": "Дає змогу ставити до 3 реакцій без Premium. Додаткові зберігаються на цьому пристрої, і ніхто інший їх не бачить.",
+		"ru": "Позволяет ставить до 3 реакций без Premium. Дополнительные хранятся на этом устройстве, и никто другой их не видит."
+	},
+	"entiny/unlimited-favorite-stickers": {
+		"en": "Removes the local cap on favorite stickers and GIFs; extra items stay on this device.",
+		"uk": "Прибирає локальний ліміт улюблених наліпок і GIF; додаткові зберігаються на цьому пристрої.",
+		"ru": "Убирает локальный лимит избранных стикеров и GIF; дополнительные хранятся на этом устройстве."
+	},
+	"entiny/hide-ads": {
+		"en": "Hides sponsored ads in channels and prevents loading promotional messages.",
+		"uk": "Приховує рекламні повідомлення в каналах і не завантажує промо-дописи.",
+		"ru": "Скрывает рекламные сообщения в каналах и не загружает промо-посты."
+	},
+	"entiny/hide-proxy-sponsor": {
+		"en": "Blocks the promoted chat or channel some MTProto proxies pin to the top of your chat list.",
+		"uk": "Блокує рекламний чат або канал, який деякі MTProto-проксі закріплюють вгорі списку чатів.",
+		"ru": "Блокирует рекламный чат или канал, который некоторые MTProto-прокси закрепляют вверху списка чатов."
+	}
+}

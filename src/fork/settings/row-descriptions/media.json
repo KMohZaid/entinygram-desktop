@@ -1,0 +1,92 @@
+{
+	"entiny/send-photo-as-sticker-enabled": {
+		"en": "Adds an option in the attachment dialog to send a single unedited photo as a WebP sticker.",
+		"uk": "Додає в діалог вкладень можливість надіслати одне невідредаговане фото як WebP-наліпку.",
+		"ru": "Добавляет в окно вложений возможность отправить одно необработанное фото как WebP-стикер."
+	},
+	"entiny/disable-round-mirror": {
+		"en": "Turns off horizontal mirroring in round video previews and recordings.",
+		"uk": "Вимикає дзеркальне відображення під час попереднього перегляду та запису кружечків.",
+		"ru": "Отключает зеркальное отображение при предпросмотре и записи видеосообщений."
+	},
+	"entiny/rounded-stickers": {
+		"en": "Rounds the corners of regular image stickers in chats.",
+		"uk": "Заокруглює кути звичайних наліпок у чатах.",
+		"ru": "Скругляет углы обычных стикеров в чатах."
+	},
+	"entiny/small-gifs": {
+		"en": "Displays GIF previews at a more compact size in chats.",
+		"uk": "Показує GIF у чатах компактнішого розміру.",
+		"ru": "Показывает GIF в чатах более компактного размера."
+	},
+	"entiny/fast-file-upload": {
+		"en": "Uses a larger upload window to speed up sending files.",
+		"uk": "Використовує більше вікно вивантаження для швидшої відправки файлів.",
+		"ru": "Использует увеличенное окно загрузки для более быстрой отправки файлов."
+	},
+	"entiny/voice-enhance": {
+		"en": "Applies adaptive gain to boost quiet voice messages while recording.",
+		"uk": "Застосовує адаптивне підсилення, щоб зробити тихий голос гучнішим під час запису.",
+		"ru": "Применяет адаптивное усиление, чтобы сделать тихий голос громче при записи."
+	},
+	"entiny/keep-screen-on-recording": {
+		"en": "Prevents the screen from turning off while recording a voice or round video message.",
+		"uk": "Не дає екрану вимикатися під час запису голосового чи відеоповідомлення.",
+		"ru": "Не даёт экрану выключаться во время записи голосового или видеосообщения."
+	},
+	"entiny/music-sleep-timer": {
+		"en": "Pause playback after 15, 30 or 60 minutes, or stop after the current track, from the player menu.",
+		"uk": "Ставить відтворення на паузу через 15, 30 чи 60 хвилин або після поточного треку з меню програвача.",
+		"ru": "Ставит воспроизведение на паузу через 15, 30 или 60 минут либо после текущего трека из меню плеера."
+	},
+	"entiny/short-media-position": {
+		"en": "Saves where you stopped in audio and video files longer than 10 seconds.",
+		"uk": "Зберігає місце зупинки в аудіо- та відеофайлах тривалістю від 10 секунд.",
+		"ru": "Сохраняет место остановки в аудио- и видеофайлах длительностью от 10 секунд."
+	},
+	"entiny/chats-stop-autoplay": {
+		"en": "Stops playback at the end of a track or voice message instead of starting the next one.",
+		"uk": "Зупиняє відтворення після завершення треку чи голосового замість запуску наступного.",
+		"ru": "Останавливает воспроизведение по окончании трека или голосового вместо запуска следующего."
+	},
+	"entiny/stop-voice-autoplay-next": {
+		"en": "Stop after a voice or round video message finishes instead of playing the next one.",
+		"uk": "Зупинятися після завершення голосового чи відеоповідомлення замість відтворення наступного.",
+		"ru": "Останавливаться после голосового или видеосообщения вместо воспроизведения следующего."
+	},
+	"entiny/stop-song-autoplay-next": {
+		"en": "Stop when a music track ends instead of starting the next one.",
+		"uk": "Зупинятися після завершення треку замість запуску наступного.",
+		"ru": "Останавливаться после окончания трека вместо запуска следующего."
+	},
+	"entiny/save-selected-media": {
+		"en": "Adds a save button when selecting files in shared media and search; missing files download automatically.",
+		"uk": "Додає кнопку збереження при виділенні файлів у спільних медіа й пошуку; відсутні файли завантажуються автоматично.",
+		"ru": "Добавляет кнопку сохранения при выборе файлов в общих медиа и поиске; недостающие файлы скачиваются автоматически."
+	},
+	"entiny/transfer-progress-text": {
+		"en": "Show the percentage and downloaded/total size on the transfer circle for photos, videos and GIFs.",
+		"uk": "Показує відсоток і переданий/загальний розмір на індикаторі завантаження фото, відео та GIF.",
+		"ru": "Показывает процент и переданный/общий размер на индикаторе загрузки фото, видео и GIF."
+	},
+	"entiny/saved-media-date": {
+		"en": "Saved photos, videos and files include the date and time the message was sent in their file names.",
+		"uk": "Збережені фото, відео й файли отримують дату та час надсилання повідомлення в назві файлу.",
+		"ru": "Сохранённые фото, видео и файлы получают дату и время отправки сообщения в имени файла."
+	},
+	"entiny/sticker-pack-zip": {
+		"en": "Adds an option in sticker pack previews to download the entire pack as a ZIP archive.",
+		"uk": "Додає у перегляд набору наліпок кнопку завантаження всього паку як ZIP-архіву.",
+		"ru": "Добавляет в просмотр набора стикеров кнопку скачивания всего набора как ZIP-архива."
+	},
+	"entiny/save-stickers": {
+		"en": "Adds a Save item to the right-click menu of stickers in the sticker panel.",
+		"uk": "Додає пункт збереження до контекстного меню наліпок у панелі наліпок.",
+		"ru": "Добавляет пункт сохранения в контекстное меню стикеров в панели стикеров."
+	},
+	"entiny/unlimited-recent-stickers": {
+		"en": "Shows all recent stickers returned by Telegram instead of capping the list.",
+		"uk": "Показує всі недавні наліпки від Telegram без обмеження довжини списку.",
+		"ru": "Показывает все недавние стикеры от Telegram без ограничения длины списка."
+	}
+}

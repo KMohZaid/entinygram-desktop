@@ -1,0 +1,157 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Oleksii Kulinich <entaytion@gmail.com>
+Date: Mon, 21 Dec 2026 15:36:51 +0200
+Subject: hide messages of shadow banned peers, skip their notifications and add menu actions to ban and restore them
+
+---
+ Telegram/SourceFiles/data/data_session.cpp      | 17 +++++++++++++++++
+ .../history/history_inner_widget.cpp            |  5 +++++
+ .../history/view/history_view_context_menu.cpp  |  5 +++++
+ .../history/view/history_view_element.cpp       |  4 +++-
+ .../window/notifications_manager.cpp            |  2 ++
+ .../SourceFiles/window/window_peer_menu.cpp     |  2 ++
+ 6 files changed, 34 insertions(+), 1 deletion(-)
+
+diff --git a/Telegram/SourceFiles/data/data_session.cpp b/Telegram/SourceFiles/data/data_session.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/data/data_session.cpp
++++ b/Telegram/SourceFiles/data/data_session.cpp
+@@ -10,6 +10,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ 
+ #include "entiny/config/entiny_config.h"
+ #include "entiny/chats/entiny_local_hide.h"
++#include "entiny/privacy/entiny_shadow_ban.h"
+ #include "entiny/deleted/entiny_deleted.h"
+ #include "entiny/deleted/entiny_archive.h"
+ #include "main/main_session.h"
+@@ -493,6 +494,22 @@ Session::Session(not_null<Main::Session*> session)
+ 			refreshBlocked(update.peer);
+ 		}
+ 	}, _lifetime);
++	rpl::merge(
++		::Entiny::Config::ShadowBan.changes(),
++		::Entiny::ShadowBan::Changes(session)
++	) | rpl::on_next([=] {
++		auto refresh = std::vector<not_null<const HistoryItem*>>();
++		for (const auto &[item, views] : _views) {
++			const auto peer = item->history()->peer;
++			if (peer->isChat() || peer->isMegagroup()) {
++				refresh.push_back(item);
++			}
++		}
++		for (const auto &item : refresh) {
++			requestItemViewRefresh(item);
++		}
++		sendHistoryChangeNotifications();
++	}, _lifetime);
+ 
+ 	::Entiny::Config::HideReactions.changes(
+ 	) | rpl::on_next([=] {
+diff --git a/Telegram/SourceFiles/history/history_inner_widget.cpp b/Telegram/SourceFiles/history/history_inner_widget.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/history/history_inner_widget.cpp
++++ b/Telegram/SourceFiles/history/history_inner_widget.cpp
+@@ -17,6 +17,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "core/phone_click_handler.h"
+ #include "data/data_chat_participant_status.h"
+ #include "entiny/chats/entiny_local_hide.h"
++#include "entiny/privacy/entiny_shadow_ban.h"
+ #include "entiny/chats/entiny_message_details.h"
+ #include "entiny/edits/entiny_edits.h"
+ #include "entiny/edits/entiny_local_edit.h"
+@@ -3937,6 +3938,10 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
+ 			_menu.get(),
+ 			_controller,
+ 			_dragStateItem);
++		::Entiny::ShadowBan::AddMessageAction(
++			_menu.get(),
++			_controller,
++			_dragStateItem);
+ 	}
+ 
+ 	if (isUponSelected != 2 && isUponSelected != -2) {
+diff --git a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
++++ b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
+@@ -21,6 +21,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "base/qt/qt_key_modifiers.h"
+ #include "base/unixtime.h"
+ #include "entiny/chats/entiny_local_hide.h"
++#include "entiny/privacy/entiny_shadow_ban.h"
+ #include "entiny/chats/entiny_message_details.h"
+ #include "entiny/config/entiny_config.h"
+ #include "entiny/edits/entiny_edits.h"
+@@ -1984,6 +1985,10 @@ void FillContextMenuItems(
+ 			result,
+ 			list->controller(),
+ 			request.item);
++		::Entiny::ShadowBan::AddMessageAction(
++			result,
++			list->controller(),
++			request.item);
+ 	}
+ 
+ 	if (request.selectedItems.empty()) {
+diff --git a/Telegram/SourceFiles/history/view/history_view_element.cpp b/Telegram/SourceFiles/history/view/history_view_element.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/history/view/history_view_element.cpp
++++ b/Telegram/SourceFiles/history/view/history_view_element.cpp
+@@ -15,6 +15,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "api/api_transcribes.h"
+ #include "entiny/chats/entiny_chats.h"
+ #include "entiny/chats/entiny_local_hide.h"
++#include "entiny/privacy/entiny_shadow_ban.h"
+ #include "entiny/gifts/entiny_gifts.h"
+ #include "entiny/spoilers/entiny_spoilers.h"
+ #include "history/view/history_view_service_message.h"
+@@ -1650,7 +1651,8 @@ bool Element::isHiddenByGroup() const {
+ bool Element::isHidden() const {
+ 	return isHiddenByGroup()
+ 		|| ::Entiny::LocalHide::IsHidden(data())
+-		|| ::Entiny::LocalHide::IsBlockedInGroup(data());
++		|| ::Entiny::LocalHide::IsBlockedInGroup(data())
++		|| ::Entiny::ShadowBan::IsHidden(data());
+ }
+ 
+ void Element::overrideMedia(std::unique_ptr<Media> media) {
+diff --git a/Telegram/SourceFiles/window/notifications_manager.cpp b/Telegram/SourceFiles/window/notifications_manager.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/window/notifications_manager.cpp
++++ b/Telegram/SourceFiles/window/notifications_manager.cpp
+@@ -31,6 +31,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "data/data_document.h"
+ #include "data/data_poll.h"
+ #include "entiny/config/entiny_config.h"
++#include "entiny/privacy/entiny_shadow_ban.h"
+ #include "base/unixtime.h"
+ #include "window/window_controller.h"
+ #include "window/window_session_controller.h"
+@@ -325,6 +326,7 @@ System::SkipState System::skipNotification(
+ 	const auto thread = item->maybeNotificationThread();
+ 	if (!thread
+ 		|| !thread->currentNotification()
++		|| ::Entiny::ShadowBan::ShouldSkipNotification(notification)
+ 		|| (messageType && item->skipNotification())
+ 		|| (type == Data::ItemNotificationType::Reaction
+ 			&& skipSentNotification(item, _sentReactionNotifications))
+diff --git a/Telegram/SourceFiles/window/window_peer_menu.cpp b/Telegram/SourceFiles/window/window_peer_menu.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/window/window_peer_menu.cpp
++++ b/Telegram/SourceFiles/window/window_peer_menu.cpp
+@@ -20,6 +20,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "entiny/ghost/entiny_ghost.h"
+ #include "entiny/ghost/entiny_typing_spoof.h"
+ #include "entiny/menu/entiny_menu_order.h"
++#include "entiny/privacy/entiny_shadow_ban.h"
+ #include <algorithm>
+ #include "menu/menu_check_item.h"
+ #include "menu/menu_mark_as_read.h"
+@@ -2094,6 +2095,7 @@ void Filler::fillProfileActions() {
+ 	::Entiny::ContactChanges::AddAction(_controller, _peer, _addAction);
+ 	::Entiny::ContactPresence::AddAction(_controller, _peer, _addAction);
+ 	::Entiny::Ghost::AddOverridesAction(_peer, _addAction);
++	::Entiny::ShadowBan::AddProfileAction(_controller, _peer, _addAction);
+ 	addTTLSubmenu(true);
+ 	addSupportInfo();
+ 	addNewContact();
