@@ -150,8 +150,9 @@ prepare() {
   GIT_CEILING_DIRECTORIES="$srcdir/tdesktop-${_upstream_ver}-full/Telegram" \
     git -C Telegram/lib_ui apply --whitespace=nowarn "${_entiny_root}/patches/lib_ui/lib_ui.patch"
 
-  ln -sfn "${_entiny_root}/src/fork" Telegram/SourceFiles/entiny
-  ln -sfn "${_entiny_root}/src/res/brand/assets" Telegram/Resources/entiny
+  rm -rf Telegram/SourceFiles/entiny Telegram/Resources/entiny
+  cp -r "${_entiny_root}/src/fork" Telegram/SourceFiles/entiny
+  cp -r "${_entiny_root}/src/res/brand/assets" Telegram/Resources/entiny
   ln -sfn "${_entiny_root}/changelogs" "$srcdir/changelogs"
 }
 
