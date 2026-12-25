@@ -130,7 +130,9 @@ jobs:
             /tmp/arch-cache/sources
           key: arch-build-${{ hashFiles('upstream-commit', 'packaging/arch/PKGBUILD') }}-${{ github.sha }}
 
-      - name: Prepare release assets and checksums
+      - name: Prepare release assets, signatures, and checksums
+        env:
+          ARCH_GPG_PRIVATE_KEY: ${{ secrets.ARCH_GPG_PRIVATE_KEY }}
         run: |
           cd "$GITHUB_WORKSPACE/dist"
           pkg_file="$(ls -1 entinygram-desktop-*.pkg.tar.zst | head -n 1)"
@@ -139,6 +141,20 @@ jobs:
             exit 1
           fi
           cp "${pkg_file}" entinygram-desktop-x86_64.pkg.tar.zst
+          cp "$GITHUB_WORKSPACE/packaging/arch/entinygram-arch.gpg" entinygram-arch.gpg
+
+          if [[ -n "${ARCH_GPG_PRIVATE_KEY}" ]]; then
+            GPG_TMP="$(mktemp -d)"
+            chmod 700 "$GPG_TMP"
+            trap 'rm -rf "$GPG_TMP"' EXIT
+            export GNUPGHOME="$GPG_TMP"
+            printf '%s\n' "$ARCH_GPG_PRIVATE_KEY" | gpg --batch --import
+            gpg --batch --yes --detach-sign "${pkg_file}"
+            gpg --batch --yes --detach-sign entinygram-desktop-x86_64.pkg.tar.zst
+            gpg --batch --verify "${pkg_file}.sig" "${pkg_file}"
+            gpg --batch --verify entinygram-desktop-x86_64.pkg.tar.zst.sig entinygram-desktop-x86_64.pkg.tar.zst
+          fi
+
           sha256sum "${pkg_file}" entinygram-desktop-x86_64.pkg.tar.zst > SHA256SUMS.txt
           ls -lh
           cat SHA256SUMS.txt
@@ -149,6 +165,8 @@ jobs:
           name: entinygram-desktop-arch-x86_64
           path: |
             dist/entinygram-desktop-*.pkg.tar.zst
+            dist/entinygram-desktop-*.pkg.tar.zst.sig
+            dist/entinygram-arch.gpg
             dist/SHA256SUMS.txt
           retention-days: 30
 
@@ -162,15 +180,23 @@ jobs:
           body: |
             Native Arch Linux `x86_64` package built from commit `${{ github.sha }}`.
 
-            ### Quick install on Arch Linux
+            ### Quick install on Arch Linux (direct `pacman -U`)
+            Trust the signing key once:
+            ```bash
+            curl -fsSL https://github.com/${{ github.repository }}/releases/download/${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.release_tag || 'arch-latest' }}/entinygram-arch.gpg | sudo pacman-key --add -
+            sudo pacman-key --lsign-key 4E013D813C8DE8F971AD68C80A996AAC94D4ECBE
+            ```
+            Then install or update with:
             ```bash
             sudo pacman -U https://github.com/${{ github.repository }}/releases/download/${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.release_tag || 'arch-latest' }}/entinygram-desktop-x86_64.pkg.tar.zst
             ```
 
-            Or with SHA-256 verification:
+            Or without GPG setup (SHA-256 verified local install):
             ```bash
             bash <(curl -fsSL https://raw.githubusercontent.com/${{ github.repository }}/linux-support/packaging/arch/install-bin.sh)
             ```
           files: |
             dist/entinygram-desktop-*.pkg.tar.zst
+            dist/entinygram-desktop-*.pkg.tar.zst.sig
+            dist/entinygram-arch.gpg
             dist/SHA256SUMS.txt

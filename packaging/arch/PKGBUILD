@@ -2,7 +2,7 @@
 
 pkgname=entinygram-desktop
 pkgver=7.4.6
-pkgrel=1
+pkgrel=2
 _upstream_ver=7.4.6
 _td_commit=c15d3f5a5de6e3ba5839822c451152e5e18bb700
 _tg_owt_commit=a9d098a8f126dff818889d56f4241d7d2aaac9c1

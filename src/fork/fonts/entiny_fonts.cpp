@@ -3,6 +3,7 @@
 #include "entiny/config/entiny_config.h"
 #include "logs.h"
 #include "ui/style/style_core_font.h"
+#include "ui/text/text_shaper.h"
 
 #include <QtCore/QByteArray>
 #include <QtCore/QFileInfo>
@@ -110,7 +111,13 @@ std::optional<FontInfo> ActiveMono;
 	if (!fi.exists() || !fi.isFile()) {
 		return std::nullopt;
 	}
-	const auto id = QFontDatabase::addApplicationFont(fi.absoluteFilePath());
+	const auto fontPath = keepLoaded
+		? Ui::Text::FontPath(fi.absoluteFilePath())
+		: fi.absoluteFilePath();
+	if (fontPath.isEmpty()) {
+		return std::nullopt;
+	}
+	const auto id = QFontDatabase::addApplicationFont(fontPath);
 	if (id < 0) {
 		return std::nullopt;
 	}

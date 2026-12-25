@@ -25,9 +25,11 @@ note: the optional crash report window and automatic restart after a crash are c
 bash <(curl -fsSL https://raw.githubusercontent.com/KMohZaid/entinygram-desktop/linux-support/packaging/arch/install-bin.sh)
 ```
 
-or install directly with `pacman -U`:
+or install directly with `pacman -U` (trust the signing key once first):
 
 ```bash
+curl -fsSL https://github.com/KMohZaid/entinygram-desktop/releases/download/arch-latest/entinygram-arch.gpg | sudo pacman-key --add -
+sudo pacman-key --lsign-key 4E013D813C8DE8F971AD68C80A996AAC94D4ECBE
 sudo pacman -U https://github.com/KMohZaid/entinygram-desktop/releases/download/arch-latest/entinygram-desktop-x86_64.pkg.tar.zst
 ```
 
