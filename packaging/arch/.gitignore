@@ -6,5 +6,5 @@ pkg/
 td/
 tg_owt/
 libyuv/
-sframe/
+crc32c/
 wallet-engine*/

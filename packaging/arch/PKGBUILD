@@ -5,7 +5,7 @@ pkgver=7.4.6
 pkgrel=1
 _upstream_ver=7.4.6
 _td_commit=c15d3f5a5de6e3ba5839822c451152e5e18bb700
-_tg_owt_commit=a9aea5d1b0bb02a9646941906d671186e9b8bace
+_tg_owt_commit=a9d098a8f126dff818889d56f4241d7d2aaac9c1
 _wallet_engine_ver=0.0.7
 _patches_commit=8a28b8433af70771c3d101c776ad837a94bd47ec
 pkgdesc='Independent power-user fork of Telegram Desktop'
@@ -99,7 +99,7 @@ source=(
   "git+https://github.com/tdlib/td.git#commit=${_td_commit}"
   "git+https://github.com/desktop-app/tg_owt.git#commit=${_tg_owt_commit}"
   "git+https://gitlab.com/chromiumsrc/libyuv.git"
-  "git+https://github.com/cisco/sframe.git"
+  "git+https://github.com/google/crc32c.git"
   "wallet-engine-${_wallet_engine_ver}.tar.gz::https://github.com/i582/wallet-engine/archive/refs/tags/v${_wallet_engine_ver}.tar.gz"
   "wallet-engine-${_patches_commit}.patch::https://raw.githubusercontent.com/desktop-app/patches/${_patches_commit}/wallet-engine.patch"
 )
@@ -134,7 +134,7 @@ prepare() {
   git rm -f --ignore-unmatch src/third_party/{abseil-cpp,libsrtp}
   git submodule init
   git submodule set-url src/third_party/libyuv "$srcdir/libyuv"
-  git submodule set-url src/third_party/sframe/src "$srcdir/sframe"
+  git submodule set-url src/third_party/crc32c/src "$srcdir/crc32c"
   git -c protocol.file.allow=always submodule update
 
   cd "$srcdir/wallet-engine-${_wallet_engine_ver}"
