@@ -14,6 +14,8 @@ on:
         default: 'arch-latest'
         type: string
   push:
+    branches:
+      - 'linux-support'
     tags:
       - 'v*'
 
@@ -139,10 +141,10 @@ jobs:
           retention-days: 30
 
       - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true)
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true) || github.ref == 'refs/heads/linux-support'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.release_tag }}
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.release_tag || 'arch-latest' }}
           name: ${{ startsWith(github.ref, 'refs/tags/') && format('entinyGram Desktop {0}', github.ref_name) || 'entinyGram Desktop (Arch Linux latest)' }}
           prerelease: ${{ !startsWith(github.ref, 'refs/tags/') }}
           body: |
@@ -150,7 +152,7 @@ jobs:
 
             ### Quick install on Arch Linux
             ```bash
-            sudo pacman -U https://github.com/${{ github.repository }}/releases/download/${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.release_tag }}/entinygram-desktop-x86_64.pkg.tar.zst
+            sudo pacman -U https://github.com/${{ github.repository }}/releases/download/${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.release_tag || 'arch-latest' }}/entinygram-desktop-x86_64.pkg.tar.zst
             ```
 
             Or with SHA-256 verification:
