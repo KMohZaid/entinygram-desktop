@@ -1,7 +1,7 @@
 #pragma once
 
 #include "base/basic_types.h"
-#include "QtCore/QStringList"
+#include <QtCore/QStringList>
 
 #include <rpl/producer.h>
 

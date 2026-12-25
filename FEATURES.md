@@ -4,6 +4,7 @@ open **settings → entinyGram** to find the fork’s controls. see the [readme]
 
 ## entinyGram additions
 
+- native Linux desktop integration with its own app ID (`dev.entaytion.entinygram`), icons, global menu branding and isolated data directory (`~/.local/share/entinyGram/`), co-installable alongside official Telegram Desktop
 - remove location, camera and date tags from outgoing jpeg, png, webp, mp4 and mov copies, including documents, off by default
 - merge consecutive text messages within two minutes or choose send separately from the send menu, off by default
 - review offline scan findings before saving local script packages and explicitly accept high risks. Desktop plugins are off by default and scripts never run in the app

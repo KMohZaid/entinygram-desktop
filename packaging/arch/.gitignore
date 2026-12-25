@@ -1,0 +1,10 @@
+src/
+pkg/
+*.tar.*
+*.pkg.tar.*
+*.patch
+td/
+tg_owt/
+libyuv/
+sframe/
+wallet-engine*/

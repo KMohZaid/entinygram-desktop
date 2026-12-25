@@ -1,0 +1,369 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: KMohZaid <68484509+KMohZaid@users.noreply.github.com>
+Date: Fri, 25 Dec 2026 02:22:17 +0000
+Subject: add linux desktop integration, app id, icons, and isolated data directory
+
+---
+ Telegram/CMakeLists.txt                       | 46 +++++++--------
+ .../icons/tray_monochrome_attention.svg       |  8 +--
+ .../Resources/icons/tray_monochrome_mute.svg  |  8 +--
+ Telegram/Resources/qrc/telegram/telegram.qrc  |  2 +-
+ Telegram/SourceFiles/core/launcher.cpp        |  4 ++
+ .../platform/linux/main_window_linux.cpp      |  4 +-
+ .../platform/linux/specific_linux.cpp         | 30 +++-------
+ Telegram/cmake/telegram_widget_helper.cmake   |  4 +-
+ lib/xdg/dev.entaytion.entinygram.desktop      | 22 +++++++
+ lib/xdg/dev.entaytion.entinygram.metainfo.xml | 57 +++++++++++++++++++
+ lib/xdg/dev.entaytion.entinygram.service      |  3 +
+ 11 files changed, 123 insertions(+), 65 deletions(-)
+ create mode 100644 lib/xdg/dev.entaytion.entinygram.desktop
+ create mode 100644 lib/xdg/dev.entaytion.entinygram.metainfo.xml
+ create mode 100644 lib/xdg/dev.entaytion.entinygram.service
+
+diff --git a/Telegram/CMakeLists.txt b/Telegram/CMakeLists.txt
+index 0000000..0000000 100644
+--- a/Telegram/CMakeLists.txt
++++ b/Telegram/CMakeLists.txt
+@@ -3451,28 +3451,28 @@ endif()
+ 
+ if (LINUX AND DESKTOP_APP_USE_PACKAGED)
+     include(GNUInstallDirs)
+-    configure_file("../lib/xdg/org.telegram.desktop.service" "${CMAKE_CURRENT_BINARY_DIR}/org.telegram.desktop.service" @ONLY)
+-    configure_file("../lib/xdg/org.telegram.desktop.metainfo.xml" "${CMAKE_CURRENT_BINARY_DIR}/org.telegram.desktop.metainfo.xml" @ONLY)
+-    generate_appstream_changelog(Telegram "${CMAKE_SOURCE_DIR}/changelog.txt" "${CMAKE_CURRENT_BINARY_DIR}/org.telegram.desktop.metainfo.xml")
++    configure_file("../lib/xdg/dev.entaytion.entinygram.service" "${CMAKE_CURRENT_BINARY_DIR}/dev.entaytion.entinygram.service" @ONLY)
++    configure_file("../lib/xdg/dev.entaytion.entinygram.metainfo.xml" "${CMAKE_CURRENT_BINARY_DIR}/dev.entaytion.entinygram.metainfo.xml" @ONLY)
++    generate_appstream_changelog(Telegram "${CMAKE_SOURCE_DIR}/changelog.txt" "${CMAKE_CURRENT_BINARY_DIR}/dev.entaytion.entinygram.metainfo.xml")
+     install(TARGETS Telegram RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" BUNDLE DESTINATION "${CMAKE_INSTALL_BINDIR}")
+-    install(FILES "Resources/art/icon16.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/16x16/apps" RENAME "org.telegram.desktop.png")
+-    install(FILES "Resources/art/icon16@2x.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/16x16@2/apps" RENAME "org.telegram.desktop.png")
+-    install(FILES "Resources/art/icon32.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/32x32/apps" RENAME "org.telegram.desktop.png")
+-    install(FILES "Resources/art/icon32@2x.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/32x32@2/apps" RENAME "org.telegram.desktop.png")
+-    install(FILES "Resources/art/icon48.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/48x48/apps" RENAME "org.telegram.desktop.png")
+-    install(FILES "Resources/art/icon48@2x.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/48x48@2/apps" RENAME "org.telegram.desktop.png")
+-    install(FILES "Resources/art/icon64.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps" RENAME "org.telegram.desktop.png")
+-    install(FILES "Resources/art/icon64@2x.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64@2/apps" RENAME "org.telegram.desktop.png")
+-    install(FILES "Resources/art/icon128.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/128x128/apps" RENAME "org.telegram.desktop.png")
+-    install(FILES "Resources/art/icon128@2x.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/128x128@2/apps" RENAME "org.telegram.desktop.png")
+-    install(FILES "Resources/art/icon256.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/256x256/apps" RENAME "org.telegram.desktop.png")
+-    install(FILES "Resources/art/icon256@2x.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/256x256@2/apps" RENAME "org.telegram.desktop.png")
+-    install(FILES "Resources/art/icon512.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/512x512/apps" RENAME "org.telegram.desktop.png")
+-    install(FILES "Resources/art/icon512@2x.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/512x512@2/apps" RENAME "org.telegram.desktop.png")
+-    install(FILES "Resources/icons/tray_monochrome.svg" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/symbolic/apps" RENAME "org.telegram.desktop-symbolic.svg")
+-    install(FILES "Resources/icons/tray_monochrome_attention.svg" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/symbolic/apps" RENAME "org.telegram.desktop-attention-symbolic.svg")
+-    install(FILES "Resources/icons/tray_monochrome_mute.svg" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/symbolic/apps" RENAME "org.telegram.desktop-mute-symbolic.svg")
+-    install(FILES "../lib/xdg/org.telegram.desktop.desktop" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/applications")
+-    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.telegram.desktop.service" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/dbus-1/services")
+-    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.telegram.desktop.metainfo.xml" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/metainfo")
++    install(FILES "Resources/entiny/icon16.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/16x16/apps" RENAME "dev.entaytion.entinygram.png")
++    install(FILES "Resources/entiny/icon16@2x.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/16x16@2/apps" RENAME "dev.entaytion.entinygram.png")
++    install(FILES "Resources/entiny/icon32.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/32x32/apps" RENAME "dev.entaytion.entinygram.png")
++    install(FILES "Resources/entiny/icon32@2x.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/32x32@2/apps" RENAME "dev.entaytion.entinygram.png")
++    install(FILES "Resources/entiny/icon48.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/48x48/apps" RENAME "dev.entaytion.entinygram.png")
++    install(FILES "Resources/entiny/icon48@2x.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/48x48@2/apps" RENAME "dev.entaytion.entinygram.png")
++    install(FILES "Resources/entiny/icon64.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps" RENAME "dev.entaytion.entinygram.png")
++    install(FILES "Resources/entiny/icon64@2x.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64@2/apps" RENAME "dev.entaytion.entinygram.png")
++    install(FILES "Resources/entiny/icon128.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/128x128/apps" RENAME "dev.entaytion.entinygram.png")
++    install(FILES "Resources/entiny/icon128@2x.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/128x128@2/apps" RENAME "dev.entaytion.entinygram.png")
++    install(FILES "Resources/entiny/icon256.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/256x256/apps" RENAME "dev.entaytion.entinygram.png")
++    install(FILES "Resources/entiny/icon256@2x.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/256x256@2/apps" RENAME "dev.entaytion.entinygram.png")
++    install(FILES "Resources/entiny/icon512.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/512x512/apps" RENAME "dev.entaytion.entinygram.png")
++    install(FILES "Resources/entiny/icon512@2x.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/512x512@2/apps" RENAME "dev.entaytion.entinygram.png")
++    install(FILES "Resources/icons/tray_monochrome.svg" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/symbolic/apps" RENAME "dev.entaytion.entinygram-symbolic.svg")
++    install(FILES "Resources/icons/tray_monochrome_attention.svg" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/symbolic/apps" RENAME "dev.entaytion.entinygram-attention-symbolic.svg")
++    install(FILES "Resources/icons/tray_monochrome_mute.svg" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/symbolic/apps" RENAME "dev.entaytion.entinygram-mute-symbolic.svg")
++    install(FILES "../lib/xdg/dev.entaytion.entinygram.desktop" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/applications")
++    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/dev.entaytion.entinygram.service" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/dbus-1/services")
++    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/dev.entaytion.entinygram.metainfo.xml" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/metainfo")
+ endif()
+diff --git a/Telegram/Resources/icons/tray_monochrome_attention.svg b/Telegram/Resources/icons/tray_monochrome_attention.svg
+index 0000000..0000000 100644
+--- a/Telegram/Resources/icons/tray_monochrome_attention.svg
++++ b/Telegram/Resources/icons/tray_monochrome_attention.svg
+@@ -1,7 +1 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+-    <g id="plane" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+-        <path d="M1.3311718,6.36592184 C5.3576954,4.67244493 8.04267511,3.5560013 9.38611094,3.01659096 C13.2218932,1.47646481 14.0189359,1.2089284 14.5384372,1.2 C14.6526967,1.19815119 14.9081723,1.22548649 15.0736587,1.35511219 C15.2133922,1.4645656 15.2518384,1.61242159 15.2702362,1.71619544 C15.288634,1.81996929 15.3115436,2.05636876 15.2933322,2.24108442 C15.0854698,4.34939964 14.1860526,9.46572464 13.7284802,11.8270738 C13.5348641,12.8262491 13.1536281,13.1612675 12.7845475,13.1940535 C11.9824498,13.265305 11.3733733,12.6823476 10.5965026,12.190753 C9.3808532,11.4215044 8.69408865,10.9426448 7.51409044,10.1920004 C6.15039834,9.32450079 7.03442319,8.84770795 7.81158733,8.06849502 C8.01497489,7.86457129 11.5490353,4.7615061 11.6174372,4.48000946 C11.625992,4.44480359 11.6339313,4.31357282 11.5531696,4.24427815 C11.472408,4.17498349 11.3532107,4.19867957 11.2671947,4.21752527 C11.1452695,4.24423848 9.20325394,5.48334063 5.44114787,7.93483171 C4.88991321,8.30022994 4.39062196,8.47826423 3.94327414,8.46893456 C3.45010907,8.45864936 2.50145729,8.19975808 1.79623221,7.97846422 C0.931244952,7.70703829 0.243770289,7.56353344 0.303633888,7.10256824 C0.334814555,6.86246904 0.677327192,6.61692024 1.3311718,6.36592184 Z" id="Path-3" fill="#FFFFFF"></path>
+-    </g>
+-    <circle class="error" fill="#f23c34" cx="3.9" cy="12.7" r="2.2"/>
+-</svg>
++<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></g><circle class="error" fill="#f23c34" cx="19.5" cy="19.5" r="3.3"/></svg>
+diff --git a/Telegram/Resources/icons/tray_monochrome_mute.svg b/Telegram/Resources/icons/tray_monochrome_mute.svg
+index 0000000..0000000 100644
+--- a/Telegram/Resources/icons/tray_monochrome_mute.svg
++++ b/Telegram/Resources/icons/tray_monochrome_mute.svg
+@@ -1,7 +1 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+-    <g id="plane" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+-        <path d="M1.3311718,6.36592184 C5.3576954,4.67244493 8.04267511,3.5560013 9.38611094,3.01659096 C13.2218932,1.47646481 14.0189359,1.2089284 14.5384372,1.2 C14.6526967,1.19815119 14.9081723,1.22548649 15.0736587,1.35511219 C15.2133922,1.4645656 15.2518384,1.61242159 15.2702362,1.71619544 C15.288634,1.81996929 15.3115436,2.05636876 15.2933322,2.24108442 C15.0854698,4.34939964 14.1860526,9.46572464 13.7284802,11.8270738 C13.5348641,12.8262491 13.1536281,13.1612675 12.7845475,13.1940535 C11.9824498,13.265305 11.3733733,12.6823476 10.5965026,12.190753 C9.3808532,11.4215044 8.69408865,10.9426448 7.51409044,10.1920004 C6.15039834,9.32450079 7.03442319,8.84770795 7.81158733,8.06849502 C8.01497489,7.86457129 11.5490353,4.7615061 11.6174372,4.48000946 C11.625992,4.44480359 11.6339313,4.31357282 11.5531696,4.24427815 C11.472408,4.17498349 11.3532107,4.19867957 11.2671947,4.21752527 C11.1452695,4.24423848 9.20325394,5.48334063 5.44114787,7.93483171 C4.88991321,8.30022994 4.39062196,8.47826423 3.94327414,8.46893456 C3.45010907,8.45864936 2.50145729,8.19975808 1.79623221,7.97846422 C0.931244952,7.70703829 0.243770289,7.56353344 0.303633888,7.10256824 C0.334814555,6.86246904 0.677327192,6.61692024 1.3311718,6.36592184 Z" id="Path-3" fill="#FFFFFF"></path>
+-    </g>
+-    <circle fill="#888888" cx="3.9" cy="12.7" r="2.2"/>
+-</svg>
++<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></g><circle fill="#888888" cx="19.5" cy="19.5" r="3.3"/></svg>
+diff --git a/Telegram/Resources/qrc/telegram/telegram.qrc b/Telegram/Resources/qrc/telegram/telegram.qrc
+index 0000000..0000000 100644
+--- a/Telegram/Resources/qrc/telegram/telegram.qrc
++++ b/Telegram/Resources/qrc/telegram/telegram.qrc
+@@ -101,6 +101,6 @@
+   </qresource>
+   <qresource prefix="/misc">
+     <file alias="default_shortcuts-custom.json">../../default_shortcuts-custom.json</file>
+-    <file alias="org.telegram.desktop.desktop">../../../../lib/xdg/org.telegram.desktop.desktop</file>
++    <file alias="dev.entaytion.entinygram.desktop">../../../../lib/xdg/dev.entaytion.entinygram.desktop</file>
+   </qresource>
+ </RCC>
+diff --git a/Telegram/SourceFiles/core/launcher.cpp b/Telegram/SourceFiles/core/launcher.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/core/launcher.cpp
++++ b/Telegram/SourceFiles/core/launcher.cpp
+@@ -344,7 +344,11 @@ void Launcher::init() {
+ 	prepareSettings();
+ 	initQtMessageLogging();
+ 
++#ifdef Q_OS_LINUX
++	QApplication::setApplicationName(u"entinyGram"_q);
++#else // Q_OS_LINUX
+ 	QApplication::setApplicationName(u"TelegramDesktop"_q);
++#endif // Q_OS_LINUX
+ 
+ #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+ 	// fallback session management is useless for tdesktop since it doesn't have
+diff --git a/Telegram/SourceFiles/platform/linux/main_window_linux.cpp b/Telegram/SourceFiles/platform/linux/main_window_linux.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/platform/linux/main_window_linux.cpp
++++ b/Telegram/SourceFiles/platform/linux/main_window_linux.cpp
+@@ -221,7 +221,7 @@ void MainWindow::createGlobalMenu() {
+ 		});
+ 
+ 	auto quit = file->addAction(
+-		tr::lng_mac_menu_quit_telegram(tr::now, lt_telegram, u"Telegram"_q),
++		tr::lng_mac_menu_quit_telegram(tr::now, lt_telegram, u"entinyGram"_q),
+ 		this,
+ 		[=] { quitFromTray(); },
+ 		QKeySequence::Quit);
+@@ -420,7 +420,7 @@ void MainWindow::createGlobalMenu() {
+ 		tr::lng_mac_menu_about_telegram(
+ 			tr::now,
+ 			lt_telegram,
+-			u"Telegram"_q),
++			u"entinyGram"_q),
+ 		[=] {
+ 			ensureWindowShown();
+ 			controller().show(Box(AboutBox));
+diff --git a/Telegram/SourceFiles/platform/linux/specific_linux.cpp b/Telegram/SourceFiles/platform/linux/specific_linux.cpp
+index 0000000..0000000 100644
+--- a/Telegram/SourceFiles/platform/linux/specific_linux.cpp
++++ b/Telegram/SourceFiles/platform/linux/specific_linux.cpp
+@@ -235,7 +235,7 @@ bool GenerateDesktopFile(
+ 	DEBUG_LOG(("App Info: placing .desktop file to %1").arg(targetPath));
+ 	if (!QDir(targetPath).exists()) QDir().mkpath(targetPath);
+ 
+-	const auto sourceFile = u":/misc/org.telegram.desktop.desktop"_q;
++	const auto sourceFile = u":/misc/dev.entaytion.entinygram.desktop"_q;
+ 	const auto targetFile = targetPath
+ 		+ QGuiApplication::desktopFileName()
+ 		+ u".desktop"_q;
+@@ -352,8 +352,6 @@ bool GenerateDesktopFile(
+ 
+ 	if (!Core::UpdaterDisabled()) {
+ 		DEBUG_LOG(("App Info: removing old .desktop files"));
+-		QFile::remove(u"%1telegram.desktop"_q.arg(targetPath));
+-		QFile::remove(u"%1telegramdesktop.desktop"_q.arg(targetPath));
+ 
+ 		const auto appimagePath = u"file://%1%2"_q.arg(
+ 			cExeDir(),
+@@ -374,7 +372,7 @@ bool GenerateDesktopFile(
+ 		hashMd5Hex(d.constData(), d.size(), md5Hash);
+ 
+ 		if (!Core::Launcher::Instance().customWorkingDir()) {
+-			QFile::remove(u"%1org.telegram.desktop._%2.desktop"_q.arg(
++			QFile::remove(u"%1dev.entaytion.entinygram._%2.desktop"_q.arg(
+ 				targetPath,
+ 				md5Hash));
+ 
+@@ -383,7 +381,7 @@ bool GenerateDesktopFile(
+ 			hashMd5Hex(exePath.constData(), exePath.size(), md5Hash);
+ 		}
+ 
+-		QFile::remove(u"%1org.telegram.desktop.%2.desktop"_q.arg(
++		QFile::remove(u"%1dev.entaytion.entinygram.%2.desktop"_q.arg(
+ 			targetPath,
+ 			md5Hash));
+ 	}
+@@ -442,7 +440,7 @@ bool GenerateServiceFile(bool silent = false) {
+ 		const auto d = QFile::encodeName(QDir(cWorkingDir()).absolutePath());
+ 		hashMd5Hex(d.constData(), d.size(), md5Hash);
+ 
+-		QFile::remove(u"%1org.telegram.desktop._%2.service"_q.arg(
++		QFile::remove(u"%1dev.entaytion.entinygram._%2.service"_q.arg(
+ 			targetPath,
+ 			md5Hash));
+ 	}
+@@ -492,7 +490,6 @@ void InstallLauncher() {
+ 
+ 	const auto icon = appIcons + ApplicationIconName() + u".png"_q;
+ 	QFile::remove(icon);
+-	QFile::remove(icons + u"telegram.png"_q);
+ 	if (QFile::copy(u":/gui/art/logo_256.png"_q, icon)) {
+ 		DEBUG_LOG(("App Info: Icon copied to '%1'").arg(icon));
+ 	}
+@@ -713,19 +710,6 @@ QString ExecutablePathForShortcuts() {
+ } // namespace Platform
+ 
+ QString psAppDataPath() {
+-	// Previously we used ~/.TelegramDesktop, so look there first.
+-	// If we find data there, we should still use it.
+-	auto home = QDir::homePath();
+-	if (!home.isEmpty()) {
+-		auto oldPath = home + u"/.TelegramDesktop/"_q;
+-		auto oldSettingsBase = oldPath + u"tdata/settings"_q;
+-		if (QFile::exists(oldSettingsBase + '0')
+-			|| QFile::exists(oldSettingsBase + '1')
+-			|| QFile::exists(oldSettingsBase + 's')) {
+-			return oldPath;
+-		}
+-	}
+-
+ 	return QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + '/';
+ }
+ 
+@@ -767,11 +751,11 @@ void start() {
+ 		}
+ 
+ 		if (!Core::UpdaterDisabled()) {
+-			return u"org.telegram.desktop._%1"_q.arg(
++			return u"dev.entaytion.entinygram._%1"_q.arg(
+ 				Core::Launcher::Instance().instanceHash().constData());
+ 		}
+ 
+-		return u"org.telegram.desktop"_q;
++		return u"dev.entaytion.entinygram"_q;
+ 	}());
+ 
+ 	LOG(("App ID: %1").arg(QGuiApplication::desktopFileName()));
+@@ -792,7 +776,7 @@ void start() {
+ 	Webview::WebKitGTK::SetSocketPath(u"%1/%2-%3-webview-{}"_q.arg(
+ 		QDir::tempPath(),
+ 		HashForSocketPath(),
+-		u"TD"_q).toStdString());
++		u"EG"_q).toStdString());
+ 
+ 	InstallLauncher();
+ }
+diff --git a/Telegram/cmake/telegram_widget_helper.cmake b/Telegram/cmake/telegram_widget_helper.cmake
+index 0000000..0000000 100644
+--- a/Telegram/cmake/telegram_widget_helper.cmake
++++ b/Telegram/cmake/telegram_widget_helper.cmake
+@@ -201,8 +201,8 @@ else()
+         if (NOT DESKTOP_APP_SPECIAL_TARGET)
+             file(RELATIVE_PATH widget_helper_folder
+                 "${CMAKE_INSTALL_FULL_BINDIR}"
+-                "${CMAKE_INSTALL_FULL_LIBEXECDIR}/TelegramDesktop")
+-            set(widget_helper_destination "${CMAKE_INSTALL_LIBEXECDIR}/TelegramDesktop")
++                "${CMAKE_INSTALL_FULL_LIBEXECDIR}/entinyGram")
++            set(widget_helper_destination "${CMAKE_INSTALL_LIBEXECDIR}/entinyGram")
+             set(widget_helper_pinned OFF)
+         endif()
+         install(TARGETS TelegramWidgetHelper RUNTIME DESTINATION "${widget_helper_destination}")
+diff --git a/lib/xdg/dev.entaytion.entinygram.desktop b/lib/xdg/dev.entaytion.entinygram.desktop
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/lib/xdg/dev.entaytion.entinygram.desktop
+@@ -0,0 +1,22 @@
++[Desktop Entry]
++Name=entinyGram
++Comment=Independent power-user fork of Telegram Desktop
++TryExec=entinygram
++Exec=entinygram -- %U
++Icon=dev.entaytion.entinygram
++Terminal=false
++StartupWMClass=entinyGram
++Type=Application
++Categories=Chat;Network;InstantMessaging;Qt;
++MimeType=x-scheme-handler/tg;x-scheme-handler/tonsite;x-scheme-handler/ton;
++Keywords=tg;telegram;entinygram;chat;im;messaging;messenger;tdesktop;
++Actions=quit;
++DBusActivatable=true
++SingleMainWindow=true
++X-GNOME-UsesNotifications=true
++X-GNOME-SingleWindow=true
++
++[Desktop Action quit]
++Exec=entinygram -quit
++Name=Quit entinyGram
++Icon=application-exit
+diff --git a/lib/xdg/dev.entaytion.entinygram.metainfo.xml b/lib/xdg/dev.entaytion.entinygram.metainfo.xml
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/lib/xdg/dev.entaytion.entinygram.metainfo.xml
+@@ -0,0 +1,57 @@
++<?xml version="1.0" encoding="utf-8"?>
++<component type="desktop-application">
++    <id>dev.entaytion.entinygram</id>
++    <metadata_license>CC0-1.0</metadata_license>
++    <project_license>GPL-3.0-or-later</project_license>
++    <name>entinyGram Desktop</name>
++    <summary>Independent power-user fork of Telegram Desktop</summary>
++    <description>
++        <p>entinyGram Desktop is an independent power-user fork of Telegram Desktop with optional privacy, chat list, media, translation, and appearance enhancements.</p>
++    </description>
++    <categories>
++        <category>Network</category>
++        <category>InstantMessaging</category>
++    </categories>
++    <developer id="dev.entaytion"><name>entinyGram</name></developer>
++    <url type="homepage">https://entaytion.is-a.dev/entinygram</url>
++    <url type="bugtracker">https://github.com/entinyGram/desktop/issues</url>
++    <url type="vcs-browser">https://github.com/entinyGram/desktop</url>
++    <branding>
++        <color type="primary" scheme_preference="light">#edf0f2</color>
++        <color type="primary" scheme_preference="dark">#2d363f</color>
++    </branding>
++    <keywords>
++        <keyword>tg</keyword>
++        <keyword>telegram</keyword>
++        <keyword>entinygram</keyword>
++        <keyword>tdesktop</keyword>
++        <keyword>messaging</keyword>
++        <keyword>messenger</keyword>
++        <keyword>chat</keyword>
++        <keyword>im</keyword>
++    </keywords>
++    <requires>
++        <display_length compare="ge">480</display_length>
++        <internet>always</internet>
++        <control>keyboard</control>
++    </requires>
++    <supports>
++        <control>pointing</control>
++        <control>touch</control>
++    </supports>
++    <content_rating type="oars-1.1">
++        <content_attribute id="social-chat">intense</content_attribute>
++        <content_attribute id="social-audio">intense</content_attribute>
++        <content_attribute id="social-contacts">intense</content_attribute>
++        <content_attribute id="money-purchasing">intense</content_attribute>
++        <content_attribute id="money-advertising">moderate</content_attribute>
++    </content_rating>
++    <launchable type="desktop-id">dev.entaytion.entinygram.desktop</launchable>
++    <provides>
++        <binary>entinygram</binary>
++        <dbus type="session">dev.entaytion.entinygram</dbus>
++        <mediatype>x-scheme-handler/tg</mediatype>
++        <mediatype>x-scheme-handler/tonsite</mediatype>
++        <mediatype>x-scheme-handler/ton</mediatype>
++    </provides>
++</component>
+diff --git a/lib/xdg/dev.entaytion.entinygram.service b/lib/xdg/dev.entaytion.entinygram.service
+new file mode 100644
+index 0000000..0000000
+--- /dev/null
++++ b/lib/xdg/dev.entaytion.entinygram.service
+@@ -0,0 +1,3 @@
++[D-BUS Service]
++Name=dev.entaytion.entinygram
++Exec=@CMAKE_INSTALL_FULL_BINDIR@/entinygram

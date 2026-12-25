@@ -174,3 +174,4 @@ entiny/profile_phone_country.patch
 entiny/keep_screen_on_recording.patch
 entiny/stop_autoplay_next.patch
 entiny/beta3_strings_and_sources.patch
+entiny/linux_support.patch

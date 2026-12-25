@@ -27,6 +27,7 @@ open **settings → entinyGram** to find the fork’s options. see [FEATURES.md]
 | --- | --- |
 | [all features](FEATURES.md) | features and limitations in the desktop fork |
 | [windows build guide](docs/skills/gotcha/SKILL.md#10-building) | dependencies, configuration and Release build |
+| [linux build guide](docs/building-linux.md) | native Arch Linux `PKGBUILD` and prebuilt `.pkg.tar.zst` install |
 | [patch workflow](docs/workflow.md) | upstream revision, stack restore and export |
 | [docs index](docs/README.md) | contributor guides |
 

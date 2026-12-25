@@ -91,7 +91,11 @@ sizes.forEach((px, i) => {
 });
 fs.writeFileSync(path.join(assets, 'icon256.ico'), Buffer.concat([header, ...images]));
 
+const antennaBadge = (size, stroke, badge) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24">${glyph(stroke)}${badge}</svg>\n`;
+
 fs.writeFileSync(path.join(tree, 'icons/entiny/antenna.svg'), antenna(24, 1.8));
 fs.writeFileSync(path.join(tree, 'icons/tray_monochrome.svg'), antenna(16, 2.4));
+fs.writeFileSync(path.join(tree, 'icons/tray_monochrome_attention.svg'), antennaBadge(16, 2.4, '<circle class="error" fill="#f23c34" cx="19.5" cy="19.5" r="3.3"/>'));
+fs.writeFileSync(path.join(tree, 'icons/tray_monochrome_mute.svg'), antennaBadge(16, 2.4, '<circle fill="#888888" cx="19.5" cy="19.5" r="3.3"/>'));
 fs.writeFileSync(path.join(__dirname, 'logo.svg'), full + '\n');
 console.log('brand assets rendered');
