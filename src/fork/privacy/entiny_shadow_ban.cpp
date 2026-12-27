@@ -15,6 +15,8 @@
 #include "window/window_session_controller.h"
 #include "styles/style_menu_icons.h"
 
+#include <rpl/rpl.h>
+
 #include <QtCore/QDataStream>
 
 namespace Entiny::ShadowBan {
@@ -22,6 +24,8 @@ namespace {
 
 constexpr auto kVersion = quint32(1);
 constexpr auto kMaxEntries = quint32(10000);
+
+rpl::event_stream<not_null<Main::Session*>> Updates;
 
 struct Store {
 	explicit Store(not_null<Main::Session*> session)
@@ -51,10 +55,10 @@ struct Store {
 		}
 	}
 
-	void changed() {
+	void changed(not_null<Main::Session*> session) {
 		file.changed();
 		file.save();
-		updates.fire({});
+		Updates.fire_copy(session);
 	}
 
 	void save() {
@@ -63,7 +67,6 @@ struct Store {
 
 	base::flat_set<PeerId> ids;
 	Vault::File file;
-	rpl::event_stream<> updates;
 };
 
 [[nodiscard]] QString PeerLabel(
@@ -172,7 +175,7 @@ bool Add(not_null<Main::Session*> session, PeerId peerId) {
 	if (!store.ids.emplace(peerId).second) {
 		return false;
 	}
-	store.changed();
+	store.changed(session);
 	return true;
 }
 
@@ -181,7 +184,7 @@ bool Remove(not_null<Main::Session*> session, PeerId peerId) {
 	if (!store.ids.remove(peerId)) {
 		return false;
 	}
-	store.changed();
+	store.changed(session);
 	return true;
 }
 
@@ -191,11 +194,15 @@ void Clear(not_null<Main::Session*> session) {
 		return;
 	}
 	store.ids.clear();
-	store.changed();
+	store.changed(session);
 }
 
 rpl::producer<> Changes(not_null<Main::Session*> session) {
-	return Vault::ForSession<Store>(session).updates.events();
+	// entiny: Data::Session subscribes before Main::Session::_lifetime is constructed.
+	return Updates.events(
+	) | rpl::filter([=](not_null<Main::Session*> target) {
+		return target == session;
+	}) | rpl::to_empty;
 }
 
 void AddMessageAction(
